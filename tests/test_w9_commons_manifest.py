@@ -175,9 +175,18 @@ def test_v2_excludes_v1_titles_and_caps_deterministically(tmp_path, monkeypatch)
     assert [r["title"] for r in csv.DictReader(out.open(encoding="utf-8"))] == ["File:Geese e.webm", "File:Sky d.webm"]
     assert (tmp_path / "neg_commons_v2_screen_quang.csv").exists() and (tmp_path / "neg_commons_v2_screen_an.csv").exists()
     out2 = tmp_path / "c2.csv"
-    cm.main(["--v2", "--categories", "Videos of birds", "--exclude", str(v1), "--max-minutes", "0.4", "--out", str(out2)], fetch=fake_fetch_v2)
+    cm.main(["--v2", "--categories", "Videos of birds", "--exclude", str(v1), "--max-minutes", "0.6", "--out", str(out2)], fetch=fake_fetch_v2)
     one = [r["title"] for r in csv.DictReader(out2.open(encoding="utf-8"))]
-    assert len(one) == 1 and one == [r["title"] for r in cm.cap_minutes([{"title": "File:Geese e.webm", "duration_s": 30}, {"title": "File:Sky d.webm", "duration_s": 30}], 0.4)]
+    assert len(one) == 1 and one == [r["title"] for r in cm.cap_minutes([{"title": "File:Geese e.webm", "duration_s": 30}, {"title": "File:Sky d.webm", "duration_s": 30}], 0.6)]
+    assert (tmp_path / "c2_uncapped.csv").exists()
+
+
+def test_cap_is_strict_and_skips_files_that_overflow():
+    rows = [{"title": f"File:{i}.webm", "duration_s": d} for i, d in enumerate([60, 26190, 120, 90, 30])]   # 26190 s = 436,5 phut
+    out = cm.cap_minutes(rows, 5.0)
+    total = sum(r["duration_s"] for r in out)
+    assert total <= 300 and all(r["duration_s"] != 26190 for r in out)
+    assert out == cm.cap_minutes(list(reversed(rows)), 5.0)
 
 
 def test_v2_requires_exclude(tmp_path):

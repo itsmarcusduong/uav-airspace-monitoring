@@ -45,4 +45,7 @@ ADR-0018. Viết 29/11/2026, trước khi có danh sách Commons v2, trước kh
 - AirBirds 5 fps và chim rất nhỏ sau khi resize: cảnh báo sai/giờ của nguồn này không so trực tiếp được với nguồn 30 fps.
 
 ## 6. Sai lệch so với giao thức
-(chưa có)
+1. **29/11, lần chạy Commons v2 đầu tiên (Quang):** trần 330 phút bị cài sai. Vòng lặp chỉ dừng **sau** tệp làm vượt trần, nên một tệp dài 436,5 phút làm danh sách thành 81 tệp, 712,4 phút (tổng trước trần 313 tệp, 3747,9 phút).
+   - Sửa trước khi bất kỳ ai sàng lọc và trước khi chạy detector: trần cứng, tổng ≤ 330 phút; xét tệp theo thứ tự SHA-256 của tên tệp, tệp làm vượt trần thì bỏ qua và xét tệp tiếp theo. Quy tắc vẫn chỉ dùng tên tệp và thời lượng, không dùng nội dung.
+   - Điều đã thấy trước khi sửa: chỉ số lượng, thời lượng, phân bố theo category và tên 5 tệp dài nhất; không xem video.
+   - Danh sách trước trần được lưu thêm (`neg_commons_v2_candidates_uncapped.csv`) để truy vết. Danh sách 81 tệp của lần chạy lỗi bị bỏ; Quang xóa ba tệp đó và chạy lại.

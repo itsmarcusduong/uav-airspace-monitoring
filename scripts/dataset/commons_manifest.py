@@ -131,12 +131,14 @@ def expand_categories(cats: list[str], depth: int, fetch=get) -> list[str]:
 
 
 def cap_minutes(rows: list[dict], max_minutes: float) -> list[dict]:
-    """Chon tat dinh theo SHA-256(title) cho toi khi dat max_minutes (khong dung noi dung hay ket qua detector)."""
-    out, acc = [], 0.0
+    """Tran cung: tong thoi luong <= max_minutes. Xet tep theo thu tu SHA-256(title); tep lam vuot tran thi bo qua va xet
+    tep tiep theo (khong dung noi dung hay ket qua detector). Ban dau (29/11) vong lap dung sau tep vuot tran nen mot tep
+    436 phut lam tong thanh 712 phut - sai voi giao thuc, sua truoc khi sang loc (neg_sources_v2_protocol.md muc 6)."""
+    out, acc, cap = [], 0.0, max_minutes * 60
     for r in sorted(rows, key=lambda r: hashlib.sha256(r["title"].encode("utf-8")).hexdigest()):
-        if acc >= max_minutes * 60:
-            break
-        out.append(r); acc += float(r["duration_s"] or 0)
+        d = float(r["duration_s"] or 0)
+        if acc + d <= cap:
+            out.append(r); acc += d
     return sorted(out, key=lambda r: r["title"])
 
 
@@ -370,6 +372,7 @@ def main(argv=None, fetch=get) -> int:
         LOG.info("%s: %d tep, giu tong %d", cat, len(titles), len(rows))
     rows.sort(key=lambda r: r["title"])
     if max_min is not None:
+        write_csv(a.out.with_name(a.out.stem + "_uncapped.csv"), CAND_FIELDS, rows)   # lineage: danh sach truoc tran
         n0, m0 = len(rows), sum(float(r["duration_s"] or 0) for r in rows) / 60
         rows = cap_minutes(rows, max_min)
         LOG.info("tran %.0f phut: %d/%d tep (%.1f/%.1f phut truoc tran)", max_min, len(rows), n0, sum(float(r["duration_s"] or 0) for r in rows) / 60, m0)
