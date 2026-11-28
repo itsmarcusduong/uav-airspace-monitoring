@@ -36,6 +36,7 @@ import urllib.request
 from pathlib import Path
 
 LOG = logging.getLogger("commons_manifest")
+ROOT = Path(__file__).resolve().parents[2]
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "E1-UAV-thesis-manifest/1.0 (PTIT student project; contact via GitHub itsmarcusduong/uav-airspace-monitoring)"
 CATEGORIES = [                                          # canh nen troi, chim bay, may bay, may - KHONG co drone, KHONG time-lapse
@@ -71,12 +72,17 @@ VALUES = {"keep", "reject"}
 
 RETRY_STATUS, MAX_TRIES, MIN_INTERVAL = {429, 503}, 6, 1.0
 _last_call = [0.0]
+CACHE_DIR: list[Path | None] = [None]                  # dat boi --cache-dir; phan hoi API luu lai de chay lai khong goi lai
 
 
 def get(params: dict, opener=urllib.request.urlopen, sleep=time.sleep, clock=time.monotonic) -> dict:
     """Mot request toi Commons API: cach nhau >= MIN_INTERVAL giay (chinh sach API Wikimedia: request tuan tu, cham);
-    gap 429/503 thi doi theo Retry-After (hoac 5, 10, 20, 40, 80 giay) roi thu lai, toi da MAX_TRIES lan."""
+    gap 429/503 hoac loi mang (ket noi bi ngat) thi doi theo Retry-After (hoac 5, 10, 20, 40, 80 giay) roi thu lai,
+    toi da MAX_TRIES lan. Neu co CACHE_DIR: phan hoi thanh cong duoc luu, lan chay sau doc tu cache."""
     q = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2", "maxlag": "5"})
+    cache = CACHE_DIR[0] / (hashlib.sha256(q.encode("utf-8")).hexdigest() + ".json") if CACHE_DIR[0] else None
+    if cache is not None and cache.is_file():
+        return json.loads(cache.read_text(encoding="utf-8"))
     req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA})
     for attempt in range(MAX_TRIES):
         wait = MIN_INTERVAL - (clock() - _last_call[0])
@@ -85,13 +91,23 @@ def get(params: dict, opener=urllib.request.urlopen, sleep=time.sleep, clock=tim
         _last_call[0] = clock()
         try:
             with opener(req, timeout=60) as r:
-                return json.loads(r.read().decode("utf-8"))
+                data = json.loads(r.read().decode("utf-8"))
+            if cache is not None:
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                cache.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            return data
         except urllib.error.HTTPError as e:
             if e.code not in RETRY_STATUS or attempt == MAX_TRIES - 1:
                 raise
             ra = (e.headers or {}).get("Retry-After") if e.headers is not None else None
             delay = float(ra) if ra and str(ra).isdigit() else 5.0 * 2 ** attempt
             LOG.warning("HTTP %s, doi %.0f giay roi thu lai (%d/%d)", e.code, delay, attempt + 1, MAX_TRIES - 1)
+            sleep(delay)
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:      # vd. WinError 10054 khi bat tay TLS
+            if attempt == MAX_TRIES - 1:
+                raise
+            delay = 5.0 * 2 ** attempt
+            LOG.warning("loi mang (%s), doi %.0f giay roi thu lai (%d/%d)", getattr(e, "reason", e), delay, attempt + 1, MAX_TRIES - 1)
             sleep(delay)
     raise RuntimeError("khong toi duoc day")
 
@@ -335,6 +351,7 @@ def main(argv=None, fetch=get) -> int:
     ap.add_argument("--subcat-depth", type=int, default=None)
     ap.add_argument("--exclude", type=Path, nargs="*", default=[], help="bang ung vien cu: bo cac title da co")
     ap.add_argument("--max-minutes", type=float, default=None)
+    ap.add_argument("--cache-dir", type=Path, default=None, help="luu phan hoi API (mac dinh .cache/commons_api khi --v2)")
     ap.add_argument("--finalize", type=Path, help="bang ung vien -> manifest chinh thuc (can --screen-quang, --screen-an)")
     ap.add_argument("--screen-quang", type=Path)
     ap.add_argument("--screen-an", type=Path)
@@ -346,6 +363,8 @@ def main(argv=None, fetch=get) -> int:
             ap.error("--finalize can ca --screen-quang va --screen-an")
         finalize(a.finalize, a.screen_quang, a.screen_an, a.out)
         return 0
+    if fetch is get:
+        CACHE_DIR[0] = a.cache_dir or (ROOT / ".cache" / "commons_api" if a.v2 else None)
     cats = a.categories or (CATEGORIES_V2 if a.v2 else CATEGORIES)
     depth = a.subcat_depth if a.subcat_depth is not None else (1 if a.v2 else 0)
     max_min = a.max_minutes if a.max_minutes is not None else (V2_MAX_MINUTES if a.v2 else None)

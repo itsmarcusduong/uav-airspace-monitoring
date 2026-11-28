@@ -225,3 +225,27 @@ def test_get_raises_other_http_errors():
 
     with pytest.raises(urllib.error.HTTPError):
         cm.get({"action": "query"}, opener=opener, sleep=lambda s: None, clock=lambda: 0.0)
+
+
+def test_get_retries_network_reset_and_caches(tmp_path, monkeypatch):
+    import io
+    import urllib.error
+    calls = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def opener(req, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise urllib.error.URLError(ConnectionResetError(10054, "forcibly closed"))
+        return Resp(b'{"ok": 2}')
+
+    monkeypatch.setattr(cm, "CACHE_DIR", [tmp_path / "c"])
+    assert cm.get({"action": "q"}, opener=opener, sleep=lambda s: None, clock=lambda: 0.0) == {"ok": 2}
+    assert cm.get({"action": "q"}, opener=opener, sleep=lambda s: None, clock=lambda: 0.0) == {"ok": 2}
+    assert len(calls) == 2 and len(list((tmp_path / "c").glob("*.json"))) == 1     # lan 2 doc cache
