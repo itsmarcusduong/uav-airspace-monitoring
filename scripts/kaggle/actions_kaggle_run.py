@@ -35,6 +35,7 @@ JOBS = {
     "run21_neg_commons": {"notebook": "w10_run21_neg_commons.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
     "run22_hn": {"notebook": "w10_run22_hn.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw", f"{USER}/e1-fbd-sv-2024"], "gpu": True,
                  "kernels": [f"{USER}/e1-w3-run03b"]},
+    "run23_airbirds": {"notebook": "w10_run23_airbirds.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
     "run24_test": {"notebook": "w10_run24_test.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
@@ -144,6 +145,14 @@ def main() -> int:
         if a.config not in ("v1", "v1+v2", "v2"):
             raise SystemExit("run22_hn can --config v1 / v1+v2 / v2 (manifest Commons cho neg_train va neg_eval)")
         vals["MANIFESTS"] = a.config
+    if a.job == "run23_airbirds":                           # --config: cac phan images<k>.zip, vd. "0 1 2 3"
+        parts = a.config.split()
+        if not parts or parts != [str(k) for k in range(len(parts))]:
+            raise SystemExit("run23_airbirds can --config \"0 1 ...\" (lien tiep tu 0)")
+        vals["PARTS"] = a.config
+        ch = ROOT / "data/manifests/test_model_choice.json"           # them notebook chua weights -hn neu da chon
+        extra = [json.loads(ch.read_text(encoding="utf-8"))["kaggle_kernel"]] if ch.is_file() else []
+        JOBS[a.job]["kernels"] = list(dict.fromkeys(KERNEL_SOURCES + extra))
     if a.job == "run24_test":                               # "val" = chi thu 2 video val; "test" = mo test (mot lan)
         if a.config not in ("val", "test"):
             raise SystemExit("run24_test can --config val (chi thu) hoac test (mo test)")
