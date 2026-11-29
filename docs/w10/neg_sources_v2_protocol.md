@@ -45,7 +45,10 @@ Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Huggin
 **Quy tắc** [DECISION, áp dụng cho mọi phần images0–9]:
 1. Chỉ dùng tệp tên dạng `Dxx_<thời điểm>_<frame>`; bỏ tệp chỉ có số (không xác định được thời gian).
 2. Chuỗi = các ảnh cùng `Dxx_<thời điểm>`, sắp theo số frame; khoảng cách > 25 frame (1 giây) thì bắt đầu chuỗi mới.
-3. Chỉ giữ chuỗi **≥ 10 ảnh**: luật R1 cần ≥ 3/5 lần xác nhận và ≥ 0,3 giây trong ROI, nên chuỗi ngắn hơn khoảng 2 giây gần như không thể sinh cảnh báo và sẽ làm tần suất cảnh báo sai thấp giả tạo.
+3. Chỉ giữ chuỗi **≥ 10 ảnh** (2 giây ở 5 fps) cho số đo chính. Sửa theo review của An (#165): R1 **vẫn có thể** cảnh báo trên chuỗi ngắn. Ở 5 fps, `dwell_s` 0,3 giây = 2 frame và xác nhận cần 3/5 frame, nên chuỗi chỉ cần khoảng 3 ảnh là có thể sinh cảnh báo. Lý do giữ ngưỡng 10 ảnh là **tính đại diện**, không phải khả năng cảnh báo:
+   - chuỗi vài ảnh chủ yếu là đoạn khởi tạo track, không giống giám sát liên tục;
+   - 10 ảnh đủ chứa cả xác nhận (3/5), thời gian ở trong ROI (2 frame) và thời gian kết thúc cảnh báo (`end_timeout_s` 1 giây = 5 frame).
+   - Báo thêm **phân tích độ nhạy** với ngưỡng ≥ 3 ảnh (ngưỡng tối thiểu để R1 có thể cảnh báo ở 5 fps), chỉ để báo cáo, không thay số đo chính.
 4. Trong một chuỗi, ảnh được đưa vào pipeline liên tiếp như video 5 fps; khoảng 6–25 frame bị coi như 5 frame (giới hạn, ghi trong báo cáo).
 5. Thời lượng tính = số ảnh giữ lại / 5. Đây là thời lượng các đoạn **có chim** do nhóm tác giả chọn, không phải giám sát liên tục, nên tần suất cảnh báo sai của AirBirds là trường hợp bất lợi (nhiều chim). Báo riêng nguồn (ADR-0011 mục 7); dòng tổng thời lượng `neg_eval` ghi **hai số**: không gồm AirBirds và gồm AirBirds, để người đọc thấy phần 120 phút đến từ đâu.
 6. Ước lượng thô [INFERENCE]: khoảng 3.400 ảnh hợp lệ mỗi phần, tức khoảng 11 phút; tải theo thứ tự images0, images1, … tới khi đủ khoảng 60 phút hoặc hết ngân sách (khoảng 6 phần, mỗi phần 12–22 GB, xử lý rồi xóa từng phần).
