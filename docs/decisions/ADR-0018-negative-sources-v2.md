@@ -1,6 +1,6 @@
 # ADR-0018: Nguồn âm tính bổ sung W10 — Wikimedia Commons v2 và AirBirds; Pixabay/Pexels chờ cho phép
 
-- Trạng thái: **Proposed** (Quang đề xuất và xác nhận phương án 29/11/2026). Áp dụng theo ADR-0017 mục 5 (An review ≤ 6 giờ, hoặc sau merge).
+- Trạng thái: **Accepted** (Quang đề xuất và xác nhận phương án 29/11/2026; An approve PR #163 ngày 29/11/2026).
 - Liên quan: ADR-0011 (mục 2, 4, 6, 7), ADR-0013, ADR-0014, ADR-0017; giao thức `docs/w10/neg_sources_v2_protocol.md`.
 
 ## Bối cảnh

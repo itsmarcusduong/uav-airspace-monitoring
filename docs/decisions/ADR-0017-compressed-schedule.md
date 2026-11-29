@@ -1,6 +1,6 @@
 # ADR-0017: Rút lịch W10–W14 để hoàn thiện toàn bộ trước 10/12/2026
 
-- Trạng thái: **Proposed** (Quang đề xuất 29/11/2026). Theo yêu cầu tiến độ, ADR áp dụng ngay khi merge; An review được ghi lại cả sau merge (mục 5).
+- Trạng thái: **Accepted** (Quang đề xuất 29/11/2026; An approve PR #163 ngày 29/11/2026).
 - Liên quan: Đề cương (kế hoạch 14 tuần, mục 10), ADR-0001, ADR-0010, ADR-0011, ADR-0013, ADR-0014; `docs/w10/W10_W14_PLAN.md`.
 
 ## Bối cảnh
