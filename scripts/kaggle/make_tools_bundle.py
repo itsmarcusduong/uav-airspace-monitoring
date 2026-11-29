@@ -22,8 +22,12 @@ INCLUDE = ["scripts/pipeline/*.py", "scripts/alert/*.py", "scripts/kaggle/*.py",
            "configs/tracker_bytetrack_e1.yaml", "configs/roi_w6.yaml", "configs/alert_e1.yaml",
            "results/W08/kaggle_run_17/media_manifest.json", "results/W08/kaggle_run_17/w8_run17/meta.csv",
            "data/manifests/fbd_sv_2024_zip_contents_sha256.csv", "data/manifests/neg_commons_v[0-9].csv",
+           # W10 run 24 (test): danh sach video, mo hinh da chon, checksum va audit W2, bo danh gia
+           "data/manifests/test_manifest_v1.csv", "data/manifests/test_model_choice.json",
+           "results/W02/kaggle_run_01/checksum_verification.csv", "results/W02/kaggle_run_01/annotation_audit.csv",
+           "scripts/experiments/w10_test_metrics.py", "scripts/experiments/w7_postproc.py",
            # W10 run 23 (AirBirds): chi muc ten tep/vi tri trong zip va chuoi da sang loc (khong co anh)
-           "data/manifests/airbirds/airbirds_*_v1.*", "data/manifests/test_model_choice.json"]
+           "data/manifests/airbirds/airbirds_*_v1.*"]
 
 
 def sha256(p: Path) -> str:

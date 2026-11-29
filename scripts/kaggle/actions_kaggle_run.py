@@ -36,6 +36,7 @@ JOBS = {
     "run22_hn": {"notebook": "w10_run22_hn.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw", f"{USER}/e1-fbd-sv-2024"], "gpu": True,
                  "kernels": [f"{USER}/e1-w3-run03b"]},
     "run23_airbirds": {"notebook": "w10_run23_airbirds.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
+    "run24_test": {"notebook": "w10_run24_test.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
@@ -152,6 +153,12 @@ def main() -> int:
         ch = ROOT / "data/manifests/test_model_choice.json"           # them notebook chua weights -hn neu da chon
         extra = [json.loads(ch.read_text(encoding="utf-8"))["kaggle_kernel"]] if ch.is_file() else []
         JOBS[a.job]["kernels"] = list(dict.fromkeys(KERNEL_SOURCES + extra))
+    if a.job == "run24_test":                               # "val" = chi thu 2 video val; "test" = mo test (mot lan)
+        if a.config not in ("val", "test"):
+            raise SystemExit("run24_test can --config val (chi thu) hoac test (mo test)")
+        vals["OPEN_TEST"] = "yes" if a.config == "test" else "no"
+        choice = json.loads((ROOT / "data/manifests/test_model_choice.json").read_text(encoding="utf-8"))
+        JOBS[a.job]["kernels"] = [choice["kaggle_kernel"]]          # notebook chua best.pt cua mo hinh da chon tren val
     if a.job == "run21_neg_commons":                        # manifest Commons da --finalize: v1, v1+v2
         if a.config not in ("v1", "v1+v2", "v2"):
             raise SystemExit("run21_neg_commons can --config v1 / v1+v2 / v2")
