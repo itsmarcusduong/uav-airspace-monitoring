@@ -310,7 +310,28 @@ def cohen_kappa(a: list[str], b: list[str]) -> float | None:
     return None if pe == 1 else round((po - pe) / (1 - pe), 4)
 
 
-def finalize(cand: Path, screen_quang: Path, screen_an: Path, out: Path) -> dict:
+def assign_splits_with_prior(rows: list[dict], prior: list[dict], train_fraction: float = TRAIN_FRACTION) -> dict[str, tuple[str, str]]:
+    """Commons v2 (neg_sources_v2_protocol.md muc 2): nhom tac gia xet tren CA v1 da chia va v2. Nhom co clip v1 thi theo
+    split cua v1; cac nhom chi co clip v2 chia theo luat 25% thoi luong tren phan v2 (cung cach sap SHA-256 nhu v1)."""
+    allrows = [{**r, "_prior": True} for r in prior] + [{**r, "_prior": False} for r in rows]
+    groups = author_groups(allrows)
+    fixed: dict[str, str] = {}
+    for r in prior:
+        g = groups[r["title"]]
+        if fixed.setdefault(g, r["split"]) != r["split"]:
+            raise SystemExit(f"nhom tac gia {g} nam o ca hai split trong manifest truoc")
+    new = [r for r in rows if groups[r["title"]] not in fixed]
+    dur: dict[str, float] = {}
+    for r in new:
+        dur[groups[r["title"]]] = dur.get(groups[r["title"]], 0.0) + float(r["duration_s"] or 0)
+    total, acc = sum(dur.values()), 0.0
+    for g in sorted(dur, key=lambda g: hashlib.sha256(g.encode("utf-8")).hexdigest()):
+        fixed[g] = "neg_train" if acc < train_fraction * total else "neg_eval"
+        acc += dur[g] if fixed[g] == "neg_train" else 0.0
+    return {r["title"]: (groups[r["title"]], fixed[groups[r["title"]]]) for r in rows}
+
+
+def finalize(cand: Path, screen_quang: Path, screen_an: Path, out: Path, prior: list[Path] | None = None) -> dict:
     """Gop hai ban sang loc doc lap (muc 2): giu clip khi CA HAI nguoi deu 'keep'; gan split theo nhom tac gia (muc 3).
 
     Tu choi neu: ban sang loc thieu/thua/trong; reject khong co ly do; mot trong hai split rong."""
@@ -319,12 +340,13 @@ def finalize(cand: Path, screen_quang: Path, screen_an: Path, out: Path) -> dict
     titles = {r["title"] for r in screened}
     q, n = read_screen(screen_quang, "Quang", titles), read_screen(screen_an, "An", titles)
     kept = [r for r in screened if q[r["title"]]["screen"].strip().lower() == "keep" and n[r["title"]]["screen"].strip().lower() == "keep"]
-    sp = assign_splits(kept)
+    prior_rows = [r for p in (prior or []) for r in csv.DictReader(p.open(encoding="utf-8"))]
+    sp = assign_splits_with_prior(kept, prior_rows) if prior_rows else assign_splits(kept)
     final = [{**r, "group_key": sp[r["title"]][0], "split": sp[r["title"]][1],
               "screen_quang": "keep", "note_quang": q[r["title"]]["screen_note"], "screen_an": "keep", "note_an": n[r["title"]]["screen_note"]}
              for r in kept]
     splits = {s: [r for r in final if r["split"] == s] for s in ("neg_train", "neg_eval")}
-    if not splits["neg_train"] or not splits["neg_eval"]:
+    if not prior_rows and (not splits["neg_train"] or not splits["neg_eval"]):
         raise SystemExit(f"khong tao duoc ca hai split: neg_train {len(splits['neg_train'])}, neg_eval {len(splits['neg_eval'])} clip")
     leak = {r["group_key"] for r in splits["neg_train"]} & {r["group_key"] for r in splits["neg_eval"]}
     if leak:                                            # khong the xay ra theo cach gan; kiem lai cho chac
@@ -338,7 +360,8 @@ def finalize(cand: Path, screen_quang: Path, screen_an: Path, out: Path) -> dict
           "clips": {s: len(v) for s, v in splits.items()},
           "minutes": {s: round(sum(float(r["duration_s"] or 0) for r in v) / 60, 2) for s, v in splits.items()},
           "train_fraction_target": TRAIN_FRACTION,
-          "inputs_sha256": {p.name: sha256_file(p) for p in (cand, screen_quang, screen_an)}}
+          "inputs_sha256": {p.name: sha256_file(p) for p in (cand, screen_quang, screen_an, *(prior or []))},
+          "prior_manifests": [p.name for p in (prior or [])]}
     out.with_suffix(".json").write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
     LOG.info("%s", st)
     return st
@@ -355,13 +378,14 @@ def main(argv=None, fetch=get) -> int:
     ap.add_argument("--finalize", type=Path, help="bang ung vien -> manifest chinh thuc (can --screen-quang, --screen-an)")
     ap.add_argument("--screen-quang", type=Path)
     ap.add_argument("--screen-an", type=Path)
+    ap.add_argument("--prior", type=Path, nargs="*", default=[], help="v2: manifest da chia truoc (neg_commons_v1.csv) de giu split theo tac gia")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if a.finalize:
         if not (a.screen_quang and a.screen_an):
             ap.error("--finalize can ca --screen-quang va --screen-an")
-        finalize(a.finalize, a.screen_quang, a.screen_an, a.out)
+        finalize(a.finalize, a.screen_quang, a.screen_an, a.out, a.prior)
         return 0
     if fetch is get:
         CACHE_DIR[0] = a.cache_dir or (ROOT / ".cache" / "commons_api" if a.v2 else None)

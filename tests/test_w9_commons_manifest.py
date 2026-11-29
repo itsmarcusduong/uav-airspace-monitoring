@@ -249,3 +249,18 @@ def test_get_retries_network_reset_and_caches(tmp_path, monkeypatch):
     assert cm.get({"action": "q"}, opener=opener, sleep=lambda s: None, clock=lambda: 0.0) == {"ok": 2}
     assert cm.get({"action": "q"}, opener=opener, sleep=lambda s: None, clock=lambda: 0.0) == {"ok": 2}
     assert len(calls) == 2 and len(list((tmp_path / "c").glob("*.json"))) == 1     # lan 2 doc cache
+
+
+def test_v2_finalize_keeps_prior_author_split(tmp_path):
+    prior = tmp_path / "neg_commons_v1.csv"
+    cm.write_csv(prior, cm.FINAL_FIELDS, [{**_cand_row(0, "user:shared", "U1"), "split": "neg_eval", "group_key": "user:shared"},
+                                          {**_cand_row(1, "user:t", "U2"), "split": "neg_train", "group_key": "user:t"}])
+    rows = [_cand_row(10, "user:shared", "X"), _cand_row(11, "name:other", "U2")] + [_cand_row(20 + i, f"user:n{i}", f"n{i}") for i in range(8)]
+    cand = _write(tmp_path / "neg_commons_v2_candidates.csv", cm.CAND_FIELDS, rows)
+    scr = [{"title": r["title"], "page": r["page"], "screen": "keep", "screen_note": ""} for r in rows]
+    q = _write(tmp_path / "q.csv", cm.SCREEN_FIELDS, scr); a = _write(tmp_path / "a.csv", cm.SCREEN_FIELDS, scr)
+    st = cm.finalize(cand, q, a, tmp_path / "neg_commons_v2.csv", prior=[prior])
+    out = {r["title"]: r["split"] for r in csv.DictReader((tmp_path / "neg_commons_v2.csv").open(encoding="utf-8"))}
+    assert out["File:10.webm"] == "neg_eval"            # cung tac gia voi clip v1 o neg_eval
+    assert out["File:11.webm"] == "neg_train"           # cung nguoi tai len voi clip v1 o neg_train
+    assert st["prior_manifests"] == ["neg_commons_v1.csv"] and st["kept"] == 10
