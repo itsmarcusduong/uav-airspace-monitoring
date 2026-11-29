@@ -64,7 +64,7 @@ def test_chain_rule_3b():
     es = [mk("20210222150209", f) for f in (0, 5, 10, 35, 61, 66)] + [mk("20210222160000", 0)]
     ch = ai.make_chains(es)
     assert [c["n_images"] for c in ch] == [4, 2, 1]                 # 10 -> 35 = 25 (cung chuoi); 35 -> 61 = 26 (chuoi moi)
-    assert ch[0]["chain_id"] == "p0_D01_20210222150209_000000" and ch[0]["max_gap"] == 25
+    assert ch[0]["chain_id"] == "p0_D01_20210222150209_0000000" and ch[0]["max_gap"] == 25
     assert [e["frame"] for e in ai.screen_samples({"images": [mk("t", f) for f in range(11)]})] == [0, 5, 10]
     assert ai.parse_name("images3/D02_20210101000000_0000123.png")["frame"] == 123 and ai.parse_name("images0/0004722.png") is None
 
@@ -96,6 +96,7 @@ def test_index_and_screen_html_end_to_end(tmp_path, monkeypatch):
     assert "/*__DATA__*/" not in t and "D01_20210222150209_0000000.png" in t and "D01_20210222170000" not in t   # chuoi ngan: khong co --sens-parts
     assert ai.main(["screen-html", "--index", str(out), "--parts", "0", "--sens-parts", "0", "--out", str(html)]) == 0
     assert "D01_20210222170000" in html.read_text()
+    assert ai.main(["screen-html", "--index", str(out), "--parts", "0", "--sens-parts", "0", "--sens-limit", "0", "--out", str(html)]) == 0
 
 
 def test_http_range_retries_then_rejects_200():

@@ -33,6 +33,7 @@ JOBS = {
     "run19_neg_fbdsv": {"notebook": "w9_run19_neg_fbdsv.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-fbd-sv-2024"], "gpu": True},
     "run20_stability": {"notebook": "w9_run20_stability.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run21_neg_commons": {"notebook": "w10_run21_neg_commons.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
+    "run23_airbirds": {"notebook": "w10_run23_airbirds.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
@@ -65,7 +66,7 @@ def kernel_metadata(job: str, slug: str) -> dict:
     j = JOBS[job]
     return {"id": slug, "title": slug.split("/", 1)[1], "code_file": j["notebook"], "language": "python", "kernel_type": "notebook",
             "is_private": True, "enable_gpu": j["gpu"], "enable_internet": True, "dataset_sources": j["datasets"],
-            "kernel_sources": KERNEL_SOURCES, "competition_sources": [], "machine_shape": "NvidiaTeslaT4" if j["gpu"] else "None"}
+            "kernel_sources": j.get("kernels", KERNEL_SOURCES), "competition_sources": [], "machine_shape": "NvidiaTeslaT4" if j["gpu"] else "None"}
 
 
 def log_tail(p: Path, n: int = 80) -> str:
@@ -137,6 +138,14 @@ def main() -> int:
     vals = {"COMMIT": a.commit, "RUNNER": "github-actions"}
     if a.job == "run20_stability":
         vals["CONFIG"] = a.config
+    if a.job == "run23_airbirds":                           # --config: cac phan images<k>.zip, vd. "0 1 2 3"
+        parts = a.config.split()
+        if not parts or parts != [str(k) for k in range(len(parts))]:
+            raise SystemExit("run23_airbirds can --config \"0 1 ...\" (lien tiep tu 0)")
+        vals["PARTS"] = a.config
+        ch = ROOT / "data/manifests/test_model_choice.json"           # them notebook chua weights -hn neu da chon
+        extra = [json.loads(ch.read_text(encoding="utf-8"))["kaggle_kernel"]] if ch.is_file() else []
+        JOBS[a.job]["kernels"] = list(dict.fromkeys(KERNEL_SOURCES + extra))
     if a.job == "run21_neg_commons":                        # manifest Commons da --finalize: v1, v1+v2
         if a.config not in ("v1", "v1+v2", "v2"):
             raise SystemExit("run21_neg_commons can --config v1 / v1+v2 / v2")

@@ -5,8 +5,8 @@ Chi doc phan cuoi tep images<k>.zip (EOCD zip64 + muc luc, khoang 1 MB) bang HTT
 chuoi muc 3b len ten tep. Dau ra chi la ten tep, vi tri trong zip va chuoi: khong co anh, khong co nhan (CC BY-NC-SA 4.0,
 khong phan phoi lai du lieu).
 
-    python scripts/dataset/airbirds_index.py index --parts 0 1 2 3 4 5 --out data/manifests/airbirds
-    python scripts/dataset/airbirds_index.py screen-html --index data/manifests/airbirds --parts 0 1 2 3 --sens-parts 0 \
+    python scripts/dataset/airbirds_index.py index --parts 0 1 2 3 --out data/manifests/airbirds
+    python scripts/dataset/airbirds_index.py screen-html --index data/manifests/airbirds --parts 0 1 2 3 --sens-parts 0 --sens-limit 200 \
         --out docs/w10/screening/sang_loc_airbirds_v1.html
     python scripts/dataset/airbirds_index.py finalize --index data/manifests/airbirds \
         --screens neg_airbirds_screen_quang.csv neg_airbirds_screen_an.csv --out data/manifests/airbirds/airbirds_keep_v1.csv
@@ -157,7 +157,7 @@ def make_chains(entries: list[dict], gap: int = GAP) -> list[dict]:
     chains = []
     for es in out:
         f0 = es[0]
-        chains.append({"chain_id": f"p{f0['part']}_{f0['camera']}_{f0['ts']}_{f0['frame']:06d}", "part": f0["part"], "camera": f0["camera"],
+        chains.append({"chain_id": f"p{f0['part']}_{f0['camera']}_{f0['ts']}_{f0['frame']:07d}", "part": f0["part"], "camera": f0["camera"],
                        "ts": f0["ts"], "first_frame": f0["frame"], "last_frame": es[-1]["frame"], "n_images": len(es),
                        "max_gap": max((b["frame"] - a["frame"] for a, b in zip(es, es[1:])), default=0),
                        "main": len(es) >= MAIN_MIN, "sens": len(es) >= SENS_MIN, "images": es})
@@ -248,8 +248,9 @@ def cmd_screen_html(a) -> int:
         for r in csv.DictReader(fh):
             if r["screen_sample"] == "True":
                 smp[r["chain_id"]].append({"name": r["name"], "offset": int(r["offset"]), "csize": int(r["csize"]), "method": int(r["method"])})
-    sel = [c for c in chains if c["main"] == "True" or int(c["part"]) in (a.sens_parts or [])]
-    sel.sort(key=lambda c: (c["main"] != "True", int(c["part"]), c["chain_id"]))      # chuoi chinh truoc
+    short = sorted((c for c in chains if c["main"] != "True" and int(c["part"]) in (a.sens_parts or [])),
+                   key=lambda c: (int(c["part"]), c["chain_id"]))[: a.sens_limit or None]    # theo chain_id, khong theo noi dung
+    sel = sorted((c for c in chains if c["main"] == "True"), key=lambda c: (int(c["part"]), c["chain_id"])) + short   # chuoi chinh truoc
     info = json.loads((a.index / "airbirds_index_v1.json").read_text(encoding="utf-8"))
     data = {"repo": REPO, "revision": info["revision"], "version": a.version,
             "chains": [{"id": c["chain_id"], "part": int(c["part"]), "n": int(c["n_images"]), "main": c["main"] == "True",
@@ -292,6 +293,7 @@ def main(argv=None) -> int:
     f.add_argument("--out", type=Path, required=True)
     h = sub.add_parser("screen-html"); h.add_argument("--index", type=Path, required=True)
     h.add_argument("--parts", type=int, nargs="+", required=True); h.add_argument("--sens-parts", type=int, nargs="*", default=[])
+    h.add_argument("--sens-limit", type=int, default=0, help="so chuoi 3-9 anh dau tien (theo chain_id) dua vao sang loc; 0 = tat ca")
     h.add_argument("--version", default="v1"); h.add_argument("--out", type=Path, required=True)
     h.add_argument("--template", type=Path, default=Path(__file__).resolve().parents[2] / "docs/w10/screening/airbirds_screen_template.html")
     a = ap.parse_args(argv)

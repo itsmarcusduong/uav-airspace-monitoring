@@ -21,7 +21,9 @@ ROOT = Path(__file__).resolve().parents[2]
 INCLUDE = ["scripts/pipeline/*.py", "scripts/alert/*.py", "scripts/kaggle/*.py", "scripts/tracking/offline_track.py",
            "configs/tracker_bytetrack_e1.yaml", "configs/roi_w6.yaml", "configs/alert_e1.yaml",
            "results/W08/kaggle_run_17/media_manifest.json", "results/W08/kaggle_run_17/w8_run17/meta.csv",
-           "data/manifests/fbd_sv_2024_zip_contents_sha256.csv", "data/manifests/neg_commons_v[0-9].csv"]
+           "data/manifests/fbd_sv_2024_zip_contents_sha256.csv", "data/manifests/neg_commons_v[0-9].csv",
+           # W10 run 23 (AirBirds): chi muc ten tep/vi tri trong zip va chuoi da sang loc (khong co anh)
+           "data/manifests/airbirds/airbirds_*_v1.*", "data/manifests/test_model_choice.json"]
 
 
 def sha256(p: Path) -> str:
