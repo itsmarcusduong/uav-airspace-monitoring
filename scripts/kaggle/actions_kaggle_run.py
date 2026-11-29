@@ -32,6 +32,7 @@ JOBS = {
     "run18_bench": {"notebook": "w9_run18_bench.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run19_neg_fbdsv": {"notebook": "w9_run19_neg_fbdsv.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-fbd-sv-2024"], "gpu": True},
     "run20_stability": {"notebook": "w9_run20_stability.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run21_neg_commons": {"notebook": "w10_run21_neg_commons.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
@@ -136,6 +137,10 @@ def main() -> int:
     vals = {"COMMIT": a.commit, "RUNNER": "github-actions"}
     if a.job == "run20_stability":
         vals["CONFIG"] = a.config
+    if a.job == "run21_neg_commons":                        # manifest Commons da --finalize: v1, v1+v2
+        if a.config not in ("v1", "v1+v2", "v2"):
+            raise SystemExit("run21_neg_commons can --config v1 / v1+v2 / v2")
+        vals["MANIFESTS"] = a.config
     if a.job == "run18_bench" and a.config:                 # run 18b: chi chay mot cau hinh (vd. C2), khong CPU
         if a.config not in ("C0", "C1", "C2"):
             raise SystemExit("run18_bench --config chi nhan C0/C1/C2 (de trong = ca ke hoach)")

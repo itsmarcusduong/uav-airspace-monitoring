@@ -26,6 +26,12 @@ Thumbs.db
 tmp/
 output/
 
+# API cache (commons_manifest --v2)
+.cache/
+
+# API cache (commons_manifest --v2)
+.cache/
+
 # Temporary files
 docs/w2/note.txt
 
