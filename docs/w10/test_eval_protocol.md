@@ -69,3 +69,19 @@ Dùng đầu ra lượt e1pipe C0 `conf=0,1` đã khóa cho tracking và cảnh 
 - Bản merge ở PR #168 ghi số video test qua review là 33 `OK`/8 `SAI_NHAN`/2 `KHONG_RO`, tối đa 35/43. Số này do Quang đưa trong review PR #168, đếm theo cột `split` của `review_assignment_w3.csv`; cột đó thuộc bản chia W2, không phải `video_split_v1.csv`. Đếm đúng theo `video_id` của split v1: 19/10/2/12 chưa review, giữ 32/43.
 - Đính chính chỉ sửa **dữ kiện**, không đổi luật: luật vẫn là hàm `stage_decide` của exporter W3. Chưa có mô hình nào chạy trên test khi sửa.
 
+
+## 9. Cách thực thi (bổ sung trước khi mở test, 29/11/2026)
+
+Phần này ghi các chi tiết mà mục 1–6 chưa nói rõ; không đổi metric, ngưỡng hay luật nào ở trên.
+
+- **Mô hình:** sau khi áp luật ADR-0011 mục 4 trên val, chạy `scripts/experiments/w10_test_model_choice.py` để ghi `data/manifests/test_model_choice.json` (tên mô hình, seed, SHA-256 weights, SHA-256 tệp quyết định) và **commit trước khi mở test**. Notebook run 24 chỉ nhận `best.pt` có đúng SHA-256 đó.
+- **Dữ liệu:** 32 video `include=True` của `data/manifests/test_manifest_v1.csv`. SHA-256 của `.mp4` và `_LABELS.mat` phải khớp `results/W02/kaggle_run_01/checksum_verification.csv`; số frame giải mã phải bằng `frames_decoded` của annotation audit W2; nhãn offset0, số mục nhãn ≥ số frame.
+- **Thử logic:** notebook chạy cùng script trên 2 video **val** trước (`--split val`). Lỗi thì dừng, test chưa mở. Script từ chối `--max-videos` với test và từ chối chạy lại khi thư mục `w10_test` đã có.
+- **Ảnh detection:** frame 0, 10, 20, … giải mã từ `.mp4` (ADR-0004 mục 4, giống phần muc ảnh của W8–W9 trên val); không dùng ảnh JPEG. Vì vậy mAP test không so trực tiếp được với mAP val của run 13 (ảnh JPEG); so với val e1pipe của W9 thì cùng cách lấy ảnh.
+- **Lượt (b):** `predict` conf 0,001, NMS IoU 0,5 cùng lớp, imgsz 640, `max_det` 300 (mặc định Ultralytics), chỉ trên frame stride 10.
+- **Thứ tự khi hòa confidence:** sắp xếp ổn định theo thứ tự video (`video_id`), frame và thứ tự đầu ra của mô hình. Ultralytics dùng `argsort` không ổn định; trên dữ liệu tổng hợp không hòa, AP của bộ đánh giá bằng `ap_per_class` của Ultralytics 8.4.183 (test `tests/test_w10_test_metrics.py`).
+- **Lát cắt cỡ hộp:** dự đoán không khớp GT nào là FP ở mọi lát cắt; dự đoán khớp GT ngoài lát cắt bị bỏ qua (mục 2).
+- **Bootstrap:** 10.000 lần cho mAP@0.5, mAP@0.5:0.95, AP@0.5 từng lớp, P/R/F1 Drone tại 0,25, pooled track recall, ID switch/1.000 frame GT, event recall R0/R1, cảnh báo sai/giờ R0/R1 trên video không Drone, mức giảm cảnh báo sai R1 so với R0. Lát cắt theo cỡ hộp, theo video và độ trễ cảnh báo chỉ báo giá trị điểm.
+- **Kiểm chéo trong bộ đánh giá:** số TP/FP/GT tại conf 0,25 phải bằng `w7_postproc.det_metrics` từng lớp, nếu khác thì dừng.
+- **Tái lập:** Claude chạy lại `scripts/experiments/w10_test_metrics.py --check <test_metrics.json của Kaggle>` trên thư mục bằng chứng tải về; mọi giá trị phải khớp (số nguyên bằng nhau, số thực lệch ≤ 1e-6).
+- **neg_eval:** 21 video test không Drone được giữ (Airplane 9, Helicopter 8, Bird 4) là nguồn `svanstrom_test`; thời lượng tính từ số frame và fps.

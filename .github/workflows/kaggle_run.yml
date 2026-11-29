@@ -9,12 +9,12 @@ on:
         description: "Job Kaggle"
         required: true
         type: choice
-        options: [check, run18_bench, run19_neg_fbdsv, run20_stability, run21_neg_commons, run22_hn]
+        options: [check, run18_bench, run19_neg_fbdsv, run20_stability, run21_neg_commons, run22_hn, run24_test]
       commit:
         description: "SHA day du 40 ky tu (main da merge)"
         required: true
       config:
-        description: "run20_stability: C0/C1/C2 (bat buoc). run18_bench: C0/C1/C2 de chi chay mot cau hinh (run 18b), de trong = ca ke hoach. run21_neg_commons, run22_hn: v1 / v1+v2 / v2"
+        description: "run20_stability: C0/C1/C2 (bat buoc). run18_bench: C0/C1/C2 de chi chay mot cau hinh (run 18b), de trong = ca ke hoach. run21_neg_commons, run22_hn: v1 / v1+v2 / v2. run24_test: val (chi thu) / test (mo test mot lan)"
         required: false
         default: ""
       tag:
