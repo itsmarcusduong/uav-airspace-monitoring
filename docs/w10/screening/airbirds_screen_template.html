@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sàng lọc AirBirds</title>
+<style>
+:root { --bg:#f6f6f3; --card:#fff; --ink:#1c1c1a; --muted:#6b6b66; --line:#dcdcd6; --keep:#1f7a4d; --rej:#b3261e; --accent:#2f5fa7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#171716; --card:#22221f; --ink:#ecece6; --muted:#a3a39b; --line:#3a3a35; --keep:#4fbf86; --rej:#ef7a70; --accent:#7aa5e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+header h1 { font-size:16px; margin:0 12px 0 0; }
+select, button, input[type=file] { font:inherit; }
+button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:5px 10px; border-radius:6px; cursor:pointer; }
+button.keep.on { background:var(--keep); color:#fff; border-color:var(--keep); }
+button.rej.on { background:var(--rej); color:#fff; border-color:var(--rej); }
+.muted { color:var(--muted); }
+main { padding:12px 16px 80px; max-width:1500px; margin:0 auto; }
+.rules { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:12px; }
+.chain { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; margin:10px 0; }
+.chain.cur { outline:2px solid var(--accent); }
+.chain h2 { font-size:13px; margin:0 0 6px; font-weight:600; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.imgs { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+.imgs figure { margin:0; }
+.imgs canvas { width:100%; height:auto; background:#888; display:block; cursor:zoom-in; border-radius:4px; aspect-ratio:16/9; }
+.imgs figcaption { font-size:11px; color:var(--muted); }
+.row { display:flex; gap:8px; align-items:center; margin-top:6px; flex-wrap:wrap; }
+.row input[type=text] { flex:1; min-width:160px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); }
+#zoom { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; overflow:auto; z-index:10; }
+#zoom img { display:block; margin:0 auto; image-rendering:pixelated; }
+#zoom .bar { position:sticky; top:0; color:#eee; padding:8px 16px; background:rgba(0,0,0,.6); }
+@media (max-width:700px) { .imgs { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sàng lọc AirBirds (<span id="ver"></span>)</h1>
+  <label>Người sàng lọc <select id="who"><option value="">— chọn —</option><option>quang</option><option>an</option></select></label>
+  <span id="prog" class="muted"></span>
+  <label><input type="checkbox" id="onlyTodo"> chỉ chuỗi chưa quyết</label>
+  <button id="export">Xuất CSV</button>
+  <label class="muted">Nạp lại CSV đã xuất <input type="file" id="imp" accept=".csv"></label>
+</header>
+<main>
+  <div class="rules">
+    <b>Luật</b> (<code>docs/w10/neg_sources_v2_protocol.md</code> mục 3): với mỗi chuỗi, xem ảnh đầu, giữa, cuối. Chọn
+    <b>reject</b> nếu thấy drone hoặc vật nghi là UAV, hoặc ảnh hỏng; ngược lại <b>keep</b>. Chim là bình thường (chuỗi được chọn vì có chim).
+    Bấm ảnh để xem đủ 1920×1080. Phím: <kbd>1</kbd> keep, <kbd>2</kbd> reject, <kbd>↓</kbd>/<kbd>↑</kbd> chuỗi kế/trước.
+    Ảnh tải trực tiếp từ Hugging Face (revision <code id="rev"></code>, CC BY-NC-SA 4.0); trang này không chứa ảnh và không lưu ảnh.
+    Làm độc lập, không xem tệp của người kia. Quyết định tự lưu trong trình duyệt; xong thì <b>Xuất CSV</b> và gửi tệp.
+  </div>
+  <div id="list"></div>
+</main>
+<div id="zoom"><div class="bar"><span id="zname"></span> — bấm để đóng</div><img id="zimg" alt=""></div>
+<script>
+const DATA = /*__DATA__*/null;
+const BASE = `https://huggingface.co/datasets/${DATA.repo}/resolve/${DATA.revision}/`;
+const $ = s => document.querySelector(s);
+let who = "", dec = {}, cur = 0;
+$("#ver").textContent = DATA.version; $("#rev").textContent = DATA.revision.slice(0, 12);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+// ---- doc mot muc zip bang HTTP Range, giai nen deflate-raw (chi trong bo nho)
+async function entryBlob(part, e) {
+  const u = `${BASE}images${part}.zip`;
+  const end = e.offset + 30 + e.name.length + 512 + e.csize;
+  const r = await fetch(u, { headers: { Range: `bytes=${e.offset}-${end}` } });
+  if (r.status !== 206) throw new Error(`HTTP ${r.status}`);
+  const b = new Uint8Array(await r.arrayBuffer()); const v = new DataView(b.buffer);
+  if (v.getUint32(0, true) !== 0x04034b50) throw new Error("khong phai local header");
+  const s = 30 + v.getUint16(26, true) + v.getUint16(28, true);
+  const data = b.subarray(s, s + e.csize);
+  if (e.method === 0) return new Blob([data], { type: "image/png" });
+  const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+  return new Blob([out], { type: "image/png" });
+}
+let active = 0; const queue = [];
+function limit(fn) { return new Promise((res, rej) => { queue.push([fn, res, rej]); pump(); }); }
+function pump() { while (active < 4 && queue.length) { const [fn, res, rej] = queue.shift(); active++; fn().then(res, rej).finally(() => { active--; pump(); }); } }
+
+async function draw(canvas, part, e) {
+  try {
+    const blob = await limit(() => entryBlob(part, e));
+    const bm = await createImageBitmap(blob, { resizeWidth: 640, resizeQuality: "high" });
+    canvas.width = bm.width; canvas.height = bm.height; canvas.getContext("2d").drawImage(bm, 0, 0); bm.close();
+  } catch (err) { const c = canvas.getContext("2d"); canvas.width = 640; canvas.height = 360; c.fillStyle = "#933"; c.fillRect(0, 0, 640, 360);
+    c.fillStyle = "#fff"; c.font = "20px sans-serif"; c.fillText("Lỗi tải: " + err.message, 20, 40); canvas.dataset.err = "1"; }
+}
+async function zoom(part, e) {
+  $("#zname").textContent = e.name + " (đang tải…)"; $("#zoom").style.display = "block";
+  const blob = await limit(() => entryBlob(part, e)); const u = URL.createObjectURL(blob);
+  $("#zimg").onload = () => URL.revokeObjectURL(u); $("#zimg").src = u; $("#zname").textContent = e.name;
+}
+$("#zoom").onclick = () => { $("#zoom").style.display = "none"; $("#zimg").removeAttribute("src"); };
+
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting && !x.target.dataset.done) { x.target.dataset.done = "1";
+  const c = DATA.chains[+x.target.dataset.i]; x.target.querySelectorAll("canvas").forEach((cv, k) => draw(cv, c.part, c.samples[k])); } }), { rootMargin: "600px" });
+
+function render() {
+  const L = $("#list"); L.innerHTML = "";
+  DATA.chains.forEach((c, i) => {
+    if ($("#onlyTodo").checked && dec[c.id]) return;
+    const d = document.createElement("section"); d.className = "chain"; d.dataset.i = i; d.id = "c" + i;
+    d.innerHTML = `<h2><span>${i + 1}/${DATA.chains.length}</span><code>${c.id}</code><span class="muted">${c.n} ảnh · ${(c.n / 5).toFixed(1)} s ở 5 fps · ${c.main ? "số đo chính" : "độ nhạy (3–9 ảnh)"}</span></h2>
+      <div class="imgs">${c.samples.map((e, k) => `<figure><canvas width="640" height="360"></canvas><figcaption>${["đầu", "giữa", "cuối"][k]} · ${e.name.split("/")[1]}</figcaption></figure>`).join("")}</div>
+      <div class="row"><button class="keep">keep (1)</button><button class="rej">reject (2)</button><input type="text" placeholder="ghi chú (bắt buộc khi reject)"></div>`;
+    const [bk, br] = d.querySelectorAll("button"); const note = d.querySelector("input");
+    const paint = () => { bk.classList.toggle("on", dec[c.id]?.decision === "keep"); br.classList.toggle("on", dec[c.id]?.decision === "reject"); };
+    note.value = dec[c.id]?.note || "";
+    bk.onclick = () => setDec(i, "keep"); br.onclick = () => setDec(i, "reject");
+    note.onchange = () => { if (dec[c.id]) { dec[c.id].note = note.value; save(); } };
+    d.querySelectorAll("canvas").forEach((cv, k) => cv.onclick = () => zoom(c.part, c.samples[k]));
+    d.paint = paint; paint(); L.appendChild(d); io.observe(d);
+  });
+  progress();
+}
+function setDec(i, v) {
+  if (!who) { alert("Chọn người sàng lọc trước"); return; }
+  const c = DATA.chains[i]; const card = $("#c" + i);
+  dec[c.id] = { decision: v, note: card?.querySelector("input").value || "", time: new Date().toISOString() };
+  save(); card?.paint(); progress(); cur = i; next(1);
+}
+function save() { if (who) store.set(`airbirds_${DATA.version}_${who}`, dec); }
+function progress() {
+  const n = DATA.chains.length, done = DATA.chains.filter(c => dec[c.id]).length;
+  const mainN = DATA.chains.filter(c => c.main).length, mainDone = DATA.chains.filter(c => c.main && dec[c.id]).length;
+  $("#prog").textContent = `${done}/${n} chuỗi đã quyết (chính ${mainDone}/${mainN})`;
+}
+function next(step) {
+  const cards = [...document.querySelectorAll(".chain")]; if (!cards.length) return;
+  let k = cards.findIndex(x => +x.dataset.i === cur); k = Math.max(0, Math.min(cards.length - 1, k + step));
+  cards.forEach(x => x.classList.remove("cur")); cards[k].classList.add("cur"); cur = +cards[k].dataset.i;
+  cards[k].scrollIntoView({ block: "center", behavior: "smooth" });
+}
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT" || $("#zoom").style.display === "block") return;
+  if (ev.key === "1") setDec(cur, "keep"); else if (ev.key === "2") setDec(cur, "reject");
+  else if (ev.key === "ArrowDown") { ev.preventDefault(); next(1); } else if (ev.key === "ArrowUp") { ev.preventDefault(); next(-1); }
+});
+$("#who").onchange = () => { who = $("#who").value; dec = (who && store.get(`airbirds_${DATA.version}_${who}`)) || {}; render(); };
+$("#onlyTodo").onchange = render;
+$("#export").onclick = () => {
+  if (!who) { alert("Chọn người sàng lọc trước"); return; }
+  const miss = DATA.chains.filter(c => c.main && !dec[c.id]).length;
+  const noNote = DATA.chains.filter(c => dec[c.id]?.decision === "reject" && !dec[c.id].note.trim()).length;
+  if ((miss || noNote) && !confirm(`Còn ${miss} chuỗi chính chưa quyết, ${noNote} reject chưa ghi chú. Vẫn xuất?`)) return;
+  const q = s => `"${String(s).replaceAll('"', '""')}"`;
+  const rows = ["chain_id,decision,note,reviewer,time,version"].concat(DATA.chains.filter(c => dec[c.id]).map(c =>
+    [c.id, dec[c.id].decision, q(dec[c.id].note), who, dec[c.id].time, DATA.version].join(",")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + rows.join("\n") + "\n"], { type: "text/csv" }));
+  a.download = `neg_airbirds_screen_${who}.csv`; a.click();
+};
+$("#imp").onchange = async ev => {
+  if (!who) { alert("Chọn người sàng lọc trước"); return; }
+  const t = (await ev.target.files[0].text()).replace(/^﻿/, ""); const lines = t.trim().split(/\r?\n/).slice(1);
+  for (const ln of lines) { const m = ln.match(/^([^,]+),(keep|reject),("(?:[^"]|"")*"|[^,]*),[^,]*,([^,]*)/); if (m) dec[m[1]] = { decision: m[2], note: m[3].replace(/^"|"$/g, "").replaceAll('""', '"'), time: m[4] }; }
+  save(); render();
+};
+render();
+</script>
+</body>
+</html>
