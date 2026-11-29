@@ -25,3 +25,6 @@ Thumbs.db
 # Generated weekly-report QA files; final submission PDFs in reports/ are tracked.
 tmp/
 output/
+
+# API cache (commons_manifest --v2)
+.cache/
