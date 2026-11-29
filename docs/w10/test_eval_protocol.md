@@ -1,0 +1,59 @@
+# Giao thức đánh giá tập test khả kiến (W10 #161)
+
+- **Trạng thái:** tiền đăng ký; phải được merge trước khi mở nhãn/kết quả test. Nếu đã mở test, mọi thay đổi sau đó chỉ là phân tích thăm dò, không thay giao thức chính.
+- **Chủ trì:** An; **review:** Quang.
+- **Phạm vi:** split v1, modality khả kiến; test được dùng một lần để ước lượng kết quả cuối, không chọn mô hình hay ngưỡng.
+
+## 1. Khóa dữ liệu và cấu hình trước khi chạy
+
+1. Lấy các video `V_*` có `split=test` từ `data/splits/video_split_v1.csv` (43 video ban đầu). Áp dụng đúng quyết định bao gồm/loại video đã đóng băng trong `results/W03/kaggle_run_03b/export_evidence/inclusion_decisions.csv`, như khi tạo tập val 38/43. Ghi danh sách video giữ lại và loại ra, lý do, số frame dự kiến và SHA-256 vào manifest của lần chạy **trước khi chạy mô hình**. Không ép test có cùng số video với val; không loại video dựa trên dự đoán hoặc kết quả test. Chỉ áp dụng loại ảnh lỗi nếu đã có danh sách loại ảnh test-blind được đóng băng trước; không chuyển danh sách 40 ảnh bị loại của val sang test.
+2. Dùng offset nhãn `offset0` theo ADR-0006 và chỉ các frame có nhãn hợp lệ theo chính sách ADR-0003/ADR-0004. Frame ngoài phạm vi nhãn không tự động được tính là âm tính.
+3. Chọn duy nhất mô hình/weights theo luật validation ở ADR-0011 mục 4: `e1-yolo-v1` hoặc `e1-yolo-v1-hn`. Trước khi mở test, ghi tên mô hình, seed/checkpoint, SHA-256 weights và quyết định chọn. Không đổi mô hình, checkpoint hay luật chọn dựa trên test. Nếu báo cáo so sánh hai mô hình đã được chỉ định trước, chạy từng mô hình đúng một lần và không dùng test để chọn mô hình thắng.
+4. Khóa inference/runtime: C0 (PyTorch fp32), `imgsz=640`, batch 1, tiền xử lý và NMS cùng lớp IoU 0,5 theo W8. Chạy `predict` một lượt trên mỗi video được giữ lại; lưu predictions với ngưỡng sàn confidence 0,001 để tính AP. Từ chính predictions đó, lọc `conf >= 0,1` làm đầu vào tracker như pipeline W9; không chạy `model.val()` thay cho đường `predict`.
+5. Khóa tracking/cảnh báo: ByteTrack-e1 (`configs/tracker_bytetrack_e1.yaml`), luật R0/R1 (`configs/alert_e1.yaml`), ROI `center_hex`, điểm đại diện `center`, cấu hình C0. Lưu SHA-256 của cấu hình, commit mã, phiên bản thư viện và thông tin GPU.
+6. Mỗi cấu hình đã khóa chỉ chạy một lần. Nếu lỗi hạ tầng khiến lần chạy không hợp lệ, chỉ được chạy lại nguyên cấu hình sau khi lưu log và lý do; không chọn phần chạy có kết quả thuận lợi hơn. Không dò ngưỡng, ROI, NMS, weights hoặc tham số tracker trên test.
+
+## 2. Detection
+
+Tính từ predictions đã lưu của `predict`, không lấy metric từ `model.val()`. Ghi rõ số video/ảnh/frame và số hộp GT trong mọi bảng.
+
+- Báo mAP@0.5 và mAP@0.5:0.95 (các ngưỡng IoU 0,50–0,95 bước 0,05), AP theo lớp, cỡ hộp và video; báo P/R/F1 theo lớp, cỡ hộp GT và video. Ở mỗi IoU, ghép prediction với GT cùng lớp theo confidence giảm dần, mỗi prediction/GT tối đa một ghép; tính AP bằng precision envelope và nội suy 101 điểm theo evaluator Ultralytics 8.4.183. Với lát cắt cỡ hộp, GT ngoài lát cắt và prediction chỉ khớp với GT ngoài lát cắt được bỏ qua; với lát cắt video, AP tính cho lớp GT của video. Lưu predictions và phiên bản/script đánh giá để tái lập. Ngưỡng sàn 0,001 chỉ giữ đủ candidates cho đường cong AP, không phải ngưỡng vận hành.
+- Báo P/R/F1 tại **conf=0,25**, không chọn lại ngưỡng. Ghép dự đoán theo confidence giảm dần, IoU ≥ 0,5, cùng lớp, mỗi GT và prediction được ghép tối đa một lần; dùng cùng cách tính với `scripts/experiments/w7_postproc.py::det_metrics`.
+- Báo P/R/F1 theo lớp, theo cỡ hộp GT và theo video; kèm ma trận nhầm có hàng/cột nền. Giữ cách ghép ma trận của W7: ghép hình học tại IoU ≥ 0,5 để phân biệt lỗi nhầm lớp, hộp GT không được ghép vào cột nền và prediction không được ghép vào hàng nền.
+- Phân nhóm cỡ hộp theo diện tích GT trên ảnh gốc: nhỏ `<32² px²`, vừa `32²–<96² px²`, lớn `≥96² px²` (cùng quy ước `w3_analyze_baseline.py`). Với lát cắt không có GT, ghi `N/A`, không ghi 0.
+- So với ADR-0005, ghi PASS/FAIL riêng cho Drone: AP@0.5 ≥ 0,80; precision ≥ 0,85 và recall ≥ 0,85 tại conf=0,25. Giữ nguyên các ngưỡng này dù kết quả không đạt.
+
+## 3. Tracking
+
+Dẫn xuất GT theo ADR-0008: mỗi video có một ID mục tiêu; frame chỉ tính là GT khi có hộp nhãn offset0. Mỗi frame GT được ghép với track có IoU lớn nhất, không xét lớp; khớp khi IoU ≥ 0,5.
+
+Báo pooled track recall, ID switch trên 1.000 frame GT, fragment; kèm số frame GT, số frame ghép và bảng theo video/lớp. ID switch là lần đổi ID giữa hai frame GT được ghép liên tiếp, bỏ qua đoạn mất ghép; fragment là lần chuyển từ không ghép sang ghép sau lần ghép đầu. **Không báo HOTA hoặc IDF1** vì bộ dữ liệu không có ID ground truth độc lập (ADR-0008).
+
+## 4. Cảnh báo R0/R1
+
+Dùng cùng predictions/tracks của lần inference đã khóa. R0 dùng detection Drone với `conf >= 0,25`; R1 dùng track ByteTrack-e1 và ngưỡng bằng chứng trong cấu hình ADR-0009. Không đổi ROI, điểm đại diện hay luật.
+
+- GT sự kiện chỉ trên video Drone: tâm hộp GT ở trong `center_hex` liên tục ≥ 0,3 giây; gộp sự kiện cách nhau ≤ 1 giây. Cảnh báo khớp khi khoảng thời gian cảnh báo giao khoảng sự kiện mở rộng ±1 giây (ADR-0009).
+- Báo event recall R0 và R1, số cảnh báo khớp/không khớp, cảnh báo sai trên video Drone riêng, và độ trễ theo sự kiện `alert_start - event_start` (trung vị, giây; giá trị âm là cảnh báo sớm). Kèm số sự kiện và số cảnh báo làm mẫu.
+- Trên video test không Drone, mọi cảnh báo là cảnh báo sai. Báo số cảnh báo R0/R1, số giờ video và cảnh báo sai/giờ; ghi riêng nguồn `svanstrom_test` trong `neg_eval`, không gộp với nguồn Commons, AirBirds hay FBD-SV.
+- Đối chiếu mục tiêu cảnh báo ADR-0005 tại `center_hex`/`center`: mức giảm cảnh báo sai R1 so với R0 ≥30% và event recall R1 không thấp hơn R0 quá 0,05. Nếu R0 có 0 cảnh báo sai, ghi `UNDETERMINED` cho tỷ lệ giảm theo ADR-0009; không diễn giải 0/0 thành đạt.
+
+## 5. Đơn vị thống kê và khoảng tin cậy
+
+- Đơn vị lấy mẫu là **video**, không phải frame, detection hay event. Báo point estimate và CI 95% cho các metric tổng hợp; đồng thời lưu metric và support từng video để phân tích.
+- Dùng bootstrap phân tầng theo lớp video, lấy mẫu có hoàn lại trong từng lớp và giữ số video/lớp như tập được giữ lại; **10.000** lần, seed cố định **20261129**. CI percentile là phân vị 2,5% và 97,5%. Trong mỗi lần lấy mẫu, tính lại metric từ các video được chọn; với các tỷ lệ, cộng numerator/denominator rồi chia, không lấy trung bình không trọng số các tỷ lệ video.
+- Với so sánh hai mô hình được khai báo trước, dùng cùng một mẫu video ở mỗi lần bootstrap (paired bootstrap) và báo CI của chênh lệch metric. Không đổi mô hình thắng theo CI hay point estimate trên test.
+- Nếu một metric không xác định trong một lần bootstrap (mẫu không có mẫu số), loại lần đó khỏi CI và ghi số lần bị loại; nếu CI không tính được thì báo `N/A`, không thay bằng 0.
+
+## 6. Kiểm tra trước khi tin kết quả
+
+1. Trước khi mở test, lưu manifest gồm danh sách video giữ/loại, lý do, SHA-256 của split, quyết định bao gồm/loại, video/nhãn, weights, configs và commit mã; xác nhận lựa chọn mô hình chỉ dựa trên val.
+2. Đọc video và ghi số frame đã giải mã. Số frame phải khớp metadata của video. Thiếu/lỗi frame hoặc lệch số frame làm lần chạy `INVALID`; dừng và ghi lỗi, không lặng lẽ bỏ video.
+3. Tính metrics trong Kaggle và chạy evaluator offline trên cùng predictions/GT đã lưu. Số video, frame, detection, GT và confusion counts phải khớp chính xác; metric số thực phải lệch không quá `1e-6`. Nếu khác, dừng diễn giải cho tới khi tìm được nguyên nhân và tái lập được cùng kết quả.
+4. Lưu summary CSV/JSON, per-video CSV, confusion matrix, log và SHA-256 đầu ra. Không đưa video, frame hay weights vào Git.
+
+## 7. Giới hạn và báo cáo
+
+- Ghi số video khả kiến thực sự được giữ sau áp dụng quyết định dữ liệu đóng băng; số này có thể khác 38 video val. Test là split theo video nhưng ADR-0003 không bảo đảm loại trừ cảnh/nền trùng giữa các split.
+- Báo riêng kết quả trên test với kết quả val; không gộp hai split. Ghi PASS/FAIL theo chỉ tiêu ADR-0005 và các giới hạn dữ liệu/nhãn; không điều chỉnh luật sau khi xem test.
+- Nếu phát hiện lỗi dữ liệu hoặc evaluator sau khi mở test, giữ nguyên kết quả và log đã có, ghi rõ lỗi; mọi lần chạy sửa lỗi là phân tích thăm dò cho tới khi có giao thức/ADR mới và một tập đánh giá độc lập.

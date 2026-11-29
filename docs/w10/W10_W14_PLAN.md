@@ -42,7 +42,7 @@ Viết 29/11/2026, trước khi mở test và trước khi có danh sách ứng 
 | 10.6 | Job Kaggle: tải, kiểm SHA, chuẩn hóa Commons v1 (+ v2 khi xong); đo C0 trên `neg_eval`; xuất frame stride 10 của `neg_train` | Quang | 10.4 (10.5) | khoảng 1 giờ |
 | 10.7 | Train `e1-yolo-v1-hn` 3 seed (ADR-0011 mục 4: chỉ thêm `neg_train`, nhãn rỗng) + đánh giá val + đo `neg_eval` | Quang | 10.6 | khoảng 1,5 giờ (20 phút/seed) |
 | 10.8 | Áp luật ADR-0011 mục 4 → chọn v1 hoặc `-hn` | Quang, An kiểm | 10.7 | — |
-| 10.9 | Giao thức đánh giá test (metric, theo lớp/cỡ hộp/video, R0/R1, GT dẫn xuất ADR-0008, bootstrap theo video) — commit trước khi mở test | An viết, Quang review | — | — |
+| 10.9 | [Giao thức đánh giá test](test_eval_protocol.md) (metric, theo lớp/cỡ hộp/video, R0/R1, GT dẫn xuất ADR-0008, bootstrap theo video) — commit trước khi mở test | An viết, Quang review | — | — |
 | 10.10 | **Mở test**: detection + tracking + cảnh báo với mô hình đã chọn; cộng test không Drone vào neg_eval | Quang | 10.8, 10.9 | khoảng 1 giờ |
 | 10.11 | Phân tích lỗi trên test (lớp, cỡ hộp, video, ma trận nhầm) | An | 10.10 | — |
 | 10.12 | Báo cáo W10, v0.10, Evidence/W10 | Quang | 10.10 | — |
