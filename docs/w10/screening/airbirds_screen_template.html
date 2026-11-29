@@ -40,6 +40,7 @@ main { padding:12px 16px 80px; max-width:1500px; margin:0 auto; }
   <span id="prog" class="muted"></span>
   <label><input type="checkbox" id="onlyTodo"> chỉ chuỗi chưa quyết</label>
   <button id="export">Xuất CSV</button>
+  <button id="retry">Tải lại ảnh lỗi</button>
   <label class="muted">Nạp lại CSV đã xuất <input type="file" id="imp" accept=".csv"></label>
 </header>
 <main>
@@ -63,12 +64,25 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || "nul
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 // ---- doc mot muc zip bang HTTP Range, giai nen deflate-raw (chi trong bo nho)
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function fetchRange(u, a, b) {               // thu lai 4 lan (mang chap chon, 429/5xx)
+  let last;
+  for (let k = 0; k < 4; k++) {
+    try {
+      const r = await fetch(u, { headers: { Range: `bytes=${a}-${b}` } });
+      if (r.status === 206) return new Uint8Array(await r.arrayBuffer());
+      last = new Error(`HTTP ${r.status}`);
+      if (r.status !== 429 && r.status < 500) throw last;
+    } catch (err) { last = err; }
+    await sleep(1500 * 2 ** k);
+  }
+  throw last;
+}
 async function entryBlob(part, e) {
   const u = `${BASE}images${part}.zip`;
   const end = e.offset + 30 + e.name.length + 512 + e.csize;
-  const r = await fetch(u, { headers: { Range: `bytes=${e.offset}-${end}` } });
-  if (r.status !== 206) throw new Error(`HTTP ${r.status}`);
-  const b = new Uint8Array(await r.arrayBuffer()); const v = new DataView(b.buffer);
+  const b = await fetchRange(u, e.offset, end);
+  const v = new DataView(b.buffer);
   if (v.getUint32(0, true) !== 0x04034b50) throw new Error("khong phai local header");
   const s = 30 + v.getUint16(26, true) + v.getUint16(28, true);
   const data = b.subarray(s, s + e.csize);
@@ -78,15 +92,18 @@ async function entryBlob(part, e) {
 }
 let active = 0; const queue = [];
 function limit(fn) { return new Promise((res, rej) => { queue.push([fn, res, rej]); pump(); }); }
-function pump() { while (active < 4 && queue.length) { const [fn, res, rej] = queue.shift(); active++; fn().then(res, rej).finally(() => { active--; pump(); }); } }
+function pump() { while (active < 3 && queue.length) { const [fn, res, rej] = queue.shift(); active++; fn().then(res, rej).finally(() => { active--; pump(); }); } }
 
 async function draw(canvas, part, e) {
+  delete canvas.dataset.err;
   try {
     const blob = await limit(() => entryBlob(part, e));
     const bm = await createImageBitmap(blob, { resizeWidth: 640, resizeQuality: "high" });
     canvas.width = bm.width; canvas.height = bm.height; canvas.getContext("2d").drawImage(bm, 0, 0); bm.close();
   } catch (err) { const c = canvas.getContext("2d"); canvas.width = 640; canvas.height = 360; c.fillStyle = "#933"; c.fillRect(0, 0, 640, 360);
-    c.fillStyle = "#fff"; c.font = "20px sans-serif"; c.fillText("Lỗi tải: " + err.message, 20, 40); canvas.dataset.err = "1"; }
+    c.fillStyle = "#fff"; c.font = "18px sans-serif"; c.fillText("Lỗi tải (bấm \"Tải lại ảnh lỗi\"):", 20, 40);
+    c.fillText(String(err && (err.name + ": " + err.message)).slice(0, 60), 20, 70); canvas.dataset.err = "1";
+    console.error("AirBirds", e.name, err); }
 }
 async function zoom(part, e) {
   $("#zname").textContent = e.name + " (đang tải…)"; $("#zoom").style.display = "block";
@@ -141,6 +158,9 @@ document.addEventListener("keydown", ev => {
 });
 $("#who").onchange = () => { who = $("#who").value; dec = (who && store.get(`airbirds_${DATA.version}_${who}`)) || {}; render(); };
 $("#onlyTodo").onchange = render;
+$("#retry").onclick = () => document.querySelectorAll("canvas[data-err]").forEach(cv => {
+  const card = cv.closest(".chain"); const c = DATA.chains[+card.dataset.i];
+  const k = [...card.querySelectorAll("canvas")].indexOf(cv); draw(cv, c.part, c.samples[k]); });
 $("#export").onclick = () => {
   if (!who) { alert("Chọn người sàng lọc trước"); return; }
   const miss = DATA.chains.filter(c => c.main && !dec[c.id]).length;
