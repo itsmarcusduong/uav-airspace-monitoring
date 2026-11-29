@@ -33,6 +33,8 @@ JOBS = {
     "run19_neg_fbdsv": {"notebook": "w9_run19_neg_fbdsv.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-fbd-sv-2024"], "gpu": True},
     "run20_stability": {"notebook": "w9_run20_stability.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run21_neg_commons": {"notebook": "w10_run21_neg_commons.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
+    "run22_hn": {"notebook": "w10_run22_hn.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw", f"{USER}/e1-fbd-sv-2024"], "gpu": True,
+                 "kernels": [f"{USER}/e1-w3-run03b"]},
     "run23_airbirds": {"notebook": "w10_run23_airbirds.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
@@ -138,6 +140,10 @@ def main() -> int:
     vals = {"COMMIT": a.commit, "RUNNER": "github-actions"}
     if a.job == "run20_stability":
         vals["CONFIG"] = a.config
+    if a.job == "run22_hn":
+        if a.config not in ("v1", "v1+v2", "v2"):
+            raise SystemExit("run22_hn can --config v1 / v1+v2 / v2 (manifest Commons cho neg_train va neg_eval)")
+        vals["MANIFESTS"] = a.config
     if a.job == "run23_airbirds":                           # --config: cac phan images<k>.zip, vd. "0 1 2 3"
         parts = a.config.split()
         if not parts or parts != [str(k) for k in range(len(parts))]:
