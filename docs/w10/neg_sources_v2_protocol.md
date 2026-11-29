@@ -53,6 +53,26 @@ Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Huggin
 5. Thời lượng tính = số ảnh giữ lại / 5. Đây là thời lượng các đoạn **có chim** do nhóm tác giả chọn, không phải giám sát liên tục, nên tần suất cảnh báo sai của AirBirds là trường hợp bất lợi (nhiều chim). Báo riêng nguồn (ADR-0011 mục 7); dòng tổng thời lượng `neg_eval` ghi **hai số**: không gồm AirBirds và gồm AirBirds, để người đọc thấy phần 120 phút đến từ đâu.
 6. Ước lượng thô [INFERENCE]: khoảng 3.400 ảnh hợp lệ mỗi phần, tức khoảng 11 phút; tải theo thứ tự images0, images1, … tới khi đủ khoảng 60 phút hoặc hết ngân sách (khoảng 6 phần, mỗi phần 12–22 GB, xử lý rồi xóa từng phần).
 
+### 3c. Thực thi (viết 29/11 sau khi đọc mục lục zip, trước khi sàng lọc và trước khi chạy detector)
+Đọc mục lục `images0.zip`…`images9.zip` (chỉ tên tệp, kích thước, vị trí; không xem nội dung ảnh) bằng HTTP Range trong trình duyệt, revision `7317638…` [WEB SOURCE, 29/11/2026]. Áp quy tắc 3b:
+
+| Phần | GB | Tệp có tên thời gian | Chuỗi | Chuỗi ≥ 10 ảnh | Ảnh trong chuỗi ≥ 10 | Phút ở 5 fps | Chuỗi 3–9 ảnh |
+|---|---|---|---|---|---|---|---|
+| 0 | 13,3 | 8.501/10.000 | 2.477 | 162 | 3.386 | 11,3 | 680 |
+| 1 | 13,7 | 10.000 | 1.979 | 226 | 5.493 | 18,3 | 632 |
+| 2 | 13,3 | 10.000 | 2.236 | 246 | 5.338 | 17,8 | 620 |
+| 3 | 12,1 | 10.000 | 2.219 | 231 | 6.032 | 20,1 | 487 |
+
+(Phần 4–8 còn 803 chuỗi ≥ 10 ảnh; phần 9 không có tên thời gian nên không dùng được theo quy tắc 3b.1.) Phần 0 khớp số đã đếm trên `labels0.zip` ở mục 3b.
+
+**Quyết định** [DECISION]:
+1. **Phần 0–3** (theo thứ tự): 865 chuỗi chính, 74,2 phút trước sàng lọc. Mục tiêu khoảng 60 phút (3b.6) sau sàng lọc. Nếu sau sàng lọc còn dưới 60 phút thì thêm phần 4, không chọn chuỗi theo nội dung.
+2. **Phân tích độ nhạy ≥ 3 ảnh** chỉ trên **phần 0**, với 200 chuỗi 3–9 ảnh đầu tiên theo `chain_id` (thứ tự tên, không theo nội dung), để giới hạn công sàng lọc. So sánh: phần 0 chuỗi ≥ 10 ảnh với phần 0 mọi chuỗi đã sàng lọc ≥ 3 ảnh. Chuỗi 3–9 ảnh không nằm trong 200 chuỗi này chưa được sàng lọc nên không dùng.
+3. **Chỉ mục** do `scripts/dataset/airbirds_index.py index` tạo (chạy trên máy có Internet); chỉ chứa tên tệp, vị trí trong zip, CRC-32 và chuỗi. Không có ảnh, không có nhãn. Số chuỗi phải khớp bảng trên; nếu khác thì dừng.
+4. **Sàng lọc** bằng `docs/w10/screening/sang_loc_airbirds_v1.html` (sinh bằng `airbirds_index.py screen-html`): trang đọc ba ảnh mẫu (đầu, giữa, cuối) trực tiếp từ Hugging Face bằng HTTP Range, giải nén trong trình duyệt, không lưu ảnh. Hai người làm độc lập, xuất `neg_airbirds_screen_quang.csv` và `neg_airbirds_screen_an.csv`. Gộp bằng `airbirds_index.py finalize`: chuỗi chính phải có quyết định trong cả hai tệp; chỉ giữ chuỗi cả hai `keep`.
+5. **Đo** bằng job Kaggle run 23 (`scripts/kaggle/w10_neg_airbirds.py`): đọc từng ảnh bằng HTTP Range, kiểm CRC-32 với mục lục zip, chỉ giữ trong bộ nhớ (không ghi đĩa, không có trong Output). Cắt giữa 5:4 (1350×1080, cùng phép cắt của `w9_neg_fbdsv.VF`), resize 640×512 bicubic, đưa vào e1pipe C0 như video 5 fps. Mô hình: v1 `s20261030` và mô hình chọn cho test nếu khác v1.
+6. **Báo cáo**: khối chính (phần 0–3, chuỗi ≥ 10 ảnh) và hai khối độ nhạy của phần 0; mỗi khối có số chuỗi, phút, R0/R1, cận trên Poisson 95%, số chuỗi có cảnh báo sai, số cảnh báo R1 còn mở lúc hết chuỗi (chốt tại EOF: `last_in ≥ n − 1 − timeout`), tỷ lệ frame có Drone ở conf ≥ 0,25, số hộp chim có nhãn (trong vùng cắt) bị gọi là Drone ở IoU ≥ 0,3.
+
 ## 4. DVIDS (dự phòng)
 - Chỉ dùng nếu sau Commons v2 và AirBirds tổng `neg_eval` vẫn dưới 120 phút. Khi đó viết phụ lục riêng (xử lý gói B-roll ghép nhiều cảnh, phù hiệu, câu miễn trừ của Bộ Quốc phòng Mỹ).
 

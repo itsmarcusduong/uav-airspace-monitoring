@@ -6,7 +6,13 @@
 
 ## 1. Khóa dữ liệu và cấu hình trước khi chạy
 
-1. Lấy các video `V_*` có `split=test` từ `data/splits/video_split_v1.csv` (43 video ban đầu). `results/W03/kaggle_run_03b/export_evidence/inclusion_decisions.csv` chỉ có quyết định cho train/val, không có test. Với 43 video khả kiến, dùng quyết định W3 đã đóng băng trong `results/W03/review/review_assignment_w3.csv`, cột `review_quang_v2`: 33 `OK`, 8 `SAI_NHAN`, 2 `KHONG_RO`. Áp dụng cùng chính sách của `scripts/kaggle/w3_export_yolo.py` (loại `SAI_NHAN`, giữ `KHONG_RO`), nên tối đa 35/43 video qua bước review này. Sau đó áp dụng các điều kiện loại theo `label_kind`/`plus1` của exporter; số cuối có thể thấp hơn 35. Ghi danh sách video giữ lại và loại ra, lý do, số frame dự kiến và SHA-256 vào manifest của lần chạy **trước khi chạy mô hình**. Không ép test có cùng số video với val; không loại video dựa trên dự đoán hoặc kết quả test. Chỉ áp dụng loại ảnh lỗi nếu đã có danh sách loại ảnh test-blind được đóng băng trước; không chuyển danh sách 40 ảnh bị loại của val sang test.
+1. Lấy các video `V_*` có `split=test` từ `data/splits/video_split_v1.csv` (43 video ban đầu). `results/W03/kaggle_run_03b/export_evidence/inclusion_decisions.csv` chỉ có quyết định cho train/val, không có test. Với 43 video này, áp dụng **đúng hàm quyết định** của `scripts/kaggle/w3_export_yolo.py` (`stage_decide`, run 03b):
+   - review: ưu tiên `verdict` > `review_quang_v2` > `review_quang` trong `results/W03/review/review_assignment_w3.csv`, nối theo `video_id`. Cột `split` của tệp review là của **bản chia cũ (W2)**, không dùng. Loại `SAI_NHAN`; giữ `KHONG_RO` và video không có review.
+   - `label_kind` (annotation audit W2): loại `minus`/`plusN`; giữ `plus1` với `offset0` khi nhóm modality|lớp|plus1 đạt độ nhạy IoU của run 03a (đóng băng từ W3) hoặc video `all_absent`.
+   - Kết quả đã tính trước khi chạy mô hình (`scripts/experiments/w10_test_manifest.py` → `data/manifests/test_manifest_v1.csv` và `.json`): review 19 `OK`, 10 `SAI_NHAN`, 2 `KHONG_RO`, 12 chưa review; `label_kind` 17 `equal`, 23 `plus1`, 3 `minus`. **Giữ 32/43** (Airplane 9, Bird 4, Drone 11, Helicopter 8); loại 10 `SAI_NHAN` và 1 `minus` (`V_HELICOPTER_058`). Cùng hàm áp lên val tái tạo đúng 38/43 của run 03b; SHA-256 của split và audit khớp `inputs.json` của run 03b (sau khi đổi LF→CRLF).
+   - Số liệu cũ "33 `OK`, 8 `SAI_NHAN`, 2 `KHONG_RO`, tối đa 35/43" ở bản trước của mục này là **sai**: được đếm theo cột `split` cũ của tệp review (xem mục 8).
+   
+   Không ép test có cùng số video với val; không loại video dựa trên dự đoán hoặc kết quả test. Chỉ áp dụng loại ảnh lỗi nếu đã có danh sách loại ảnh test-blind được đóng băng trước; không chuyển danh sách 40 ảnh bị loại của val sang test.
 2. Dùng offset nhãn `offset0` theo ADR-0006 và chỉ các frame có nhãn hợp lệ theo chính sách ADR-0003/ADR-0004. Frame ngoài phạm vi nhãn không tự động được tính là âm tính.
 3. Chọn duy nhất mô hình/weights theo luật validation ở ADR-0011 mục 4: `e1-yolo-v1` hoặc `e1-yolo-v1-hn`. Trước khi mở test, ghi tên mô hình, seed/checkpoint, SHA-256 weights và quyết định chọn. Không đổi mô hình, checkpoint hay luật chọn dựa trên test. Nếu báo cáo so sánh hai mô hình đã được chỉ định trước, chạy từng mô hình đúng một lần và không dùng test để chọn mô hình thắng.
 4. Khóa inference/runtime: C0 (PyTorch fp32), cùng weights, `imgsz=640`, batch 1, tiền xử lý và NMS cùng lớp IoU 0,5 theo W8. Chạy đúng hai lượt inference trên mỗi video được giữ lại: (a) `e1pipe` C0 với detector `conf=0,1`, đúng pipeline đã benchmark, dùng đầu ra cho detection ở ngưỡng vận hành, tracking và cảnh báo; (b) `predict` với ngưỡng sàn `conf=0,001`, chỉ dùng đầu ra để tính AP. Không dùng đầu ra `predict` làm đầu vào tracker/cảnh báo hoặc thay cho đầu ra e1pipe; không chạy `model.val()` thay cho đường `predict`.
@@ -57,3 +63,25 @@ Dùng đầu ra lượt e1pipe C0 `conf=0,1` đã khóa cho tracking và cảnh 
 - Ghi số video khả kiến thực sự được giữ sau áp dụng quyết định dữ liệu đóng băng; số này có thể khác 38 video val. Test là split theo video nhưng ADR-0003 không bảo đảm loại trừ cảnh/nền trùng giữa các split.
 - Báo riêng kết quả trên test với kết quả val; không gộp hai split. Ghi PASS/FAIL theo chỉ tiêu ADR-0005 và các giới hạn dữ liệu/nhãn; không điều chỉnh luật sau khi xem test.
 - Nếu phát hiện lỗi dữ liệu hoặc evaluator sau khi mở test, giữ nguyên kết quả và log đã có, ghi rõ lỗi; mọi lần chạy sửa lỗi là phân tích thăm dò cho tới khi có giao thức/ADR mới và một tập đánh giá độc lập.
+
+## 8. Đính chính trước khi mở test (30/11/2026)
+
+- Bản merge ở PR #168 ghi số video test qua review là 33 `OK`/8 `SAI_NHAN`/2 `KHONG_RO`, tối đa 35/43. Số này do Quang đưa trong review PR #168, đếm theo cột `split` của `review_assignment_w3.csv`; cột đó thuộc bản chia W2, không phải `video_split_v1.csv`. Đếm đúng theo `video_id` của split v1: 19/10/2/12 chưa review, giữ 32/43.
+- Đính chính chỉ sửa **dữ kiện**, không đổi luật: luật vẫn là hàm `stage_decide` của exporter W3. Chưa có mô hình nào chạy trên test khi sửa.
+
+
+## 9. Cách thực thi (bổ sung trước khi mở test, 29/11/2026)
+
+Phần này ghi các chi tiết mà mục 1–6 chưa nói rõ; không đổi metric, ngưỡng hay luật nào ở trên.
+
+- **Mô hình:** sau khi áp luật ADR-0011 mục 4 trên val, chạy `scripts/experiments/w10_test_model_choice.py` để ghi `data/manifests/test_model_choice.json` (tên mô hình, seed, SHA-256 weights, SHA-256 tệp quyết định) và **commit trước khi mở test**. Notebook run 24 chỉ nhận `best.pt` có đúng SHA-256 đó.
+- **Dữ liệu:** 32 video `include=True` của `data/manifests/test_manifest_v1.csv`. SHA-256 của `.mp4` và `_LABELS.mat` phải khớp `results/W02/kaggle_run_01/checksum_verification.csv`; số frame giải mã phải bằng `frames_decoded` của annotation audit W2; nhãn offset0, số mục nhãn ≥ số frame.
+- **Thử logic:** notebook chạy cùng script trên 2 video **val** trước (`--split val`). Lỗi thì dừng, test chưa mở. Script từ chối `--max-videos` với test và từ chối chạy lại khi thư mục `w10_test` đã có.
+- **Ảnh detection:** frame 0, 10, 20, … giải mã từ `.mp4` (ADR-0004 mục 4, giống phần muc ảnh của W8–W9 trên val); không dùng ảnh JPEG. Vì vậy mAP test không so trực tiếp được với mAP val của run 13 (ảnh JPEG); so với val e1pipe của W9 thì cùng cách lấy ảnh.
+- **Lượt (b):** `predict` conf 0,001, NMS IoU 0,5 cùng lớp, imgsz 640, `max_det` 300 (mặc định Ultralytics), chỉ trên frame stride 10.
+- **Thứ tự khi hòa confidence:** sắp xếp ổn định theo thứ tự video (`video_id`), frame và thứ tự đầu ra của mô hình. Ultralytics dùng `argsort` không ổn định; trên dữ liệu tổng hợp không hòa, AP của bộ đánh giá bằng `ap_per_class` của Ultralytics 8.4.183 (test `tests/test_w10_test_metrics.py`).
+- **Lát cắt cỡ hộp:** dự đoán không khớp GT nào là FP ở mọi lát cắt; dự đoán khớp GT ngoài lát cắt bị bỏ qua (mục 2).
+- **Bootstrap:** 10.000 lần cho mAP@0.5, mAP@0.5:0.95, AP@0.5 từng lớp, P/R/F1 Drone tại 0,25, pooled track recall, ID switch/1.000 frame GT, event recall R0/R1, cảnh báo sai/giờ R0/R1 trên video không Drone, mức giảm cảnh báo sai R1 so với R0. Lát cắt theo cỡ hộp, theo video và độ trễ cảnh báo chỉ báo giá trị điểm.
+- **Kiểm chéo trong bộ đánh giá:** số TP/FP/GT tại conf 0,25 phải bằng `w7_postproc.det_metrics` từng lớp, nếu khác thì dừng.
+- **Tái lập:** Claude chạy lại `scripts/experiments/w10_test_metrics.py --check <test_metrics.json của Kaggle>` trên thư mục bằng chứng tải về; mọi giá trị phải khớp (số nguyên bằng nhau, số thực lệch ≤ 1e-6).
+- **neg_eval:** 21 video test không Drone được giữ (Airplane 9, Helicopter 8, Bird 4) là nguồn `svanstrom_test`; thời lượng tính từ số frame và fps.

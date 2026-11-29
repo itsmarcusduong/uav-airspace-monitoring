@@ -1,0 +1,44 @@
+video_id,split,modality,class_name,kind,all_absent,include,label_offset,reason,review_column,review_value,frames_decoded,label_entries
+V_AIRPLANE_004,test,V,Airplane,equal,False,True,0,,review_quang_v2,OK,319,319
+V_AIRPLANE_010,test,V,Airplane,equal,False,True,0,,,,323,323
+V_AIRPLANE_013,test,V,Airplane,equal,False,True,0,,,,308,308
+V_AIRPLANE_020,test,V,Airplane,equal,False,True,0,,,,309,309
+V_AIRPLANE_021,test,V,Airplane,equal,False,True,0,,,,319,319
+V_AIRPLANE_025,test,V,Airplane,equal,False,True,0,,,,313,313
+V_AIRPLANE_035,test,V,Airplane,equal,False,True,0,,review_quang_v2,OK,306,306
+V_AIRPLANE_040,test,V,Airplane,equal,False,True,0,,,,323,323
+V_AIRPLANE_050,test,V,Airplane,equal,False,True,0,,,,313,313
+V_BIRD_005,test,V,Bird,minus,True,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,302,1
+V_BIRD_014,test,V,Bird,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,329,330
+V_BIRD_022,test,V,Bird,minus,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,323,289
+V_BIRD_036,test,V,Bird,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,329,330
+V_BIRD_040,test,V,Bird,plus1,False,True,0,"plus1, offset0",review_quang_v2,KHONG_RO,304,305
+V_BIRD_042,test,V,Bird,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,306,307
+V_BIRD_049,test,V,Bird,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,304,305
+V_BIRD_050,test,V,Bird,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,303,304
+V_DRONE_020,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,302,303
+V_DRONE_021,test,V,Drone,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,309,310
+V_DRONE_026,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,311,312
+V_DRONE_035,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,302,303
+V_DRONE_050,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,316,317
+V_DRONE_054,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,301,302
+V_DRONE_056,test,V,Drone,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,305,306
+V_DRONE_063,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,306,307
+V_DRONE_070,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,305,306
+V_DRONE_076,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,306,307
+V_DRONE_089,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,325,326
+V_DRONE_091,test,V,Drone,plus1,False,True,0,"plus1, offset0",verdict,OK,329,330
+V_DRONE_093,test,V,Drone,plus1,False,True,0,"plus1, offset0",review_quang_v2,OK,329,330
+V_DRONE_098,test,V,Drone,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,318,319
+V_DRONE_099,test,V,Drone,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,309,310
+V_DRONE_102,test,V,Drone,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,305,306
+V_DRONE_108,test,V,Drone,plus1,False,False,0,review_quang_v2=SAI_NHAN,review_quang_v2,SAI_NHAN,304,305
+V_HELICOPTER_008,test,V,Helicopter,equal,False,True,0,,review_quang_v2,OK,304,304
+V_HELICOPTER_020,test,V,Helicopter,equal,False,True,0,,review_quang_v2,OK,326,326
+V_HELICOPTER_021,test,V,Helicopter,equal,False,True,0,,,,314,314
+V_HELICOPTER_024,test,V,Helicopter,equal,False,True,0,,,,302,302
+V_HELICOPTER_034,test,V,Helicopter,equal,False,True,0,,,,317,317
+V_HELICOPTER_037,test,V,Helicopter,equal,False,True,0,,verdict,OK,319,319
+V_HELICOPTER_038,test,V,Helicopter,equal,False,True,0,,,,317,317
+V_HELICOPTER_047,test,V,Helicopter,equal,False,True,0,,,,321,321
+V_HELICOPTER_058,test,V,Helicopter,minus,False,False,0,label_entries-frames=-1: khong biet canh nhan,review_quang_v2,KHONG_RO,312,311
