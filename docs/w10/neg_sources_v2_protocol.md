@@ -37,6 +37,19 @@ ADR-0018. Viết 29/11/2026, trước khi có danh sách Commons v2, trước kh
 - Sàng lọc hai người, độc lập, trên mẫu: với mỗi chuỗi, xem ảnh đầu, giữa, cuối; `reject` cả chuỗi nếu thấy drone hay vật nghi UAV, hoặc ảnh hỏng. Chỉ giữ chuỗi cả hai người cùng `keep`. Tệp: `neg_airbirds_screen_quang.csv`, `neg_airbirds_screen_an.csv`.
 - Báo riêng nguồn `airbirds` (ADR-0011 mục 7): cảnh báo sai/giờ, cận trên Poisson 95%, tỷ lệ frame có detection Drone; thêm số hộp chim có nhãn bị detector gọi là Drone (IoU ≥ 0,3), là phép đo hard negative trực tiếp.
 
+### 3b. Cấu trúc tên tệp và quy tắc chuỗi (viết 29/11 sau khi xem tên tệp của `labels0.zip`, trước khi tải ảnh và trước khi chạy detector)
+Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Hugging Face `731763887c6966e467f98d3e6426438ece52988b`), không xem ảnh.
+- 10.000 tệp nhãn: 8.501 tên dạng `D01_<YYYYMMDDhhmmss>_<số frame>` (camera D01, 9 video gốc khác nhau, số frame tính theo video 25 fps) và 1.499 tên chỉ có số (`0004879`), không rõ camera hay thời điểm. 862/10.000 tệp nhãn rỗng (ảnh không có chim).
+- Khoảng cách số frame giữa hai ảnh liên tiếp cùng video: phổ biến nhất là 5 (đúng mô tả "1 trên 5 frame"), nhưng có nhiều khoảng lớn hơn vì nhóm tác giả chỉ giữ các đoạn có chim.
+- Nếu tách chuỗi khi khoảng cách > 25 frame (1 giây): 2.477 chuỗi, trung vị 2 ảnh; chỉ 3.386/8.501 ảnh nằm trong chuỗi ≥ 10 ảnh (≥ 2 giây ở 5 fps).
+**Quy tắc** [DECISION, áp dụng cho mọi phần images0–9]:
+1. Chỉ dùng tệp tên dạng `Dxx_<thời điểm>_<frame>`; bỏ tệp chỉ có số (không xác định được thời gian).
+2. Chuỗi = các ảnh cùng `Dxx_<thời điểm>`, sắp theo số frame; khoảng cách > 25 frame (1 giây) thì bắt đầu chuỗi mới.
+3. Chỉ giữ chuỗi **≥ 10 ảnh**: luật R1 cần ≥ 3/5 lần xác nhận và ≥ 0,3 giây trong ROI, nên chuỗi ngắn hơn khoảng 2 giây gần như không thể sinh cảnh báo và sẽ làm tần suất cảnh báo sai thấp giả tạo.
+4. Trong một chuỗi, ảnh được đưa vào pipeline liên tiếp như video 5 fps; khoảng 6–25 frame bị coi như 5 frame (giới hạn, ghi trong báo cáo).
+5. Thời lượng tính = số ảnh giữ lại / 5. Đây là thời lượng các đoạn **có chim** do nhóm tác giả chọn, không phải giám sát liên tục; cảnh báo sai/giờ của AirBirds báo riêng, ghi rõ là trường hợp nhiều chim, và **không cộng** vào tổng 120 phút `neg_eval` của ADR-0011 mục 2 (chỉ báo cạnh tổng).
+6. Ước lượng thô [INFERENCE]: khoảng 3.400 ảnh hợp lệ mỗi phần, tức khoảng 11 phút; tải theo thứ tự images0, images1, … tới khi đủ khoảng 60 phút hoặc hết ngân sách (khoảng 6 phần, mỗi phần 12–22 GB, xử lý rồi xóa từng phần).
+
 ## 4. DVIDS (dự phòng)
 - Chỉ dùng nếu sau Commons v2 và AirBirds tổng `neg_eval` vẫn dưới 120 phút. Khi đó viết phụ lục riêng (xử lý gói B-roll ghép nhiều cảnh, phù hiệu, câu miễn trừ của Bộ Quốc phòng Mỹ).
 
