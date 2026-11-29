@@ -1,0 +1,35 @@
+{
+  "split": "test",
+  "modality": "V",
+  "videos": 43,
+  "kept": 32,
+  "excluded": 11,
+  "kept_by_class": {
+    "Airplane": 9,
+    "Bird": 4,
+    "Drone": 11,
+    "Helicopter": 8
+  },
+  "excluded_reasons": [
+    "label_entries-frames=-1: khong biet canh nhan",
+    "review_quang_v2=SAI_NHAN"
+  ],
+  "val_reproduced": {
+    "videos": 43,
+    "kept": 38,
+    "identical_to_run03b": true
+  },
+  "inputs_sha256": {
+    "data/splits/video_split_v1.csv": "a7c68acd66dbd2cf2bfcf43819f2dcc0046c4f6c956c88ec2f4c1862f9bb383f",
+    "results/W02/kaggle_run_01/annotation_audit.csv": "6132bd6eb5b19e3cceab8ba54ddae386bb3dfe647b5c1c516390b5ca545a61e1",
+    "results/W03/review/review_assignment_w3.csv": "908828ff856bf0e1c6a4060902090d36f80d3a1281dd4db35cee5c63ce7a93f3",
+    "results/W03/kaggle_run_03a/export_evidence/offset_sensitivity_summary.json": "20be9a0f302aa39ab8a4ea532d19b6dc82c314873ac5307e3bcc2c3661447813",
+    "results/W03/kaggle_run_03b/export_evidence/inclusion_decisions.csv": "74480601dde0893f93cca6960b3ea7aae5cfdad6b7e8d21bc1c299ca5cf5bfc4"
+  },
+  "run03b_inputs_match": {
+    "split_csv": true,
+    "audit": true,
+    "review": "run 03b dung ban review cua commit e143e66 (W3); ban hien tai chi them cot verdict cua An (W4, #24); quyet dinh giu/loai cua val va test giong nhau o ca hai ban"
+  },
+  "note": "lap truoc khi chay bat ky mo hinh nao tren test; chi dung nhan/metadata, khong dung du doan"
+}
