@@ -115,12 +115,14 @@ def main(argv=None) -> int:
     ap.add_argument("--out-config", type=Path, required=True)
     ap.add_argument("--work", type=Path, default=Path("/tmp/e1_hn_work"))
     ap.add_argument("--evidence", type=Path, default=None, help="chep dataset_card_hn.json vao day (Output)")
+    ap.add_argument("--local-dir", type=Path, default=None, help="ban sao tep goc Commons (<key>.src, dataset e1-commons-neg)")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S", stream=sys.stdout, force=True)
     if not shutil.which("ffmpeg"):
         raise SystemExit("can ffmpeg")
     derive_config(a.config, a.out_config)
-    st = build(a.yolo_dir, a.manifest, a.out_dir, a.work)
+    import functools
+    st = build(a.yolo_dir, a.manifest, a.out_dir, a.work, prepare=functools.partial(npub.prepare, local=a.local_dir))
     shutil.rmtree(a.work, ignore_errors=True)
     if a.evidence:
         a.evidence.mkdir(parents=True, exist_ok=True)

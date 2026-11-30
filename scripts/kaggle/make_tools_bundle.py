@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 INCLUDE = ["scripts/pipeline/*.py", "scripts/alert/*.py", "scripts/kaggle/*.py", "scripts/tracking/offline_track.py",
            "configs/tracker_bytetrack_e1.yaml", "configs/roi_w6.yaml", "configs/alert_e1.yaml",
+           "configs/yolo11n_640.yaml",                    # run 22: cau hinh train goc cho e1-yolo-v1-hn
            "results/W08/kaggle_run_17/media_manifest.json", "results/W08/kaggle_run_17/w8_run17/meta.csv",
            "data/manifests/fbd_sv_2024_zip_contents_sha256.csv", "data/manifests/neg_commons_v[0-9].csv",
            # W10 run 24 (test): danh sach video, mo hinh da chon, checksum va audit W2, bo danh gia
