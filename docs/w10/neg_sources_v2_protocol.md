@@ -85,3 +85,7 @@ Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Huggin
    - Sửa trước khi bất kỳ ai sàng lọc và trước khi chạy detector: trần cứng, tổng ≤ 330 phút; xét tệp theo thứ tự SHA-256 của tên tệp, tệp làm vượt trần thì bỏ qua và xét tệp tiếp theo. Quy tắc vẫn chỉ dùng tên tệp và thời lượng, không dùng nội dung.
    - Điều đã thấy trước khi sửa: chỉ số lượng, thời lượng, phân bố theo category và tên 5 tệp dài nhất; không xem video.
    - Danh sách trước trần được lưu thêm (`neg_commons_v2_candidates_uncapped.csv`) để truy vết. Danh sách 81 tệp của lần chạy lỗi bị bỏ; Quang xóa ba tệp đó và chạy lại.
+2. **30/11, run 21 lần đầu (Actions):** `upload.wikimedia.org` trả HTTP 429 cho Kaggle ("Too many requests … use a less disruptive approach"), thử lại 5 lần vẫn bị chặn, job dừng ở bước tải trước khi chạy detector.
+   - Cách xử lý (chỉ đổi đường tải, không đổi danh sách hay luật): Quang tải 36 tệp gốc của `neg_commons_v1.csv` và `neg_commons_v2.csv` trên máy mình bằng `scripts/dataset/commons_download.py`, tuần tự, đợi theo Retry-After. Script kiểm SHA-1 từng tệp với cột `sha1` của Commons.
+   - Tệp được đưa lên dataset Kaggle **Private** `e1-commons-neg`, kèm `COMMONS_LOCAL_INDEX.csv` (giấy phép, tác giả từng tệp).
+   - Job đọc tệp bằng `--local-dir` và kiểm lại SHA-1. Nội dung tệp vì vậy giống hệt tệp tải trực tiếp từ Commons.

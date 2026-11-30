@@ -35,7 +35,8 @@ import w9_neg_fbdsv as fb  # noqa: E402  (sha256, probe, normalize_cmd, progress
 
 LOG = logging.getLogger("w10_neg_public")
 UA = "E1-UAV-thesis-negative-set/1.0 (PTIT student project; contact via GitHub itsmarcusduong/uav-airspace-monitoring)"
-MIN_INTERVAL, MAX_TRIES = 1.0, 6
+MIN_INTERVAL, MAX_TRIES = 1.0, 8
+MAX_BACKOFF = 300.0                                  # 429 tu upload.wikimedia.org: doi lau hon (toi 5 phut), theo Retry-After
 PROGRESS_EVERY = 10
 
 
@@ -67,7 +68,7 @@ def read_manifest(paths: list[Path], split: str) -> list[dict]:
 
 
 def download(url: str, dst: Path, opener=urllib.request.urlopen, sleep=time.sleep, _last=[0.0]) -> None:
-    """Tai mot tep, cach lan truoc >= MIN_INTERVAL giay; thu lai khi 429/5xx/loi mang (5, 10, 20, 40, 80 giay)."""
+    """Tai mot tep, cach lan truoc >= MIN_INTERVAL giay; thu lai khi 429/5xx/loi mang (10, 20, ... toi da 300 giay, hoac Retry-After)."""
     for attempt in range(MAX_TRIES):
         wait = MIN_INTERVAL - (time.monotonic() - _last[0])
         if wait > 0:
@@ -81,31 +82,43 @@ def download(url: str, dst: Path, opener=urllib.request.urlopen, sleep=time.slee
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or attempt == MAX_TRIES - 1:
                 raise
-            delay = 5.0 * 2 ** attempt
+            ra = (e.headers or {}).get("Retry-After") if e.headers is not None else None
+            delay = min(MAX_BACKOFF, max(float(ra) if ra and str(ra).isdigit() else 0.0, 10.0 * 2 ** attempt))
         except (urllib.error.URLError, ConnectionError, TimeoutError):
             if attempt == MAX_TRIES - 1:
                 raise
-            delay = 5.0 * 2 ** attempt
+            delay = min(MAX_BACKOFF, 10.0 * 2 ** attempt)
         LOG.warning("%s: loi tai, doi %.0f s roi thu lai (%d/%d)", url.rsplit("/", 1)[-1], delay, attempt + 1, MAX_TRIES - 1)
         sleep(delay)
 
 
-def prepare(r: dict, work: Path, opener=urllib.request.urlopen, sleep=time.sleep) -> dict:
-    """Tai -> kiem SHA-1 -> SHA-256 -> chuan hoa -> probe. Tep goc xoa ngay sau khi chuan hoa."""
-    key = hashlib.sha256(r["title"].encode("utf-8")).hexdigest()[:16]
-    src = work / f"{key}.src"
+def clip_key(title: str) -> str:
+    return hashlib.sha256(title.encode("utf-8")).hexdigest()[:16]
+
+
+def prepare(r: dict, work: Path, opener=urllib.request.urlopen, sleep=time.sleep, local: Path | None = None) -> dict:
+    """(Ban sao cuc bo <local>/<key>.src neu co, khong thi tai) -> kiem SHA-1 -> SHA-256 -> chuan hoa -> probe.
+    Tep goc vua tai xoa ngay sau khi chuan hoa; ban sao cuc bo (dataset Kaggle chi doc) giu nguyen."""
+    key = clip_key(r["title"])
     dst = work / f"{key}.mp4"
-    download(r["url"], src, opener, sleep)
+    cached = local / f"{key}.src" if local else None
+    if cached is not None and cached.is_file():
+        src, downloaded = cached, False
+    else:
+        src, downloaded = work / f"{key}.src", True
+        download(r["url"], src, opener, sleep)
     got = sha1(src)
     if r["sha1"] and got != r["sha1"]:
         raise ValueError(f"{r['title']}: SHA-1 {got} khac manifest {r['sha1']} (tep tren Commons da doi?)")
     s256 = fb.sha256(src)
     subprocess.run(fb.normalize_cmd(src, dst), check=True, timeout=fb.CMD_TIMEOUT_S * 4)
     ps, pd = fb.probe(src), fb.probe(dst)
-    src.unlink()
+    if downloaded:
+        src.unlink()
     if (pd["width"], pd["height"]) != (640, 512) or abs(pd["fps"] - 30.0) > 0.01 or pd["frames"] < 1:
         raise ValueError(f"{r['title']}: chuan hoa sai {pd}")
-    return {"title": r["title"], "key": key, "manifest": r["_manifest"], "sha256": s256, "src": ps, "out": pd, "path": dst}
+    return {"title": r["title"], "key": key, "manifest": r["_manifest"], "sha256": s256, "src": ps, "out": pd, "path": dst,
+            "from_local": not downloaded}
 
 
 def main(argv=None) -> int:
@@ -119,6 +132,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model-tag", default="v1_s20261030", help="ten mo hinh trong bao cao (W10: v1 va cac seed -hn)")
     ap.add_argument("--device", default="0")
     ap.add_argument("--max-clips", type=int, default=0, help="chi de kiem thu")
+    ap.add_argument("--local-dir", type=Path, default=None, help="ban sao tep goc Commons (<key>.src, dataset e1-commons-neg); thieu tep thi tai")
     ap.add_argument("--work", type=Path, default=Path("/tmp/e1_neg_public"))
     ap.add_argument("--out", type=Path, default=Path("/kaggle/working"))
     ap.add_argument("--commit", default="UNKNOWN")
@@ -154,7 +168,7 @@ def main(argv=None) -> int:
     clips, t0 = [], time.time()
     for i, r in enumerate(man, 1):
         try:
-            clips.append(prepare(r, a.work))
+            clips.append(prepare(r, a.work, local=a.local_dir))
         except (ValueError, subprocess.SubprocessError, urllib.error.URLError) as e:
             status["prepare"] = {"status": "FAIL", "clip": r["title"], "error": str(e)[:500], "done": len(clips)}
             save_status()
@@ -162,6 +176,7 @@ def main(argv=None) -> int:
         if i % PROGRESS_EVERY == 0 or i == len(man):
             fb.progress("prepare", i, len(man), t0, sum(c["out"]["frames"] for c in clips))
     status["prepare"] = {"status": "OK", "clips": len(clips), "seconds": round(time.time() - t0, 1),
+                         "from_local": sum(1 for c in clips if c.get("from_local")),
                          "source_sizes": sorted({f"{c['src']['width']}x{c['src']['height']}@{c['src']['fps']}" for c in clips})}
     save_status()
     # ------------------------------------------------------------------ e1pipe C0 (giong run 19b3)
