@@ -283,3 +283,25 @@ def test_run18_notebook_only_config_for_rerun_c2():
     assert any(s.startswith("if not ONLY:") and 'RC[("CPU", 1)]' in s for s in code)
     for s in code:
         ast.parse("\n".join(l for l in s.splitlines() if not l.lstrip().startswith("!")))
+
+
+def test_actions_wait_and_fetch_follows_manual_rerun_after_cancel(tmp_path, monkeypatch):
+    """Ban Actions bi huy (QUEUED -> CANCEL), Quang chay tay ban moi -> tiep tuc cho toi COMPLETE roi tai Output."""
+    import types
+    import actions_kaggle_run as ak
+    seq = iter(["queued", "cancel_acknowledged", "cancel_acknowledged", "running", "running", "complete"])
+    calls = []
+
+    def fake_sh(*cmd, check=True):
+        calls.append(cmd[:3])
+        if cmd[:3] == ("kaggle", "kernels", "status"):
+            return f'x has status "KernelWorkerStatus.{next(seq).upper()}"'
+        if cmd[:3] == ("kaggle", "kernels", "output"):
+            d = Path(cmd[cmd.index("-p") + 1]); (d / "w10_test_evidence.zip").write_bytes(b"z")
+        return "Kaggle CLI 2.2.5"
+    monkeypatch.setattr(ak, "sh", fake_sh)
+    monkeypatch.setattr(ak.time, "sleep", lambda s: None)
+    a = types.SimpleNamespace(out=tmp_path, timeout_min=300, job="fetch", commit="c", tag="")
+    assert ak.wait_and_fetch("u/e1-w9-run24-test", a) == 0
+    man = json.loads((tmp_path / "ACTIONS_OUTPUT_MANIFEST.json").read_text())
+    assert "complete" in man["final_status"] and man["files"][0]["path"] == "w10_test_evidence.zip"
