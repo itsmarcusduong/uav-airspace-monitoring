@@ -95,3 +95,9 @@ Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Huggin
    - Cách xử lý (chỉ đổi đường tải, không đổi danh sách hay luật): Quang tải 36 tệp gốc của `neg_commons_v1.csv` và `neg_commons_v2.csv` trên máy mình bằng `scripts/dataset/commons_download.py`, tuần tự, đợi theo Retry-After. Script kiểm SHA-1 từng tệp với cột `sha1` của Commons.
    - Tệp được đưa lên dataset Kaggle **Private** `e1-commons-neg`, kèm `COMMONS_LOCAL_INDEX.csv` (giấy phép, tác giả từng tệp).
    - Job đọc tệp bằng `--local-dir` và kiểm lại SHA-1. Nội dung tệp vì vậy giống hệt tệp tải trực tiếp từ Commons.
+3. **02/12, sau run 23 (AirBirds):** 97,7% frame có detection Drone conf ≥ 0,25, nhưng chỉ 1/134.006 hộp chim có nhãn bị gọi là Drone.
+   - Chẩn đoán run 23b (thăm dò, 60 chuỗi, chỉ ghi toạ độ hộp): 251/274 hộp Drone conf ≥ 0,25 nằm ở góc trên-trái ảnh gốc (x 285–540, y 0–65). Mở một ảnh trên Hugging Face thì thấy đúng vị trí đó là **chữ OSD của camera** in chìm trên ảnh ("2021-02-01 09:05:57 摄像头2"). Detector gọi dòng chữ này là Drone.
+   - Chữ OSD là phần do camera ghi thêm, không phải vật trong vùng trời. Vì tâm hộp nằm ngoài ROI `center_hex` (y < 0,10), nó không tạo cảnh báo, nhưng làm sai chỉ số "tỷ lệ frame có Drone".
+   - Xử lý (sau khi đã xem kết quả, nên là **sai lệch**): chạy lại run 23 với `--mask-osd 0,0,620,80`. Vùng chữ trên ảnh gốc được tô bằng hàng pixel ngay dưới (bầu trời) trước khi cắt 5:4. Vùng này chiếm 2,4% ảnh gốc; chim có nhãn trong vùng vẫn được đếm trong mẫu số.
+   - Báo cáo **cả hai** lần đo: run 23 (đúng giao thức) và run 23c (xoá OSD, sai lệch 6.3). Không đổi danh sách chuỗi, mô hình, ngưỡng hay luật cảnh báo. Thêm hai chỉ số thăm dò: tỷ lệ frame có Drone với tâm hộp trong ROI, và số hộp Drone chứa tâm một hộp chim có nhãn (vì chim < 10 px nên IoU với hộp detection thường < 0,3 dù là cùng một con chim).
+

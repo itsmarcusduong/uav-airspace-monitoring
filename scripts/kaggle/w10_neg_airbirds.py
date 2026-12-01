@@ -96,12 +96,23 @@ class RemoteZip:
 
 
 # ----------------------------------------------------------------------------- anh, nhan
-def to_frame(png: bytes) -> np.ndarray:
+def mask_osd(im: np.ndarray, rect: tuple[int, int, int, int] | None) -> np.ndarray:
+    """Xoa chu OSD cua camera (ngay gio, ten camera in chim tren anh) trong vung rect = (x1, y1, x2, y2) tren anh goc:
+    to bang hang pixel ngay duoi vung (bau troi), khong de lai mep den. Sai lech 6.3 cua giao thuc, chi cho AirBirds."""
+    if rect is None:
+        return im
+    x1, y1, x2, y2 = rect
+    im = im.copy()
+    im[y1:y2, x1:x2] = im[y2:y2 + 1, x1:x2]
+    return im
+
+
+def to_frame(png: bytes, osd: tuple[int, int, int, int] | None = None) -> np.ndarray:
     import cv2
     im = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
     if im is None:
         raise ValueError("khong giai ma duoc PNG")
-    return crop_resize(im)
+    return crop_resize(mask_osd(im, osd))
 
 
 def crop_box(w: int, h: int) -> tuple[int, int, int, int]:
@@ -139,6 +150,16 @@ def iou(a, b) -> float:
     ix = max(0.0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])); iy = max(0.0, min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]))
     u = a[2] * a[3] + b[2] * b[3] - ix * iy
     return ix * iy / u if u > 0 else 0.0
+
+
+def drones_with_bird_center(birds: list[tuple], drones: list[tuple]) -> int:
+    """(Tham do) so hop Drone chua tam cua it nhat mot hop chim co nhan. Chim AirBirds rat nho (< 10 px) nen IoU voi hop
+    detection thuong < 0,3 du la cung mot con chim; dem nay bo sung cho chi so IoU >= 0,3 da dang ky."""
+    k = 0
+    for dx, dy, dw, dh in drones:
+        if any(dx <= bx + bw / 2 <= dx + dw and dy <= by + bh / 2 <= dy + dh for bx, by, bw, bh in birds):
+            k += 1
+    return k
 
 
 def birds_called_drone(birds: list[tuple], drones: list[tuple]) -> int:
@@ -211,10 +232,14 @@ def main(argv=None) -> int:
     ap.add_argument("--tag", default="w10_neg_airbirds")
     ap.add_argument("--commit", default="UNKNOWN")
     ap.add_argument("--runner", choices=["manual", "github-actions"], default="manual")
+    ap.add_argument("--mask-osd", default="", help="x1,y1,x2,y2 tren anh goc: xoa chu OSD camera (sai lech 6.3); de trong = khong xoa")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S", stream=sys.stdout, force=True)
     if a.parts != list(range(len(a.parts))):
         raise SystemExit("--parts phai la 0, 1, 2, ... (muc 3: theo thu tu)")
+    osd = tuple(int(v) for v in a.mask_osd.split(",")) if a.mask_osd else None
+    if osd is not None and (len(osd) != 4 or not (0 <= osd[0] < osd[2] and 0 <= osd[1] < osd[3])):
+        raise SystemExit("--mask-osd can x1,y1,x2,y2 voi x1 < x2, y1 < y2")
     ev = a.out / a.tag
     if ev.exists():
         raise SystemExit(f"{ev} da ton tai")
@@ -245,7 +270,7 @@ def main(argv=None) -> int:
     status["inputs"] = {"status": "OK", "chains": len(plan), "images": sum(len(c["images"]) for c in plan),
                         "chains_main": sum(c["main"] for c in plan), "models": [m["name"] for m in models], "revision": info["revision"]}
     (ev / "inputs.json").write_text(json.dumps({**status["inputs"], "parts": a.parts, "commit": a.commit, "runner": a.runner,
-                                                "models": models, "index": {k: v for k, v in info.items() if k != "parts"},
+                                                "models": models, "mask_osd": osd, "index": {k: v for k, v in info.items() if k != "parts"},
                                                 "parts_info": [parts_info[p] for p in a.parts]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     save_status()
 
@@ -260,6 +285,7 @@ def main(argv=None) -> int:
     sinks = {m["name"]: e1pipe.Sink(sink_dir / m["name"], f"{a.tag}_{m['name']}", a.commit, m["sha"], {"config": "C0", "source": "airbirds"},
                                     a.device, "airbirds neg_eval", save_csv=True) for m in models}
     rows: list[dict] = []
+    drone_rows: list[dict] = []
     t0, n_img = time.time(), 0
     pool = ThreadPoolExecutor(a.threads)
     try:
@@ -273,7 +299,7 @@ def main(argv=None) -> int:
             labels = labels_for_part(lz)
             status.setdefault("labels", {})[str(part)] = {"files": len(labels), "empty": sum(1 for t in labels.values() if not t.strip())}
             for ci, c in enumerate(pc, 1):
-                frames = list(pool.map(lambda e: to_frame(rz.entry(e)), c["images"]))          # giu thu tu; chi trong bo nho
+                frames = list(pool.map(lambda e: to_frame(rz.entry(e), osd), c["images"]))          # giu thu tu; chi trong bo nho
                 birds = [yolo_to_frame(labels.get(Path(e["name"]).stem, "")) for e in c["images"]]
                 n_img += len(frames)
                 for m in models:
@@ -288,6 +314,12 @@ def main(argv=None) -> int:
                     for d in dd:
                         byf.setdefault(d["frame"], []).append((d["x"], d["y"], d["w"], d["h"]))
                     called = sum(birds_called_drone(b[0], byf.get(f, [])) for f, b in enumerate(birds))
+                    with_bird = sum(drones_with_bird_center(b[0], byf.get(f, [])) for f, b in enumerate(birds))
+                    in_roi = {d["frame"] for d in dd if ae.box_in_roi((d["x"], d["y"], d["w"], d["h"]), poly, W, H, "center")}
+                    for d in sk.dets:                                 # toa do hop Drone (khong anh) de phan tich lai ngoai Kaggle
+                        if d["cls"] == acfg["drone_class"]:
+                            drone_rows.append({"model": m["name"], "chain_id": c["chain_id"], "frame": d["frame"], "conf": d["conf"],
+                                               "x": d["x"], "y": d["y"], "w": d["w"], "h": d["h"]})
                     # canh bao con mo luc het chuoi (chot tai EOF): last_in >= n - 1 - timeout (chua du timeout de dong)
                     ends = [e for (e,) in sk.db.execute("SELECT end_frame FROM events WHERE run_id=? AND source_id=?", (sk.run_id, c["chain_id"]))]
                     if len(ends) != s["events"]:
@@ -297,7 +329,8 @@ def main(argv=None) -> int:
                                  "seconds": round(s["frames"] / FPS, 3), "r1_false_alerts": s["events"], "r1_closed_at_eof": eof,
                                  "r0_false_alerts": len(r0), "frames_drone_det_conf025": len({d["frame"] for d in dd}),
                                  "bird_boxes_labeled": sum(b[1] for b in birds), "bird_boxes_in_crop": sum(len(b[0]) for b in birds),
-                                 "bird_boxes_called_drone_iou03": called})
+                                 "bird_boxes_called_drone_iou03": called, "frames_drone_det_conf025_in_roi": len(in_roi),
+                                 "drone_boxes_conf025": len(dd), "drone_boxes_with_bird_center": with_bird})
                 del frames
                 if ci % 20 == 0 or ci == len(pc):
                     LOG.info("phan %d: %d/%d chuoi, %d anh, %.0f s", part, ci, len(pc), n_img, time.time() - t0)
@@ -313,8 +346,11 @@ def main(argv=None) -> int:
         shutil.rmtree(sink_dir, ignore_errors=True)
     with (ev / "per_chain.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    import gzip
+    with gzip.open(ev / "drone_dets.csv.gz", "wt", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["model", "chain_id", "frame", "conf", "x", "y", "w", "h"]); w.writeheader(); w.writerows(drone_rows)
     summ = {"source": "airbirds", "split": "neg_eval", "config": "C0", "fps": FPS, "revision": info["revision"], "parts": a.parts,
-            "normalization": "crop giua 5:4 (1350x1080), resize 640x512 bicubic, 5 fps", "models": {}}
+            "normalization": "crop giua 5:4 (1350x1080), resize 640x512 bicubic, 5 fps", "mask_osd": osd, "models": {}}
     for m in models:
         mine = [r for r in rows if r["model"] == m["name"]]
         p0 = [r for r in mine if r["part"] == 0]
@@ -341,6 +377,8 @@ def block(rows: list[dict], ea) -> dict:
                 "per_hour_upper95": round(ea.poisson_upper(k) / hours, 2) if hours else None}
     k1, k0 = sum(r["r1_false_alerts"] for r in rows), sum(r["r0_false_alerts"] for r in rows)
     bl = sum(r["bird_boxes_in_crop"] for r in rows); bc = sum(r["bird_boxes_called_drone_iou03"] for r in rows)
+    fr = sum(r.get("frames_drone_det_conf025_in_roi", 0) for r in rows); nb_ = sum(r.get("drone_boxes_conf025", 0) for r in rows)
+    wb = sum(r.get("drone_boxes_with_bird_center", 0) for r in rows)
     return {"chains": len(rows), "frames": nfr, "minutes": round(hours * 60, 2),
             "R1": {**rate(k1), "chains_with_false_alert": sum(1 for r in rows if r["r1_false_alerts"]),
                    "closed_at_eof": sum(r["r1_closed_at_eof"] for r in rows)},
@@ -348,7 +386,9 @@ def block(rows: list[dict], ea) -> dict:
             "frames_drone_det_conf025": sum(r["frames_drone_det_conf025"] for r in rows),
             "frac_frames_drone_det": round(sum(r["frames_drone_det_conf025"] for r in rows) / nfr, 5) if nfr else None,
             "bird_boxes_labeled": sum(r["bird_boxes_labeled"] for r in rows), "bird_boxes_in_crop": bl,
-            "bird_boxes_called_drone_iou03": bc, "frac_bird_boxes_called_drone": round(bc / bl, 5) if bl else None}
+            "bird_boxes_called_drone_iou03": bc, "frac_bird_boxes_called_drone": round(bc / bl, 5) if bl else None,
+            "exploratory": {"frac_frames_drone_det_in_roi": round(fr / nfr, 5) if nfr else None, "drone_boxes_conf025": nb_,
+                            "drone_boxes_with_bird_center": wb, "frac_drone_boxes_with_bird_center": round(wb / nb_, 5) if nb_ else None}}
 
 
 if __name__ == "__main__":
