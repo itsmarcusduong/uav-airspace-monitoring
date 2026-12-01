@@ -1,0 +1,71 @@
+{
+  "job": "fetch",
+  "commit": "a23972e29c9ad3221a39d3c28add47c72b0852ca",
+  "tag": "",
+  "kernel": "minhquangdng/e1-w9-run23-airbirds",
+  "final_status": "minhquangdng/e1-w9-run23-airbirds has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "46696184168",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": ".virtual_documents/__notebook_source__.ipynb",
+      "bytes": 4437,
+      "sha256": "8cb26971995674c965870ed0fa911db8ee11a074c03b7ac2dfd1e84167cd4184"
+    },
+    {
+      "path": "e1-w9-run23-airbirds.log",
+      "bytes": 798,
+      "sha256": "3381122091146b0757053adde54709bdacdfbe3d36900e3fe3921a09003dd9d5"
+    },
+    {
+      "path": "w10_airbirds_smoke/inputs.json",
+      "bytes": 4428,
+      "sha256": "dbb74a08c70051bb5d891d58b0c7f00297cc33d485c7021fc1fe7f8f40b16d60"
+    },
+    {
+      "path": "w10_airbirds_smoke/neg_summary.json",
+      "bytes": 2457,
+      "sha256": "4282bcacd9f7754e54a0204adcf273406d8165ad971dbec6f21ec884e756bc51"
+    },
+    {
+      "path": "w10_airbirds_smoke/per_chain.csv",
+      "bytes": 328,
+      "sha256": "ad4dbaea807a7eaee95d1d9b96b2d1259dc512f79d3633e958d8917ea63c158b"
+    },
+    {
+      "path": "w10_airbirds_smoke/stage_status.json",
+      "bytes": 438,
+      "sha256": "b0dc112cc3d2201b19d55af9c75af1abbd39a58035e496de818cdce60390fec1"
+    },
+    {
+      "path": "w10_airbirds_smoke_evidence.zip",
+      "bytes": 2811,
+      "sha256": "745f0e0c1f6dd579a19a814697bb398904f61cce0f238dcaab43cdce2c627e4b"
+    },
+    {
+      "path": "w10_neg_airbirds/inputs.json",
+      "bytes": 4437,
+      "sha256": "915526f9e421f9ca6762fda7bed759792b378400d2020475a4af04aa2e67b322"
+    },
+    {
+      "path": "w10_neg_airbirds/neg_summary.json",
+      "bytes": 2546,
+      "sha256": "6bff5ef3226a6364e84aa0b013dd7606aa3c5514c90fed5705ef4a937230f24f"
+    },
+    {
+      "path": "w10_neg_airbirds/per_chain.csv",
+      "bytes": 93152,
+      "sha256": "0f7672d6d6952d86151a27111d099e12f863b21dd252c86cdf5a611ace5ede34"
+    },
+    {
+      "path": "w10_neg_airbirds/stage_status.json",
+      "bytes": 692,
+      "sha256": "b9b77de759fb63deb12d959d28d8e085fcfb82cbd50d0ead12cac1178ceb11a4"
+    },
+    {
+      "path": "w10_neg_airbirds_evidence.zip",
+      "bytes": 17584,
+      "sha256": "8012ca65b9117986544f4812f8ef2c0d7ef46b389545959a19e9783c33ede123"
+    }
+  ]
+}

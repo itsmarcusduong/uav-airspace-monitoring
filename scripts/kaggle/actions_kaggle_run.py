@@ -37,6 +37,7 @@ JOBS = {
                                                                f"{USER}/e1-commons-neg"], "gpu": True,
                  "kernels": [f"{USER}/e1-w3-run03b"]},
     "run23_airbirds": {"notebook": "w10_run23_airbirds.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
+    "run23b_airbirds_diag": {"notebook": "w10_run23b_airbirds_diag.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
     "run24_test": {"notebook": "w10_run24_test.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
