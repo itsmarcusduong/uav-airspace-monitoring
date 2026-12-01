@@ -1,0 +1,656 @@
+{
+ "files": [
+  {
+   "path": "ACTIONS_OUTPUT_MANIFEST.json",
+   "sha256": "6fa7a9f55ac2dca474814d029b092bb8fa26521b8f95ccb0e2358e3f525a2cd9"
+  },
+  {
+   "path": "README.md",
+   "sha256": "7f2c32640f56d848475adea32afc88cb9caa05d62fe73a2398b4f25471bdba42"
+  },
+  {
+   "path": "reproduce_offline/reproduce_check.json",
+   "sha256": "8a99e98d066aef7768455d95d8250779236242d07f9360e3f8a4342fd0750c99"
+  },
+  {
+   "path": "w10_test/OUTPUT_SHA256.json",
+   "sha256": "0b55456f250105fd6a1ac8ff974722752f6a30b39925972da7487240256f0ce6"
+  },
+  {
+   "path": "w10_test/ap_preds.csv.gz",
+   "sha256": "352ba135f4e3c0f33c92497d7960c8c87e343100e13807da9a50042d579b35b7"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_004.csv",
+   "sha256": "4c1062330172f17501dd6f73eaa851fbc7c5aa2e6ee40dcf03f6039f5fcede5e"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_010.csv",
+   "sha256": "50b2620acdef86dcb8298834dca9df7bcc08eb05a1bcda8dbc3ab5de3853f647"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_013.csv",
+   "sha256": "de349b6c02ee6018e14b1cac2eeaa5d2cf7ab38cca9dd0555897b56563785549"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_020.csv",
+   "sha256": "76a472e7ec5ba6a7223cfa684308ba9dc8308d61bb4359d46722525936e13249"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_021.csv",
+   "sha256": "0e8f889e6a6ada3294df716e88bfdee4ff2f26d09e898a2b7cfb780fe1fc288d"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_025.csv",
+   "sha256": "a7fa48ce07836402467db380eb8f212c395df456c998f1d2f9727033e2b8325f"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_035.csv",
+   "sha256": "d93fbef7b924d9a56379ab3c7a3d751c821e6e81cff13ba180551d30a212a01c"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_040.csv",
+   "sha256": "7a1eb671d99ffb5684dba021f99c5b1a3466c1f9dd66ceed414c7f323e22fcbd"
+  },
+  {
+   "path": "w10_test/dets/V_AIRPLANE_050.csv",
+   "sha256": "bb4b246e066710b0b8f591b0cba78bbe77c5b57331041021c24aa5e8d20f3403"
+  },
+  {
+   "path": "w10_test/dets/V_BIRD_036.csv",
+   "sha256": "bd34bd475c42a58f7b79e3bd44f0daaf950e91da2678fa67908420a25e35a837"
+  },
+  {
+   "path": "w10_test/dets/V_BIRD_040.csv",
+   "sha256": "f11d05daa6de6280b5e68fa16dcac4cef97541d920b54d20f98136c5a0d27ce3"
+  },
+  {
+   "path": "w10_test/dets/V_BIRD_042.csv",
+   "sha256": "b10efd779e68afc36207b54ed4c11b89beff5e53f816b7c0e9af62ee6af59cd3"
+  },
+  {
+   "path": "w10_test/dets/V_BIRD_050.csv",
+   "sha256": "9ef3158560c25568202dfb10b8bd7e1ba74235ff06fed62e726dc47f6b603588"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_020.csv",
+   "sha256": "2ab8b84c5105fc98e145d231d2013a62cee59e5c53bc3c4878767842a297ddb1"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_026.csv",
+   "sha256": "dc8c7bef3758518f96a46a422ad9f118537f047d87b2210114ab2965448501b1"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_035.csv",
+   "sha256": "2947c8a2ae94454c35479dd570889125708dd45874a0cef8bfb5cbb83283c10f"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_050.csv",
+   "sha256": "fb84e780c66aa6c22c2671e24f164297dcbb5e357d4d74087020aea3dd12ad1f"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_054.csv",
+   "sha256": "a12967a06abd7a3d0f3b5e053804e7caa71ebe4d221634e97c5a87df6deded39"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_063.csv",
+   "sha256": "73e5315f0f6cc14b54f1d71cd9870d7ff6dd5f6fb9d9ae3d525088d8bd12cdf4"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_070.csv",
+   "sha256": "3129823ebf2b103c6562532c09be9e9782df74d5240a101814eb1a5717547c76"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_076.csv",
+   "sha256": "97907071fa4f49c447a49fe266683dde8cdf85eaa195dc08b209c18183ea4db1"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_089.csv",
+   "sha256": "3ffd77168bfb7a96733939778170e58f1544ccc593fa618db1a2e7a7aa985b91"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_091.csv",
+   "sha256": "f33d22d195fc849cde28b55885fb2a197e770ef4c7fb25655c48f4e69aefc1ec"
+  },
+  {
+   "path": "w10_test/dets/V_DRONE_093.csv",
+   "sha256": "2d9b31879619ceb19f99f81798bbfa6ef7ba5758619c834776a5a3b6ff856d15"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_008.csv",
+   "sha256": "3a7cb84f84cf736aa57d3a4108cacf9e07b84451ab72310e6b34d5c35a861605"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_020.csv",
+   "sha256": "c97d0ceed52d7c377c3760e83733c2cbabf514f79f98c59e97d097bace718f03"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_021.csv",
+   "sha256": "7978fed7dc0f204a8bfe1cee8cf6446742bcadaee0910677f6fec1cba6b17b95"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_024.csv",
+   "sha256": "35cf13b890d37aa49b9815db274a68ce721fda825a9fa8be84a126abafaed25d"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_034.csv",
+   "sha256": "8e5149d19a95f53398f0b8793ee2d33fcb0ea6be8d08f04943e6696a55662609"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_037.csv",
+   "sha256": "27b14eec35f54dded60bca033ff0bce1a51f49167e784e54b945bb35cbed0352"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_038.csv",
+   "sha256": "b41ee2d97fb2b17188522c83e7799b5f20fa76f032f945017a5753f948143897"
+  },
+  {
+   "path": "w10_test/dets/V_HELICOPTER_047.csv",
+   "sha256": "d4155247899d6b92b551696274e7007de69dfcb1d2b7ec06f9c345ff97041d41"
+  },
+  {
+   "path": "w10_test/env.json",
+   "sha256": "8d8f41c8a0789f598958f1f9694c787792f2204234e9c18da23d4ccd295f1b93"
+  },
+  {
+   "path": "w10_test/events.sqlite",
+   "sha256": "778857a3164dd7244b78f9da468ed774e591e93d8ca232b9b115971586101c18"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_004.jsonl.gz",
+   "sha256": "c6a6741d26da151cc39ca0d9d35077fd573e3bc0688f3aed40e4d510478b0225"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_010.jsonl.gz",
+   "sha256": "389fad7285d0da24c6eb8dd4bcc4a86af828526d56ef0c4c77ab61d508428bab"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_013.jsonl.gz",
+   "sha256": "2b5282c6c4d9402e44f67abbea56a41916f78b85fe1ce285a6a0bc411e667b2a"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_020.jsonl.gz",
+   "sha256": "003f90e9639407302bb4c5e66bf598288ff68197977bc242631c6c00071c9472"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_021.jsonl.gz",
+   "sha256": "dacd87889ef0126c38871ba04e50657cd177810b8df483e8b4ac6999dddcbf90"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_025.jsonl.gz",
+   "sha256": "e7d2aaa360bdd602149c0771a7352e3f0c20dace8d67d36268618f8a69d0748e"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_035.jsonl.gz",
+   "sha256": "107fa0633b8bf51e251e0376e533fe3261da22690eaed02eca9e683334fbdfb7"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_040.jsonl.gz",
+   "sha256": "0e39a7f142c25ae5c47ada6cbbef0aae1ae1d1f080ea4c01d444a88452b968b3"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_AIRPLANE_050.jsonl.gz",
+   "sha256": "4ee56c0a7b090de896534082521370f38d1853196a971b19b8627d6cdaa8ecf4"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_BIRD_036.jsonl.gz",
+   "sha256": "f3c3e162e114995441dca9a010d462d46a2b82673c5385bde527dd4cee525f93"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_BIRD_040.jsonl.gz",
+   "sha256": "8a85d36fe8a206d8b341c7b5680e8b588185c779253a808af52e0b46999e5bfa"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_BIRD_042.jsonl.gz",
+   "sha256": "0aa3aa9e40be5dca7d888943d2419792f1fd729eba855b5a14c8fc9466052e02"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_BIRD_050.jsonl.gz",
+   "sha256": "86f0231d8e467c6e70947f59a7ede0fbbdb1f6cb3ab57b4ca90edc6a770101f9"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_020.jsonl.gz",
+   "sha256": "4a4888f920ae28263ca007873fff42ac455e2acd16b0616f1c9fec3d14623241"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_026.jsonl.gz",
+   "sha256": "673e5019d03920ee692c5de304478b29c61f2d9004ba5ec9d7273aa98f6ab6a8"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_035.jsonl.gz",
+   "sha256": "fcb67c2884e573b90d3828458197ad3bad49c316f639199ae767c8fb52afd4bc"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_050.jsonl.gz",
+   "sha256": "57ae849c62525fabdd21dbca73efd54fa8deb8e253d677a51caae6a02d4a1879"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_054.jsonl.gz",
+   "sha256": "3300e9aacb5e524f1cfb6955baf355b47999a8b78b53eca18eb9cb33235a145b"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_063.jsonl.gz",
+   "sha256": "ae133641531f0d0d7249645b169a7a78801372accd5d90b92930c5a911b09db2"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_070.jsonl.gz",
+   "sha256": "e8a7ab7c2f5fed967b4531737e57eaf57e7681345d6d853ff56608d684c0822f"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_076.jsonl.gz",
+   "sha256": "f43b4342ded86fc6b8303f74b798395eb35a1971530adfd19e095cf5574ebc0b"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_089.jsonl.gz",
+   "sha256": "52be8a664dc82dc972cbd7400f385d5237494c1ab3bb7305e01be3677eac894f"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_091.jsonl.gz",
+   "sha256": "0d64890a95d71f765afacd4ea15922d537c5f252ced15e2f2676bfe5570ee5da"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_DRONE_093.jsonl.gz",
+   "sha256": "512b425ccb59efaacd681e0934f2c126bed9b41ac7a58c8c8a18e1707aae7541"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_008.jsonl.gz",
+   "sha256": "e71ecacf4b6fa34f29d6c34eeb8cf5a369e44429574b4c09a5d6dda6ff2cc04e"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_020.jsonl.gz",
+   "sha256": "33d9375ca5006b049cf967884f76a01f2820718ca215c8ae237b7514db7f4b09"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_021.jsonl.gz",
+   "sha256": "7ed6568eda36aee3c43f5f2264b075ddf46ceb41be44f10e9f8dab781a119aaf"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_024.jsonl.gz",
+   "sha256": "e7a1b8347e52b668a3be4d846338c6bcb2fb5775b4adc338b10e08c9d594ca56"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_034.jsonl.gz",
+   "sha256": "a96137be6ba5c20387ddd1474e5f07a0d86ed45c123a638c6d8f56b711a8a371"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_037.jsonl.gz",
+   "sha256": "faa38b534e59fac4907cf586d8286a18e911bb12b8e21597dcfa418b4354a3d3"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_038.jsonl.gz",
+   "sha256": "5c598e7333c9bc26a41b80e9bcc252aed61320b6190c7533e8bc583dcd4e4b5a"
+  },
+  {
+   "path": "w10_test/frames/w10_test/V_HELICOPTER_047.jsonl.gz",
+   "sha256": "f4cf84c457686f8fa976f446511c06d95f9a49dc701c97b38c1449f229d7db4b"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_004.csv",
+   "sha256": "a193e37d7d97d789a22a18b609e667fcc3b00f3fd189f672b16e8ba93e682862"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_010.csv",
+   "sha256": "a58c9755c8f4e91de27347f16ce1d24ba3a2d991c42df56eb697c0c3dee6a720"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_013.csv",
+   "sha256": "892d18d8e985f1470461fc8465b80989008e66fdadbcd2e3886ad1b94768285e"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_020.csv",
+   "sha256": "194c412e9a302bcbef4bea288a50075dbafec35c4c946a592b0b72448ab40dfd"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_021.csv",
+   "sha256": "2d2bc697e568246914acff959f9aba7b8b0d983f528b70d7fe580fb90b657c4d"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_025.csv",
+   "sha256": "3d219ffde7da2c492ecc3475dc86124640d0196ca07c2c2e1ba2cf4b4fdf0a10"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_035.csv",
+   "sha256": "5c3856535b16dcd451abb2ed10f8888c8e56dfb726907a44edbabf367db662c9"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_040.csv",
+   "sha256": "2a362b70725bc24124ca9277e96c20a1d8e928e5a1fb8139045573b3f8d003a2"
+  },
+  {
+   "path": "w10_test/gt/V_AIRPLANE_050.csv",
+   "sha256": "4d31f703a89907d4796d9093cd15626c410b212a691eb6cae080bdaaa4e63720"
+  },
+  {
+   "path": "w10_test/gt/V_BIRD_036.csv",
+   "sha256": "82ab87276a516a745afa8416188a5f3b548663ac126d918507a5fd57ffbfc55f"
+  },
+  {
+   "path": "w10_test/gt/V_BIRD_040.csv",
+   "sha256": "dd018f7677f8065a7defe80da6ff60b83e1aeb28030f64d7f86cbc2031d82990"
+  },
+  {
+   "path": "w10_test/gt/V_BIRD_042.csv",
+   "sha256": "35711f41bea856f22616d309755d64920a263965d7a03cecac64404ee4ac495e"
+  },
+  {
+   "path": "w10_test/gt/V_BIRD_050.csv",
+   "sha256": "6901d2750f4db1c9fdb28ef8234e9b578ba03359f5198d17f51af4df866aa309"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_020.csv",
+   "sha256": "46e6db85d1cceed570ff45c77f78d77a96d4c8adc0b957d58db394a157fdc518"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_026.csv",
+   "sha256": "6a5146d9571a1a17bc48627af56a1d7933f8d46785889a2e8f1c9f0b2e90e89a"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_035.csv",
+   "sha256": "67079f06f081744976d78bf3c6b266e90203f54bbeca2f94877680aba29a3160"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_050.csv",
+   "sha256": "962617ff81ab8c743a36be9a639603ac773a6d606179dfb554a6295d9f660c9c"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_054.csv",
+   "sha256": "b1df37fecd3f3af39c770ca11dd84ce8dc17907c4bad54db390792fb70d5af3c"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_063.csv",
+   "sha256": "75ce4679e4d1495b6f2229cea48b7602ba19e78081206f479218d10adc23eb9b"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_070.csv",
+   "sha256": "ccd55b6decaca71737203b336dca1e8593238be8b953bcb48dcdd7e66d0b8626"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_076.csv",
+   "sha256": "716a0bd8cd5481909c40fac0b11ac984a5d4c51e6b8ebaf419d036294d67314e"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_089.csv",
+   "sha256": "4e1421d97c892814d256185ed752129c21bc4fc09f4e69e130342803073662f0"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_091.csv",
+   "sha256": "cf86eeb83872dd5dcae95842113ef34144ef4943df727cf97cd4136e8090459d"
+  },
+  {
+   "path": "w10_test/gt/V_DRONE_093.csv",
+   "sha256": "343a1f7ac444a8a613dd7429d959b7b40d65d3079e5c2f2ebfeab63433549b69"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_008.csv",
+   "sha256": "a2b4ebbe3685b5c68e589c5e5b11cbab44687af02a5097d5b86267cea53ee32e"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_020.csv",
+   "sha256": "ae873782d0c04bb953c037a5fc15f993259114296aaabd3ec346838a8d8b8939"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_021.csv",
+   "sha256": "c3d1d0b14ca075e7d4cb24ec40d611a786978bd65c66bc3e51f11ddbb0561df2"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_024.csv",
+   "sha256": "bc2802a3ca5b10cf53850fb4979b45b9100388889cdb7679d6535a831685bfc8"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_034.csv",
+   "sha256": "d2f15b29446fe981d346a0e4f5ab51cbf29b5ab012a3116d9612aec074b1b5a7"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_037.csv",
+   "sha256": "c51629b32efa597f9be9e0662de729b12404b880f0533313956f4d5a6166c245"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_038.csv",
+   "sha256": "eda52a4b2ac95043fa2b775cec17885fb5879581b4c7730f539d87180f4758ce"
+  },
+  {
+   "path": "w10_test/gt/V_HELICOPTER_047.csv",
+   "sha256": "c201dc56fd992d0f62249aaebcbf6fe96f52eeced8b796fb68fd7e096742c67f"
+  },
+  {
+   "path": "w10_test/inputs.json",
+   "sha256": "6882ca91128ce4f10bcdd029118f27738c0af78c90b03bbc2933d035c96fa58b"
+  },
+  {
+   "path": "w10_test/meta.csv",
+   "sha256": "61d3466c71fead40cd066fd104d8ac9aac5388f1c2f9cfe58b04d437ecc267b5"
+  },
+  {
+   "path": "w10_test/metrics/test_confusion.csv",
+   "sha256": "b59165fa2effc9c86f5fee7b5e6dcf086a539126c086c7c2e40927a2c68d18c3"
+  },
+  {
+   "path": "w10_test/metrics/test_metrics.json",
+   "sha256": "38e800803daac3d2777afc692b2a1e441ebc8074e2a05b18cfdd8a75dccb9f06"
+  },
+  {
+   "path": "w10_test/metrics/test_per_video.csv",
+   "sha256": "42844d4be0cb4c047268b1a8261bc5cc6d504d59ac7e109101452034646029dc"
+  },
+  {
+   "path": "w10_test/metrics_log.txt",
+   "sha256": "50d27cb7d14c6ed35279ea9ee79879f3443d41c18e8e024682cabf9cc5574fbd"
+  },
+  {
+   "path": "w10_test/stage_status.json",
+   "sha256": "d3808e5e1b96be26f41a047da8519323e91b40c1b4c466f2ae0463dba41bb19c"
+  },
+  {
+   "path": "w10_test/timing.csv",
+   "sha256": "635ffc95c636bd26321fca98c234116d879d400144bd3bb1b6ecb43a3848cf6c"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_004.csv",
+   "sha256": "f58ef02653ea09707038a5a67a785fa86f02945a6cc205d9ea5814f2f405164e"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_010.csv",
+   "sha256": "0f1bc20af48984e3314246fd96fb2205383b9be97c5ca8f76554432d6bf39ec5"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_013.csv",
+   "sha256": "7c0bbdbbf7908bcd347d6e6cd2fb12fbfc3ed110f44e2cc6e163d65a8ef13bf8"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_020.csv",
+   "sha256": "498a60717b167a7ebe0fe7a9d0ad9a66455db7e72fa972636a4241141b8245d9"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_021.csv",
+   "sha256": "4711ba35e17b94f5cc315dbef5441640dd7de9b8c8ca6158ebf680340760b9f5"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_025.csv",
+   "sha256": "84e9a4d1a92183e801fbfd5a28cfde69c834635343db2d481f2d46435af45b0e"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_035.csv",
+   "sha256": "cecd8cf33230709e2a473af279c3d5758b4680425154a6ce0d2822f29aaa953c"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_040.csv",
+   "sha256": "2362bde79eee3d521a37cf9c2786a3d17061330d87ca649bb52ba7141bdcfab4"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_AIRPLANE_050.csv",
+   "sha256": "bd0d47e3ef5509a2a923de827eb8c130aadd6f2e23a5a77099f8a04b387d3abc"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_BIRD_036.csv",
+   "sha256": "6df3335d9a212082152d3025bb673ed789f96af08587c3f3be3b4858b3dddb6e"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_BIRD_040.csv",
+   "sha256": "f3c438c2c0229044695c9572133c29e601c9d6ec4a2836fa3081a23ca979eb6c"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_BIRD_042.csv",
+   "sha256": "b2d6ac2195c6b7c9a66d2b22ebf2eef8e05ed4e0950ec7a90c19502b23cf5047"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_BIRD_050.csv",
+   "sha256": "6c38be7967aba44c7cf299a2e85a09c48d4289a1b110169add1205a3a6e61a19"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_020.csv",
+   "sha256": "b3ca6ec9cccbe08955128a2ebae53650d272f3193d714427dbb33226862023b6"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_026.csv",
+   "sha256": "d6fb05cfd038894b84a1657b0fb16b45b0a2dd2ee7572b37268f00a72ded069b"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_035.csv",
+   "sha256": "d1f480ae52541cb94c99c8965946138de3e708ff485e41d293f52da39101f1ad"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_050.csv",
+   "sha256": "fd59ded95311bea1287bfd4519fb7f316c9e410324d5ea8772ef79be6aa23e13"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_054.csv",
+   "sha256": "5b11e392240b52eb7f40ff72bdb6180371dd923b84ec18f9da805da4c43cf555"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_063.csv",
+   "sha256": "b36a6fd60af668c53bc2ec9efbd1d14aa5e2d17a1e4657c5b87eda444ca1e380"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_070.csv",
+   "sha256": "44d332dd164f437271583dfb1233367585d29847a311a7a0141f5c96f66eb89a"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_076.csv",
+   "sha256": "3341b03911c2050a07f1facce5758f16ddeeca9ccdd1d8519405de7cc0c72e47"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_089.csv",
+   "sha256": "78dbb54b74d578862a16b510a6ed1e79c433bec2884ece718fb20b979f7e0aa2"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_091.csv",
+   "sha256": "6ec43d3e3b248cb985e091e78ea12cae0e43526b3cef1249955e360c4da8c2e3"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_DRONE_093.csv",
+   "sha256": "6aea5589d3070ae8864a82ec06b83c2aa1029384864b1276791ba386d05e5775"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_008.csv",
+   "sha256": "7d42c60698443d0a61a9ee603dc314e67b3ca2f8cca57babac24d987f6aae3c1"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_020.csv",
+   "sha256": "dfa963a0bde14926961087255af2bc59e9bb49a7b171e79e2f919cfe684bb350"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_021.csv",
+   "sha256": "915ecbca9854f9ae24a881c575dde252a43e14137a3ddbd0eace28a03340b039"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_024.csv",
+   "sha256": "1bd77d1ceb995553388c7ef76ce844ad7653e1a6b8a17fc238d4bcff86579652"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_034.csv",
+   "sha256": "1dbbd0391470536f9e08d884e518a3fca6b04abced3bc6970b0973fc35d0e33b"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_037.csv",
+   "sha256": "6604dbe883289390a618c77c0445eb0b14c471b026773eea3d1de70d82ec9595"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_038.csv",
+   "sha256": "40cc2d37cb50e383d24c9b3edfbc8ea4d664e759a568827c168d1c6f0f7e54ae"
+  },
+  {
+   "path": "w10_test/tracks/tracker_bytetrack_e1/V_HELICOPTER_047.csv",
+   "sha256": "e448e18d76795a725f21323d63c978bb5266a8d5fb5b3093506b73d77f43f0e6"
+  },
+  {
+   "path": "w10_test_smoke_val/OUTPUT_SHA256.json",
+   "sha256": "ea607d7a09e2b365e5a3c5d9ff9a97468ab6ed28906ca9ac4eb3a4c44e4f9ece"
+  },
+  {
+   "path": "w10_test_smoke_val/ap_preds.csv.gz",
+   "sha256": "2e6047e3b413320bfda687c5ac547836f59d22ddcc5c8d8aae9ee17ac3eff47c"
+  },
+  {
+   "path": "w10_test_smoke_val/dets/V_AIRPLANE_005.csv",
+   "sha256": "e3c71ad8567df08bc3f3ff8ef8d77311e6cb254b25e4f8ab1d247ce9a02ab745"
+  },
+  {
+   "path": "w10_test_smoke_val/dets/V_AIRPLANE_007.csv",
+   "sha256": "4a1812ed6f7bb478d56ac3aac5af17cf7645a54bf2241b1744bcbd52b6442be9"
+  },
+  {
+   "path": "w10_test_smoke_val/env.json",
+   "sha256": "bb987266377f8e85c203eb77f2ec93523b63f34cf0f26936b1976e8789ed2c09"
+  },
+  {
+   "path": "w10_test_smoke_val/events.sqlite",
+   "sha256": "8de2789b3f6e925d3d3afa7e7a4de6a353035205fad1d203eae161d6f83e9c8f"
+  },
+  {
+   "path": "w10_test_smoke_val/frames/w10_test_smoke_val/V_AIRPLANE_005.jsonl.gz",
+   "sha256": "517ab7fa1c3a02f8b1e0ed437f43d52a1fe0ff7a3be43d20a0d879f24fbb1149"
+  },
+  {
+   "path": "w10_test_smoke_val/frames/w10_test_smoke_val/V_AIRPLANE_007.jsonl.gz",
+   "sha256": "6c9230c909cbb266047a80331f6571d7b780a7eaf7f2d8d557ebb7ed645a1ffb"
+  },
+  {
+   "path": "w10_test_smoke_val/gt/V_AIRPLANE_005.csv",
+   "sha256": "e23c1e1d3e8355b219cd8c788674bcb95b6c6b73ac2ab875f8251ea9b2f8c511"
+  },
+  {
+   "path": "w10_test_smoke_val/gt/V_AIRPLANE_007.csv",
+   "sha256": "01803c12400524e4572f108f4e9018fd61d550eb0c827b5e7eaf8421f9332e53"
+  },
+  {
+   "path": "w10_test_smoke_val/inputs.json",
+   "sha256": "de5b8837e519b38c50d3d9417eae418442dcb2553108594a22eb3942f23d7212"
+  },
+  {
+   "path": "w10_test_smoke_val/meta.csv",
+   "sha256": "34163c590b23599026a79c3384073d6dfb8c3538efc929c13ca0bb73a874d0fc"
+  },
+  {
+   "path": "w10_test_smoke_val/metrics/test_confusion.csv",
+   "sha256": "6bf018f32fc7477ba2a1c5ba445e1ac2b1f5a00baf6a44769fcd3cbd7e4c3b1c"
+  },
+  {
+   "path": "w10_test_smoke_val/metrics/test_metrics.json",
+   "sha256": "005f35f36756801ba7940bda92766e2193321cddaca38d8dacec1a975db12246"
+  },
+  {
+   "path": "w10_test_smoke_val/metrics/test_per_video.csv",
+   "sha256": "3bd72e6a273f6b4aa9786b5598961c4638cc49a65b3e778dbabf05c7efb1a6da"
+  },
+  {
+   "path": "w10_test_smoke_val/metrics_log.txt",
+   "sha256": "b4e9f9a1fefbcdfc76d410eacfe18358112ed6fa87baa60beb829550ffe38e9b"
+  },
+  {
+   "path": "w10_test_smoke_val/stage_status.json",
+   "sha256": "dce4c4a44c3084c573655c7c1c54ae0767257d66572cd3190cfdf62213e12271"
+  },
+  {
+   "path": "w10_test_smoke_val/timing.csv",
+   "sha256": "d146a563a4bc501555a7c4f13274c8cfe9b13c3f8918c00e4cc27352339ff8d4"
+  },
+  {
+   "path": "w10_test_smoke_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+   "sha256": "727d82a685a0ceadac6351207d0387f0962359b757f4ac252469090f615e343b"
+  },
+  {
+   "path": "w10_test_smoke_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+   "sha256": "aeb353df5a09cc27847b69b9af5429716952024751de29c288ccd390ad421b41"
+  }
+ ]
+}
