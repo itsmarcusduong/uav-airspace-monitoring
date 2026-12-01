@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "status": "OK",
+    "chains": 2,
+    "images": 11,
+    "chains_main": 0,
+    "models": [
+      "v1_s20261030"
+    ],
+    "revision": "731763887c6966e467f98d3e6426438ece52988b"
+  },
+  "labels": {
+    "0": {
+      "files": 10000,
+      "empty": 862
+    }
+  },
+  "measure": {
+    "status": "OK",
+    "chains": 2,
+    "images": 11,
+    "seconds": 16.5
+  },
+  "summary": {
+    "status": "OK",
+    "v1_s20261030": 0.0
+  }
+}

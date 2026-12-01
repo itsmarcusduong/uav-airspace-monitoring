@@ -1,0 +1,116 @@
+{
+  "source": "airbirds",
+  "split": "neg_eval",
+  "config": "C0",
+  "fps": 5.0,
+  "revision": "731763887c6966e467f98d3e6426438ece52988b",
+  "parts": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "normalization": "crop giua 5:4 (1350x1080), resize 640x512 bicubic, 5 fps",
+  "mask_osd": [
+    0,
+    0,
+    620,
+    80
+  ],
+  "models": {
+    "v1_s20261030": {
+      "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+      "main_ge10": {
+        "chains": 0,
+        "frames": 0,
+        "minutes": 0.0,
+        "R1": {
+          "false_alerts": 0,
+          "per_hour": null,
+          "per_hour_upper95": null,
+          "chains_with_false_alert": 0,
+          "closed_at_eof": 0
+        },
+        "R0": {
+          "false_alerts": 0,
+          "per_hour": null,
+          "per_hour_upper95": null,
+          "chains_with_false_alert": 0
+        },
+        "frames_drone_det_conf025": 0,
+        "frac_frames_drone_det": null,
+        "bird_boxes_labeled": 0,
+        "bird_boxes_in_crop": 0,
+        "bird_boxes_called_drone_iou03": 0,
+        "frac_bird_boxes_called_drone": null,
+        "exploratory": {
+          "frac_frames_drone_det_in_roi": null,
+          "drone_boxes_conf025": 0,
+          "drone_boxes_with_bird_center": 0,
+          "frac_drone_boxes_with_bird_center": null
+        }
+      },
+      "sens_part0_ge10": {
+        "chains": 0,
+        "frames": 0,
+        "minutes": 0.0,
+        "R1": {
+          "false_alerts": 0,
+          "per_hour": null,
+          "per_hour_upper95": null,
+          "chains_with_false_alert": 0,
+          "closed_at_eof": 0
+        },
+        "R0": {
+          "false_alerts": 0,
+          "per_hour": null,
+          "per_hour_upper95": null,
+          "chains_with_false_alert": 0
+        },
+        "frames_drone_det_conf025": 0,
+        "frac_frames_drone_det": null,
+        "bird_boxes_labeled": 0,
+        "bird_boxes_in_crop": 0,
+        "bird_boxes_called_drone_iou03": 0,
+        "frac_bird_boxes_called_drone": null,
+        "exploratory": {
+          "frac_frames_drone_det_in_roi": null,
+          "drone_boxes_conf025": 0,
+          "drone_boxes_with_bird_center": 0,
+          "frac_drone_boxes_with_bird_center": null
+        }
+      },
+      "sens_part0_ge3": {
+        "chains": 2,
+        "frames": 11,
+        "minutes": 0.04,
+        "R1": {
+          "false_alerts": 0,
+          "per_hour": 0.0,
+          "per_hour_upper95": 4902.11,
+          "chains_with_false_alert": 0,
+          "closed_at_eof": 0
+        },
+        "R0": {
+          "false_alerts": 0,
+          "per_hour": 0.0,
+          "per_hour_upper95": 4902.11,
+          "chains_with_false_alert": 0
+        },
+        "frames_drone_det_conf025": 0,
+        "frac_frames_drone_det": 0.0,
+        "bird_boxes_labeled": 52,
+        "bird_boxes_in_crop": 8,
+        "bird_boxes_called_drone_iou03": 0,
+        "frac_bird_boxes_called_drone": 0.0,
+        "exploratory": {
+          "frac_frames_drone_det_in_roi": 0.0,
+          "drone_boxes_conf025": 0,
+          "drone_boxes_with_bird_center": 0,
+          "frac_drone_boxes_with_bird_center": null
+        }
+      }
+    }
+  }
+}

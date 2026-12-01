@@ -1,0 +1,20 @@
+{
+ "files": [
+  {
+   "path": "ACTIONS_OUTPUT_MANIFEST.json",
+   "sha256": "825a0b7bf0c732a854251c9a097cc9e074818865ddf2dc2df1e20bd47d50f8e5"
+  },
+  {
+   "path": "README.md",
+   "sha256": "6012448c8e05cb412e937970662c14445b469547b1285abdd65be4dccda82744"
+  },
+  {
+   "path": "w10_airbirds_diag/detections.csv",
+   "sha256": "c4ea89de6071ff4f7fa3e5e60e7536ebb68124af730aa766fa57ba9617f36362"
+  },
+  {
+   "path": "w10_airbirds_diag/summary.json",
+   "sha256": "538c07ddf191c7941f18ee2459bda00631eb5b1aa80e96eec9ff145bd4459311"
+  }
+ ]
+}
