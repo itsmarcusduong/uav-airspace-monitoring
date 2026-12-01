@@ -132,7 +132,7 @@ def main() -> int:
             raise SystemExit(f"fetch can --config <job>, mot trong {sorted(JOBS)}")
         a.out.mkdir(parents=True, exist_ok=True)
         slug = f"{USER}/e1-w9-{a.config.replace('_', '-')}" + (f"-{a.tag}" if a.tag else "")
-        return wait_and_fetch(slug, a)
+        return wait_and_fetch(slug, a, cancel_grace_min=a.timeout_min)   # fetch: ban chay tay co the van bao CANCEL toi khi xong
     if a.job == "run20_stability" and a.config not in ("C0", "C1", "C2"):
         raise SystemExit("run20_stability can --config C0/C1/C2")
     build = a.out / "_build"
@@ -208,7 +208,7 @@ def main() -> int:
     return wait_and_fetch(slug, a, build)
 
 
-def wait_and_fetch(slug: str, a, build: Path | None = None) -> int:
+def wait_and_fetch(slug: str, a, build: Path | None = None, cancel_grace_min: float = 15) -> int:
     """Cho notebook xong roi tai Output. Neu ban do Actions day len bi huy (Quang huy ban QUEUED va chay tay ban moi tren
     Kaggle), tiep tuc theo doi toi 15 phut xem co ban moi chay khong; trang thai la cua ban moi nhat cua notebook."""
     t0 = time.time(); state = ""; cancel_at = None
@@ -219,7 +219,7 @@ def wait_and_fetch(slug: str, a, build: Path | None = None) -> int:
             break
         if "cancel" in state:
             cancel_at = cancel_at or time.time()
-            if time.time() - cancel_at > 15 * 60:
+            if time.time() - cancel_at > cancel_grace_min * 60:
                 break
         else:
             cancel_at = None
