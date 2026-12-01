@@ -1,0 +1,130 @@
+{
+  "model": "v1 yolo11n_640_s20261030 (a3de1e01...)",
+  "config": "C0, ByteTrack-e1, R0/R1, ROI center_hex",
+  "sources": [
+    {
+      "source": "fbd_sv_2024",
+      "minutes": 19.13,
+      "r1": 44,
+      "r0": 142,
+      "frac_frames_drone": 0.26944,
+      "file": "results/W09/kaggle_run_19/w9_neg_fbdsv/neg_summary.json"
+    },
+    {
+      "source": "svanstrom_val_nondrone",
+      "minutes": 3.67,
+      "r1": 0,
+      "r0": 7,
+      "frac_frames_drone": null,
+      "file": "results/W08/v2_verify/v2_verify.json (run 17 = cung pipeline C0)"
+    },
+    {
+      "source": "svanstrom_test_nondrone",
+      "minutes": 3.66,
+      "r1": 3,
+      "r0": 3,
+      "frac_frames_drone": null,
+      "file": "results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json"
+    },
+    {
+      "source": "wikimedia_commons_v1_v2",
+      "minutes": 18.78,
+      "r1": 16,
+      "r0": 79,
+      "frac_frames_drone": 0.08053,
+      "file": "results/W10/kaggle_run_21/w10_neg_commons/neg_summary.json"
+    },
+    {
+      "source": "airbirds_run23",
+      "minutes": 91.97,
+      "r1": 65,
+      "r0": 360,
+      "frac_frames_drone": 0.97666,
+      "file": "results/W10/kaggle_run_23/w10_neg_airbirds/neg_summary.json",
+      "exploratory": null
+    },
+    {
+      "source": "airbirds_run23c_osd_masked",
+      "minutes": 91.97,
+      "r1": 71,
+      "r0": 353,
+      "frac_frames_drone": 0.07452,
+      "file": "results/W10/kaggle_run_23c/w10_neg_airbirds/neg_summary.json",
+      "exploratory": {
+        "frac_frames_drone_det_in_roi": 0.05759,
+        "drone_boxes_conf025": 2392,
+        "drone_boxes_with_bird_center": 1218,
+        "frac_drone_boxes_with_bird_center": 0.5092
+      }
+    }
+  ],
+  "total_without_airbirds": {
+    "name": "khong gom AirBirds",
+    "sources": [
+      "fbd_sv_2024",
+      "svanstrom_val_nondrone",
+      "svanstrom_test_nondrone",
+      "wikimedia_commons_v1_v2"
+    ],
+    "minutes": 45.24,
+    "ge_120_min": false,
+    "R1": {
+      "false_alerts": 63,
+      "per_hour": 83.55,
+      "per_hour_upper95": 103.05
+    },
+    "R0": {
+      "false_alerts": 231,
+      "per_hour": 306.37,
+      "per_hour_upper95": 341.66
+    }
+  },
+  "total_with_airbirds_run23": {
+    "name": "gom AirBirds (run 23, dung giao thuc)",
+    "sources": [
+      "fbd_sv_2024",
+      "svanstrom_val_nondrone",
+      "svanstrom_test_nondrone",
+      "wikimedia_commons_v1_v2",
+      "airbirds_run23"
+    ],
+    "minutes": 137.21,
+    "ge_120_min": true,
+    "R1": {
+      "false_alerts": 128,
+      "per_hour": 55.97,
+      "per_hour_upper95": 64.82
+    },
+    "R0": {
+      "false_alerts": 591,
+      "per_hour": 258.44,
+      "per_hour_upper95": 276.62
+    }
+  },
+  "total_with_airbirds_run23c": {
+    "name": "gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",
+    "sources": [
+      "fbd_sv_2024",
+      "svanstrom_val_nondrone",
+      "svanstrom_test_nondrone",
+      "wikimedia_commons_v1_v2",
+      "airbirds_run23c_osd_masked"
+    ],
+    "minutes": 137.21,
+    "ge_120_min": true,
+    "R1": {
+      "false_alerts": 134,
+      "per_hour": 58.6,
+      "per_hour_upper95": 67.63
+    },
+    "R0": {
+      "false_alerts": 584,
+      "per_hour": 255.37,
+      "per_hour_upper95": 273.45
+    }
+  },
+  "notes": [
+    "Moi nguon do o fps goc cua nguon: Svanstrom/FBD-SV/Commons 30 fps sau chuan hoa, AirBirds 5 fps (chuoi anh).",
+    "AirBirds la cac doan CO CHIM do nhom tac gia chon: truong hop bat loi, khong phai giam sat lien tuc (giao thuc 3b.5)."
+  ]
+}

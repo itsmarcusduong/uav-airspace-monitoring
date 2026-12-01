@@ -1,0 +1,87 @@
+week,metric,value,unit,split,model,source,producer,run_commit
+W10,airbirds_run23_R1_false_alerts,65,canh bao,"AirBirds 1037 chuoi, 91.97 phut",v1 C0,results/W10/kaggle_run_23/w10_neg_airbirds/neg_summary.json,scripts/kaggle/w10_neg_airbirds.py,
+W10,airbirds_run23_R0_false_alerts,360,canh bao,AirBirds 1037 chuoi,v1 C0,results/W10/kaggle_run_23/w10_neg_airbirds/neg_summary.json,scripts/kaggle/w10_neg_airbirds.py,
+W10,airbirds_run23_frac_frames_drone_det,0.97666,,AirBirds,v1 C0,results/W10/kaggle_run_23/w10_neg_airbirds/neg_summary.json,scripts/kaggle/w10_neg_airbirds.py,
+W10,airbirds_run23c_R1_false_alerts,71,canh bao,"AirBirds 1037 chuoi, 91.97 phut",v1 C0,results/W10/kaggle_run_23c/w10_neg_airbirds/neg_summary.json,scripts/kaggle/w10_neg_airbirds.py,
+W10,airbirds_run23c_R0_false_alerts,353,canh bao,AirBirds 1037 chuoi,v1 C0,results/W10/kaggle_run_23c/w10_neg_airbirds/neg_summary.json,scripts/kaggle/w10_neg_airbirds.py,
+W10,airbirds_run23c_frac_frames_drone_det,0.07452,,AirBirds,v1 C0,results/W10/kaggle_run_23c/w10_neg_airbirds/neg_summary.json,scripts/kaggle/w10_neg_airbirds.py,
+W10,airbirds_chains_screened,1260,chuoi,AirBirds phan 0-4,,data/manifests/airbirds/airbirds_keep_v1.csv,scripts/dataset/airbirds_index.py,
+W10,airbirds_chains_kept,1235,chuoi,AirBirds phan 0-4,,data/manifests/airbirds/airbirds_keep_v1.csv,scripts/dataset/airbirds_index.py,
+W10,commons_v1_clips_kept,22,clip,Wikimedia Commons,,data/manifests/neg_commons_v1.csv,scripts/dataset/commons_manifest.py,
+W10,commons_v2_clips_kept,14,clip,Wikimedia Commons,,data/manifests/neg_commons_v2.csv,scripts/dataset/commons_manifest.py,
+W10,neg_fbd_sv_2024_minutes,19.13,phut,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_fbd_sv_2024_r1,44,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_fbd_sv_2024_r0,142,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_svanstrom_val_nondrone_minutes,3.67,phut,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_svanstrom_val_nondrone_r1,0,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_svanstrom_val_nondrone_r0,7,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_svanstrom_test_nondrone_minutes,3.66,phut,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_svanstrom_test_nondrone_r1,3,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_svanstrom_test_nondrone_r0,3,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_wikimedia_commons_v1_v2_minutes,18.78,phut,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_wikimedia_commons_v1_v2_r1,16,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_wikimedia_commons_v1_v2_r0,79,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_airbirds_run23_minutes,91.97,phut,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_airbirds_run23_r1,65,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_airbirds_run23_r0,360,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_airbirds_run23c_osd_masked_minutes,91.97,phut,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_airbirds_run23c_osd_masked_r1,71,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_airbirds_run23c_osd_masked_r0,353,canh bao,neg_eval,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_without_airbirds_minutes,45.24,phut,khong gom AirBirds,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_without_airbirds_R0_false_alerts,231,,khong gom AirBirds,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_without_airbirds_R0_per_hour,306.37,,khong gom AirBirds,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_without_airbirds_R0_per_hour_upper95,341.66,,khong gom AirBirds,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_without_airbirds_R1_false_alerts,63,,khong gom AirBirds,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_without_airbirds_R1_per_hour,83.55,,khong gom AirBirds,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_without_airbirds_R1_per_hour_upper95,103.05,,khong gom AirBirds,v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23_minutes,137.21,phut,"gom AirBirds (run 23, dung giao thuc)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23_R0_false_alerts,591,,"gom AirBirds (run 23, dung giao thuc)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23_R0_per_hour,258.44,,"gom AirBirds (run 23, dung giao thuc)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23_R0_per_hour_upper95,276.62,,"gom AirBirds (run 23, dung giao thuc)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23_R1_false_alerts,128,,"gom AirBirds (run 23, dung giao thuc)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23_R1_per_hour,55.97,,"gom AirBirds (run 23, dung giao thuc)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23_R1_per_hour_upper95,64.82,,"gom AirBirds (run 23, dung giao thuc)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23c_minutes,137.21,phut,"gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23c_R0_false_alerts,584,,"gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23c_R0_per_hour,255.37,,"gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23c_R0_per_hour_upper95,273.45,,"gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23c_R1_false_alerts,134,,"gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23c_R1_per_hour,58.6,,"gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,neg_total_with_airbirds_run23c_R1_per_hour_upper95,67.63,,"gom AirBirds (run 23c, xoa OSD, sai lech 6.3)",v1 C0,results/W10/neg_eval/neg_eval_summary.json,scripts/experiments/w10_neg_eval_summary.py,
+W10,hn_cond_1_map_mean_drop_le_0.01,PASS,,"val + neg_eval (FBD-SV, Commons)",v1 vs -hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_cond_2_drone_recall_drop_le_0.02,FAIL,,"val + neg_eval (FBD-SV, Commons)",v1 vs -hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_cond_3_r1_event_recall_not_lower,PASS,,"val + neg_eval (FBD-SV, Commons)",v1 vs -hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_cond_4_neg_eval_drone_frames_reduction_ge_30pct,PASS,,"val + neg_eval (FBD-SV, Commons)",v1 vs -hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261013_map50_95,0.33369,,val / neg_eval,-hn s20261013,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261013_drone_recall,0.8311,,val / neg_eval,-hn s20261013,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261013_drone_precision,0.8327,,val / neg_eval,-hn s20261013,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261013_neg_drone_frames,711,,val / neg_eval,-hn s20261013,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261029_map50_95,0.33687,,val / neg_eval,-hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261029_drone_recall,0.8408,,val / neg_eval,-hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261029_drone_precision,0.8591,,val / neg_eval,-hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261029_neg_drone_frames,152,,val / neg_eval,-hn s20261029,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261030_map50_95,0.35985,,val / neg_eval,-hn s20261030,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261030_drone_recall,0.8485,,val / neg_eval,-hn s20261030,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261030_drone_precision,0.8004,,val / neg_eval,-hn s20261030,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,hn_s20261030_neg_drone_frames,2025,,val / neg_eval,-hn s20261030,results/W10/hn/hn_decision.json,scripts/experiments/w10_hn_select.py,
+W10,test_mAP50,0.84303,,"test 32 video; CI95 [0.7802, 0.9117]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_mAP50_95,0.3626,,"test 32 video; CI95 [0.3134, 0.4324]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_AP50_Airplane,0.82166,,"test 32 video; CI95 [0.6235, 0.9650]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_AP50_Bird,0.73801,,"test 32 video; CI95 [0.6162, 0.9255]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_AP50_Drone,0.86655,,"test 32 video; CI95 [0.7889, 0.9353]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_AP50_Helicopter,0.94589,,"test 32 video; CI95 [0.8619, 0.9911]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_Drone_P,0.832,,"test 32 video; CI95 [0.7524, 0.9119]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_Drone_R,0.92308,,"test 32 video; CI95 [0.8546, 0.9765]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_Drone_F1,0.87518,,"test 32 video; CI95 [0.8139, 0.9331]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_track_recall_pooled,0.90817,,"test 32 video; CI95 [0.8294, 0.9664]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_idsw_per_1000_gt_frames,5.04541,,"test 32 video; CI95 [1.6034, 9.1321]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_R0_event_recall,1.0,,"test 32 video; CI95 [1.0000, 1.0000]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_R1_event_recall,1.0,,"test 32 video; CI95 [1.0000, 1.0000]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_R0_fa_per_hour_nondrone,49.12813,,"test 32 video; CI95 [0.0000, 98.4058]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_R1_fa_per_hour_nondrone,49.12813,,"test 32 video; CI95 [0.0000, 115.6852]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_fa_reduction_R1_vs_R0,0.0,,"test 32 video; CI95 [-1.0000, 1.0000]",v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_adr0005_drone_ap50_ge_0.80,PASS,,test,v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_adr0005_drone_precision_ge_0.85,FAIL,,test,v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_adr0005_drone_recall_ge_0.85,PASS,,test,v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_adr0005_fa_reduction_R1_vs_R0_ge_0.30,FAIL,,test,v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
+W10,test_adr0005_R1_event_recall_drop_le_0.05,PASS,,test,v1 s20261030 C0,results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json,scripts/experiments/w10_test_metrics.py,ab87faa
