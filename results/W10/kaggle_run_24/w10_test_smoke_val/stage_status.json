@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "status": "OK",
+    "videos": 2,
+    "sha256_checked": 4
+  },
+  "pass_a": {
+    "status": "OK",
+    "frames": 628,
+    "seconds": 18.9
+  },
+  "detect": {
+    "status": "OK"
+  },
+  "dump": {
+    "status": "OK"
+  },
+  "pass_b": {
+    "status": "OK",
+    "predictions": 349,
+    "seconds": 1.1
+  },
+  "metrics": {
+    "status": "OK",
+    "seconds": 0.7,
+    "tail": "INFO test: 2 video, mAP50 0.4186, mAP50-95 0.1259, Drone AP50 None P 0.0 R None, R1 recall None\n"
+  }
+}
