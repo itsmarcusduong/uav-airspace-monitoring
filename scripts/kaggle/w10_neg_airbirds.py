@@ -5,7 +5,7 @@ Anh KHONG ghi xuong dia va KHONG nam trong dau ra (CC BY-NC-SA 4.0, khong phan p
 tu images<k>.zip tai revision co dinh, giai nen trong bo nho, kiem CRC-32 voi muc luc zip, cat giua 5:4 (1350x1080, giong
 crop cua w9_neg_fbdsv.VF) va resize 640x512 (bicubic, giong mac dinh scale cua ffmpeg), roi dua vao e1pipe C0 nhu video 5 fps.
 
-Chi xu ly chuoi ca hai nguoi sang loc 'keep' (airbirds_keep_v1.csv). So do chinh: chuoi >= 10 anh; do nhay: moi chuoi
+Chi xu ly chuoi ca hai nguoi sang loc 'keep' (airbirds_keep_v*.csv, moi dot sang loc mot tep). So do chinh: chuoi >= 10 anh; do nhay: moi chuoi
 >= 3 anh da sang loc. Moi mo hinh chay tren cung frame da giai ma.
 
     python w10_neg_airbirds.py --tools <tools> --model v1_s20261030=<best.pt>:<sha> [--model hn=...] --parts 0 1 2 3 \
@@ -163,7 +163,15 @@ def rcsv(p: Path) -> list[dict]:
 def load_plan(tools: Path, parts: list[int], max_chains: int = 0) -> tuple[list[dict], dict]:
     d = tools / "data/manifests/airbirds"
     info = json.loads((d / "airbirds_index_v1.json").read_text(encoding="utf-8"))
-    keep = {r["chain_id"]: r for r in rcsv(d / "airbirds_keep_v1.csv")}
+    keep: dict[str, dict] = {}
+    files = sorted(d.glob("airbirds_keep_v*.csv"))               # v1: phan 0-3, v2: phan 4 (muc 3c, 3d) - moi dot sang loc mot tep
+    if not files:
+        raise SystemExit("chua co airbirds_keep_v*.csv (gop sang loc hai nguoi)")
+    for f in files:
+        for r in rcsv(f):
+            if r["chain_id"] in keep:
+                raise SystemExit(f"{r['chain_id']} co trong hai tep keep")
+            keep[r["chain_id"]] = r
     chains = {r["chain_id"]: r for r in rcsv(d / "airbirds_chains_v1.csv") if int(r["part"]) in parts}
     imgs: dict[str, list[dict]] = {}
     for r in rcsv(d / "airbirds_images_v1.csv"):

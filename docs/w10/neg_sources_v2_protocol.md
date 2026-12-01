@@ -73,6 +73,12 @@ Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Huggin
 5. **Đo** bằng job Kaggle run 23 (`scripts/kaggle/w10_neg_airbirds.py`): đọc từng ảnh bằng HTTP Range, kiểm CRC-32 với mục lục zip, chỉ giữ trong bộ nhớ (không ghi đĩa, không có trong Output). Cắt giữa 5:4 (1350×1080, cùng phép cắt của `w9_neg_fbdsv.VF`), resize 640×512 bicubic, đưa vào e1pipe C0 như video 5 fps. Mô hình: v1 `s20261030` và mô hình chọn cho test nếu khác v1.
 6. **Báo cáo**: khối chính (phần 0–3, chuỗi ≥ 10 ảnh) và hai khối độ nhạy của phần 0; mỗi khối có số chuỗi, phút, R0/R1, cận trên Poisson 95%, số chuỗi có cảnh báo sai, số cảnh báo R1 còn mở lúc hết chuỗi (chốt tại EOF: `last_in ≥ n − 1 − timeout`), tỷ lệ frame có Drone ở conf ≥ 0,25, số hộp chim có nhãn (trong vùng cắt) bị gọi là Drone ở IoU ≥ 0,3.
 
+### 3d. Thêm phần 4 (viết 01/12 sau khi gộp Commons, trước khi chạy detector trên AirBirds; Quang đồng ý 01/12)
+- [DOCUMENT, đếm từ các manifest] `neg_eval` ngoài AirBirds sau khi gộp Commons v1+v2: FBD-SV 19,13 + val Svanström không Drone 3,7 + Commons 18,81 + test Svanström không Drone (21 video giữ) 3,66 = **45,3 phút**. Phần 0–3 AirBirds dù giữ 100% chỉ thêm 74,2 phút, tổng tối đa **119,5 < 120**. Theo mục 3 (tải theo thứ tự tới khi tổng đạt 120 phút), cần phần tiếp theo.
+- [DECISION] Thêm **phần 4** (195 chuỗi chính, 7.811 ảnh, 26,0 phút trước sàng lọc), cùng quy tắc 3b, không thêm chuỗi ngắn (độ nhạy giữ ở phần 0). Sàng lọc là đợt riêng: trang `sang_loc_airbirds_v2.html` (chỉ phần 4), tệp `neg_airbirds_screen_<người>_v2.csv`, gộp ra `airbirds_keep_v2.csv`. Job đọc mọi `airbirds_keep_v*.csv`.
+- Phần 5 chỉ thêm nếu sau sàng lọc phần 0–4 tổng `neg_eval` vẫn dưới 120 phút (cần AirBirds giữ ≥ 75% thời lượng phần 0–4); quyết định đó chỉ dựa trên thời lượng sau sàng lọc, trước khi chạy detector.
+- Lý do và giới hạn khi báo cáo khối chính: phần 0–4 (không còn "phần 0–3" như mục 3c.6).
+
 ## 4. DVIDS (dự phòng)
 - Chỉ dùng nếu sau Commons v2 và AirBirds tổng `neg_eval` vẫn dưới 120 phút. Khi đó viết phụ lục riêng (xử lý gói B-roll ghép nhiều cảnh, phù hiệu, câu miễn trừ của Bộ Quốc phòng Mỹ).
 

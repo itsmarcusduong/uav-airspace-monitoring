@@ -28,7 +28,7 @@ INCLUDE = ["scripts/pipeline/*.py", "scripts/alert/*.py", "scripts/kaggle/*.py",
            "results/W02/kaggle_run_01/checksum_verification.csv", "results/W02/kaggle_run_01/annotation_audit.csv",
            "scripts/experiments/w10_test_metrics.py", "scripts/experiments/w7_postproc.py",
            # W10 run 23 (AirBirds): chi muc ten tep/vi tri trong zip va chuoi da sang loc (khong co anh)
-           "data/manifests/airbirds/airbirds_*_v1.*"]
+           "data/manifests/airbirds/airbirds_*_v[0-9].*"]
 
 
 def sha256(p: Path) -> str:
