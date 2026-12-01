@@ -1,0 +1,28 @@
+{
+ "files": [
+  {
+   "path": "ACTIONS_OUTPUT_MANIFEST.json",
+   "sha256": "a7b2c2f7c2280358b9c73ae31a4ded1c417d9373842d912157b70e667865a39f"
+  },
+  {
+   "path": "README.md",
+   "sha256": "8d2f5305d6ed66b96c659beb56f158f826435ff3ea760526baeff66309af2814"
+  },
+  {
+   "path": "w10_neg_commons/env.json",
+   "sha256": "bda47b1ac926c6c47bec6012bb07356f80044b3417a83da8472fb398da0a2820"
+  },
+  {
+   "path": "w10_neg_commons/neg_summary.json",
+   "sha256": "ff178f6094e8f0f336bfc0e4f8cb8731dd7085a6c9ab55ca2b4a3baa9bf1c479"
+  },
+  {
+   "path": "w10_neg_commons/per_clip.csv",
+   "sha256": "fea15eb7a43b9fb01e1977d759f4256a7f2e6b7898908c42993ccb36c8a20b65"
+  },
+  {
+   "path": "w10_neg_commons/stage_status.json",
+   "sha256": "3701a7dcd06c4e85d2d698ede2d02c17ef8818daa81416e5fde68219b1d07e93"
+  }
+ ]
+}

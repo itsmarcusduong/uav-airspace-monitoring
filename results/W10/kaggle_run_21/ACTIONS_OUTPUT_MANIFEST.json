@@ -1,0 +1,41 @@
+{
+  "job": "run21_neg_commons",
+  "commit": "9bceaa712ed720c587c39cc82a17f211679f7a91",
+  "tag": "",
+  "kernel": "minhquangdng/e1-w9-run21-neg-commons",
+  "final_status": "minhquangdng/e1-w9-run21-neg-commons has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "46512160402",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": "e1-w9-run21-neg-commons.log",
+      "bytes": 7843,
+      "sha256": "a61f8c24344270032d7496ad3cfd2b29ebd99453210d3987fdf5b39fd099efd7"
+    },
+    {
+      "path": "w10_neg_commons/env.json",
+      "bytes": 362,
+      "sha256": "bda47b1ac926c6c47bec6012bb07356f80044b3417a83da8472fb398da0a2820"
+    },
+    {
+      "path": "w10_neg_commons/neg_summary.json",
+      "bytes": 868,
+      "sha256": "ff178f6094e8f0f336bfc0e4f8cb8731dd7085a6c9ab55ca2b4a3baa9bf1c479"
+    },
+    {
+      "path": "w10_neg_commons/per_clip.csv",
+      "bytes": 4212,
+      "sha256": "fea15eb7a43b9fb01e1977d759f4256a7f2e6b7898908c42993ccb36c8a20b65"
+    },
+    {
+      "path": "w10_neg_commons/stage_status.json",
+      "bytes": 871,
+      "sha256": "3701a7dcd06c4e85d2d698ede2d02c17ef8818daa81416e5fde68219b1d07e93"
+    },
+    {
+      "path": "w10_neg_commons_evidence.zip",
+      "bytes": 3820,
+      "sha256": "67b8d2681d5641145f3fa1b200f757d4da61f2c594164b8b3414423bcaffb10c"
+    }
+  ]
+}

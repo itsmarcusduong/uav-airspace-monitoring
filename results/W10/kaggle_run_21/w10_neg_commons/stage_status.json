@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "status": "OK",
+    "clips": 21,
+    "minutes_manifest": 18.81,
+    "manifests": {
+      "neg_commons_v1.csv": "f5eeee6338ea5eb6f31aafca13c461ee4ceb2da98864afdcd97f86ff695cb7b7",
+      "neg_commons_v2.csv": "a0c39b3ce5616fc5e7ec8b43584b0bf248caed6541a3dcacf37d72e9296df8ec"
+    }
+  },
+  "prepare": {
+    "status": "OK",
+    "clips": 21,
+    "seconds": 461.4,
+    "from_local": 21,
+    "source_sizes": [
+      "1080x1920@59.94",
+      "1280x720@25.0",
+      "1280x720@29.97",
+      "1280x720@30.0",
+      "1920x1080@25.0",
+      "1920x1080@29.97",
+      "1920x1080@30.0",
+      "1920x1080@30.01",
+      "848x478@60.0",
+      "848x480@30.0"
+    ]
+  },
+  "measure": {
+    "status": "OK",
+    "clips": 21,
+    "seconds": 377.0,
+    "frames": 33800
+  },
+  "summary": {
+    "status": "OK",
+    "minutes": 18.78,
+    "r1_false": 16,
+    "r0_false": 79
+  }
+}

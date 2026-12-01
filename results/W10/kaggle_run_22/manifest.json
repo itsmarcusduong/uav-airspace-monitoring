@@ -1,0 +1,1984 @@
+{
+ "files": [
+  {
+   "path": "ACTIONS_OUTPUT_MANIFEST.json",
+   "sha256": "fefb6c8f280ef85f16fbd9ee5b63d42d1e3f7f60e97044a1048f74e1d6daab23"
+  },
+  {
+   "path": "README.md",
+   "sha256": "1c6f65a9f3a51712207bb762621a0774fe7837ae2ce56d981586fa93e461c724"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/analysis_summary.json",
+   "sha256": "4809e40757dfa2f26f4f09db934d66c3c2c4d3d987283c061c75c0b608c394a0"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/class_confusion.csv",
+   "sha256": "f191de36c02bbd8c01be3cc4ccf9256f9b0004ea3989b27c337d71eedcb0e477"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/fig_recall_by_size.png",
+   "sha256": "1a1c3cfc1d018d64c85d5702d079f9cee56610f92ea5e1a837890fa1cd20053a"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/learning_curves.csv",
+   "sha256": "d0b023dac63588f5b9ca36b9ee275c2f4f3d674d7685fc6016e457ac4ff7ab0d"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/learning_curves.png",
+   "sha256": "324f0ea1dede66ad5c2986d1c56675508d84743d53db75f57e2da47881efc1b6"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/negatives_fp.json",
+   "sha256": "289e41c6df753a814760f9c3ef0c3cb621d9ae4d7acaac2b6a84f81dde885059"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/operating_points.csv",
+   "sha256": "7debbb2027a10ca5d9a445eb819932f68b5538f822c9c42716b0db260cdfa249"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/recall_by_size.csv",
+   "sha256": "00232cdc934a075279e54f65c7b10ac197efd4c0095db384a179943c79af378e"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/recall_by_video.csv",
+   "sha256": "851d2884ff62b89f0e7c40d77c4a9214409fd8d7c1439904721cc18b06f1e8a2"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261013/stage_status.json",
+   "sha256": "d1eecffcdbe1a0af5536c7bf301bebc6e5b9972a3411527ce3cb3356ca074334"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/analysis_summary.json",
+   "sha256": "efdf96bbbce149af9c17f61c95fbbdc0e9cd9815d60d3fd9b149df77aa1ef477"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/class_confusion.csv",
+   "sha256": "cddcd179024941a9e8b597c53ce7f52bdc069ac68924b3f12f723dbf448c6fea"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/fig_recall_by_size.png",
+   "sha256": "34906a25c1afe6c680581141169ddeeb2344f93d973a58189efd9d0ab83dca77"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/learning_curves.csv",
+   "sha256": "495a5fd26e46036cb63a1d895bd2f8140077dcb15d5099eb7bf9756256fb0e14"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/learning_curves.png",
+   "sha256": "63ff231ebbf95b86eab28a54e9ddc146226c7fffb8f000f35a87f42aebe6e236"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/negatives_fp.json",
+   "sha256": "c8156206f6fe9b48c4d34d8913b55de93f1a034f7c4cb2ad869d87f776c94b8a"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/operating_points.csv",
+   "sha256": "6426360f2fa146abd9b05411abc574dc8963868c82749e0c2a1394b255054322"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/recall_by_size.csv",
+   "sha256": "09244354d6bac895a5ba7e706c85059ac211cdb7cae248579be45fddec83a745"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/recall_by_video.csv",
+   "sha256": "dc266127e331d055b35bbe37611a53739f03ac89c7ffcbc4cb98c6a22621607e"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261029/stage_status.json",
+   "sha256": "170c0c0692929d5f4ca8442c3e8f82c2f706921cebe0977c28bfa85e84513614"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/analysis_summary.json",
+   "sha256": "e1a3911a32e72672d602c89f29eec33de06a3396a0c8e117943ca944e1216095"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/class_confusion.csv",
+   "sha256": "eace8c95bca72e61fc4e98503780bc6a2d29870a3a6ad35719659b9df055cb3a"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/fig_recall_by_size.png",
+   "sha256": "e8be824907712ba9c3c43f3c972c24cafe1373d6e43f7016d312503caf453964"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/learning_curves.csv",
+   "sha256": "422194d307c5d1dd8cd85b2ac36f6a4b03bf5fe719c56d8a3d629a7bba1bdc07"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/learning_curves.png",
+   "sha256": "5c53f92057502c87f0ca07d38266182c3649b78c1fb71fbbf150022594f0644b"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/negatives_fp.json",
+   "sha256": "a8c69792442ec75e29281402360e78a97d41770b9caccdac0fd430f56da6afc6"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/operating_points.csv",
+   "sha256": "be739d703953a79425a58bee7ad40a3159b730d1929f9a61c491beb31ec2c5df"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/recall_by_size.csv",
+   "sha256": "0c337d128061bf308cb66963e2119db7132539e9c24a10480e677095da127530"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/recall_by_video.csv",
+   "sha256": "346b86d776d9b42266bb6ab2477fcf528d0a5c53025fd0e5dc5b7bdd3d683abe"
+  },
+  {
+   "path": "analysis_yolo11n_640_hn_s20261030/stage_status.json",
+   "sha256": "c728e6eaa63b50845a7782ed279fe5d385fbad3cc6ee550a56ae7cf65fb1a80d"
+  },
+  {
+   "path": "data_runtime.yaml",
+   "sha256": "5db2c67310a3d876cc3d429e3123ccfa0d39456cef552a1eba0fd5d924200934"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/dataset_card.json",
+   "sha256": "a2d2f6dd6d77e4aa0470a7e67d7e9c4d77ec12da0c1be9c95a2dc0adc545779e"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/env.json",
+   "sha256": "d7f526fb6b368a0cce7ba43fb24a4180e5a366264f82880fbc1a6c62b4a4fb67"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/stage_status.json",
+   "sha256": "119db17163037e0cbe3d7ee0b021782513cc72298f08438411e062fe059376f1"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/BoxF1_curve.png",
+   "sha256": "95588f1d05729d3faca81d2da51383836a6a5543135428b1209fcc6a85bcdaaa"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/BoxPR_curve.png",
+   "sha256": "73a1462e608ec1c173dd61979c967c7efb1c76def4bcdb7b14c50883ae763630"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/BoxP_curve.png",
+   "sha256": "bc6fd9f873e55bde570b1c5bd8ac7b68a5fd351b7e590f625794a91722974a36"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/BoxR_curve.png",
+   "sha256": "7e3ed0cd9529a85197c8019d4c898ddfd8793eae8a1e48515da7127ab775f7f1"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/args.yaml",
+   "sha256": "e157d061691151edfe0a109876303f5ee98bd9bc817ff703a2fda670da39b1a6"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/confusion_matrix.png",
+   "sha256": "99d10dd8d31f8025bf947070c48bd94c7df7ee32a54e9811b7c08b842c6018da"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/confusion_matrix_normalized.png",
+   "sha256": "10094529f1dd9930f3ab50d9fe3ce30bc2ce2d16d694890783488849e5d6f96f"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/results.csv",
+   "sha256": "d0b023dac63588f5b9ca36b9ee275c2f4f3d674d7685fc6016e457ac4ff7ab0d"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/train/results.png",
+   "sha256": "28a4e6e3932172f551055e585a4fff16466fc08542c9b2218331e057ba7f6671"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/val/BoxF1_curve.png",
+   "sha256": "77d25a2edf7fe1305a5c1032d4f639ef377bf1302fc245a3410c32937db46942"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/val/BoxPR_curve.png",
+   "sha256": "1f3240fb2fd606f6ad106d9cd32c8cfd0a71f4aa969cce31b22b0773148f6c1b"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/val/BoxP_curve.png",
+   "sha256": "e787ada8cc6fc8a22161f3ea9e469e434d60a33c7337c9a98b301a5387a8b1d4"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/val/BoxR_curve.png",
+   "sha256": "612cfe4d384fbebd980959fad2dc743eac8511d2815e6e5350f0bc5dcfc4dd01"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/val/confusion_matrix.png",
+   "sha256": "24a5ae2db6995f36cca9591dd4582677b329202048799d203a6c5354554385f1"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/val/confusion_matrix_normalized.png",
+   "sha256": "8f27d04d6335b26a6dfb2a5005863f5fcf5eb52545b05439320d68a53971eba6"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/val/predictions.json",
+   "sha256": "3db79bea24011d56748c880d64813b4a1fc8184db86185ee5172eb8999913846"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/weights_manifest.json",
+   "sha256": "39ec0c19792c848550100404070210305bc378931c3129cd20576b204f8a85f1"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/yolo11n_640_hn_s20261013.yaml",
+   "sha256": "660d1db35795f310347126604bc5c2b7ebb184b4fd7e939df3b0fd9a98cb9b19"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/yolo11n_640_hn_s20261013_val_metrics.json",
+   "sha256": "d929a896adec7a17e87cfc35994fbc2fd163e6d30084fec19169de88d2abee53"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261013/yolo11n_640_hn_s20261013_val_per_class.csv",
+   "sha256": "863682bad054623f9e7318ff2d72e4f90b66cff848d04ad757a0c37a0a93dc90"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/dataset_card.json",
+   "sha256": "a2d2f6dd6d77e4aa0470a7e67d7e9c4d77ec12da0c1be9c95a2dc0adc545779e"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/env.json",
+   "sha256": "d7f526fb6b368a0cce7ba43fb24a4180e5a366264f82880fbc1a6c62b4a4fb67"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/stage_status.json",
+   "sha256": "ac43aa7b347b8e9ee87af70e0d6c73dbe1f66d360f1c9d8b541f1993549001ce"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/BoxF1_curve.png",
+   "sha256": "71f02f538b7fe59d130037b87791a8433bd409860c96244965474f28d4b22dcf"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/BoxPR_curve.png",
+   "sha256": "7d07c6e5f73fd0f8f876c3b84926eb8882fd06357fe57c57b6ba5b527f5884b3"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/BoxP_curve.png",
+   "sha256": "6d6da57270947e5234845fe101963cc2a404ed5f8d52afd95ccde229d7bedcfe"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/BoxR_curve.png",
+   "sha256": "87da02562840c4c1e008c8fa6a9e459a019520c173cf741b21848cccda570c95"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/args.yaml",
+   "sha256": "476fb62b0cc869ba8c3a26e16fba0857372f7ef16710e534db1acb15acb3558c"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/confusion_matrix.png",
+   "sha256": "944ad65f15dccaf2a6c7507b57a96f3922a8def41d75199975e959ad6a2dfa6b"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/confusion_matrix_normalized.png",
+   "sha256": "e317201346a0f93631cf8040e81c66ba7f8be0bd9c606cb522c2c01d25821f4a"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/results.csv",
+   "sha256": "495a5fd26e46036cb63a1d895bd2f8140077dcb15d5099eb7bf9756256fb0e14"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/train/results.png",
+   "sha256": "11483511c671eb09a2068bc9a3bb5ea8e30718c003fab1f143eac27be8a314c6"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/val/BoxF1_curve.png",
+   "sha256": "6c61d39a7fbd9f99174e061ce753457421f1e29f1c73544d06d85df21be63f80"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/val/BoxPR_curve.png",
+   "sha256": "cd8e7e1f4b8cce4989febf19067d073f5677db0499981f7857d4d3d9b7e8c655"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/val/BoxP_curve.png",
+   "sha256": "7d215ebbeafaa83189d8cd94007a85b70d64c37dba38baa55c848b63e392fe20"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/val/BoxR_curve.png",
+   "sha256": "84638dfb0016b72c2eebd6e76a1af81c329a4b3cb3f1a8753e9583d1e7adacd8"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/val/confusion_matrix.png",
+   "sha256": "b05de2244e85f9fcf96683aac561f205164927316477db95c5384d1bcaaaa750"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/val/confusion_matrix_normalized.png",
+   "sha256": "59d35df9d349d0c48a5c82fbd295975151aea62fac68a6f9747ea7f2654b4ec4"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/val/predictions.json",
+   "sha256": "c350b7a094d2114eb54a6c87a49316ea4bf77e6edac1364ea0a631e0f7db7581"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/weights_manifest.json",
+   "sha256": "7f57d4762b62df8ccdf6015ebe2f9f07bd3f127b0bdf13b61029aa818903511b"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/yolo11n_640_hn_s20261029.yaml",
+   "sha256": "ec536e42c1d58dd64d33e222aad86da3990845d3397c3635628fe86261a7c4a4"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/yolo11n_640_hn_s20261029_val_metrics.json",
+   "sha256": "829f143dfe8a510baa9428b0f2e00e4939610d4bf411d1bf02c178dd24d0000e"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261029/yolo11n_640_hn_s20261029_val_per_class.csv",
+   "sha256": "3384d887ded7a457c657c0f4831cbb335d0bf56adde783bed3dcd60ef9d67d04"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/dataset_card.json",
+   "sha256": "a2d2f6dd6d77e4aa0470a7e67d7e9c4d77ec12da0c1be9c95a2dc0adc545779e"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/env.json",
+   "sha256": "d7f526fb6b368a0cce7ba43fb24a4180e5a366264f82880fbc1a6c62b4a4fb67"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/stage_status.json",
+   "sha256": "c0f3aaf5c81356acbd7b3ea8464002ba94ba8ec94605e5145c6987c6721ef4d6"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/BoxF1_curve.png",
+   "sha256": "506561da7634ccb58c9c9da01bdca0ee5ad1806e199278203515322693fcf01a"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/BoxPR_curve.png",
+   "sha256": "c8be72a588f7d2dcc7c28c796ab7627f8d1689173d0de7e9190e83225c40ed43"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/BoxP_curve.png",
+   "sha256": "470f5e1792368d84a518241cf5a91997b345c1c5ac2b0475f91d92f1795a1781"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/BoxR_curve.png",
+   "sha256": "740776c1a68a266b9f12241008249cc31a0ffa25e3577866c68fc935faf94f2a"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/args.yaml",
+   "sha256": "032e5c248b51dad4d0f2492e537257776720efdb732d9692a0c9e47d89b8fece"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/confusion_matrix.png",
+   "sha256": "3b805cffeeae2e699a88e753849c5276f351e0d0ec13102b614f7a5dce5db93d"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/confusion_matrix_normalized.png",
+   "sha256": "45820d9f6b0ad6c9cf938e34471ba9a28f993cccc28eeb847daa75739df0bb42"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/results.csv",
+   "sha256": "422194d307c5d1dd8cd85b2ac36f6a4b03bf5fe719c56d8a3d629a7bba1bdc07"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/train/results.png",
+   "sha256": "5373859a1dc926f790f8b4480ab8b7bf42acdcb27b546c2f88a0ffbfc0cd7e06"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/val/BoxF1_curve.png",
+   "sha256": "883d4d0c297ad9595fd989c0ba0c53480b1e80eb79400c3da581165e8cc44790"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/val/BoxPR_curve.png",
+   "sha256": "cbeed20933e3468458e406caa8cd5d068337b634a828ec431277d426fed1d76b"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/val/BoxP_curve.png",
+   "sha256": "bf227a98cf8c829b96414aceda77e1f55477ac472bf50b92166ac58d6966f967"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/val/BoxR_curve.png",
+   "sha256": "b7e91fd3e21b3316d89979fdb6480cd3f2cc40734e3e47870eda025c9602fc32"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/val/confusion_matrix.png",
+   "sha256": "920137f6e7307bc84bc3a3a467271109000eb632fa0873c3d6f17e59af61610e"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/val/confusion_matrix_normalized.png",
+   "sha256": "1a94efc7dffb6198165ddb1b2b1136bf9047100c9e63719e4fd8ca58fbf282e1"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/val/predictions.json",
+   "sha256": "049dc4ff676b8202e9b9b9529ff8fd19edd0b387d0c3732d412cec75b85e9cff"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/weights_manifest.json",
+   "sha256": "13ce2590dbccb4fb30333b8acc313ac27762fcaf10a5c32db7feb4cffd5755cd"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/yolo11n_640_hn_s20261030.yaml",
+   "sha256": "d02167da2ed56ea1019a9213fc74af9268f04676234e3d8988ad347ac7ed9bca"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/yolo11n_640_hn_s20261030_val_metrics.json",
+   "sha256": "097b5af95adffae220a40a76ac75770cca134091a83db1f75a55a2572d6d6a9b"
+  },
+  {
+   "path": "train_yolo11n_640_hn_s20261030/yolo11n_640_hn_s20261030_val_per_class.csv",
+   "sha256": "b3dd1cfadb0dd253aa3afab84446504abf6e11b472d15844b5e8f431b275a98a"
+  },
+  {
+   "path": "w10_hn_data/dataset_card_hn.json",
+   "sha256": "9530d4c4324f1bbcd7a74d6d60bb249626dd46703c4ecc06e87a093f3f66c20b"
+  },
+  {
+   "path": "w10_hn_data/yolo11n_640_hn.yaml",
+   "sha256": "5b06f829ce557af3ea67c0915ecbef5d8968ecc0a111359f7a2d130e85c843e3"
+  },
+  {
+   "path": "w10_hn_s20261013_commons/env.json",
+   "sha256": "3526873b4a30da53310f3dcfdbcfd0a95c31656a78f92c81d3d12b0e3d849d51"
+  },
+  {
+   "path": "w10_hn_s20261013_commons/neg_summary.json",
+   "sha256": "a33d7c4dda3b57f81450d9aeaf3c9a871682ca6d712cff2235f1ffaf34abf7c4"
+  },
+  {
+   "path": "w10_hn_s20261013_commons/per_clip.csv",
+   "sha256": "e8a54d7cc9527497313b72ef1bbf314331e1dff8a1591c6563a9a4dd934202aa"
+  },
+  {
+   "path": "w10_hn_s20261013_commons/stage_status.json",
+   "sha256": "5e6630bc62cb5b36358ab6f3f6d1efa33c7cfcdc208685387edcdc4d3af906de"
+  },
+  {
+   "path": "w10_hn_s20261013_fbdsv/env.json",
+   "sha256": "0d83cb6b3035fb896a9718b087998adeb3cd94a6fb8d4c9a967179d7df48f644"
+  },
+  {
+   "path": "w10_hn_s20261013_fbdsv/neg_summary.json",
+   "sha256": "bf66aa20164c9ce0bc1683650da339adaecc239a019cf91fd11b851a682ebce5"
+  },
+  {
+   "path": "w10_hn_s20261013_fbdsv/per_clip.csv",
+   "sha256": "37821e3abcb379710b183cf0d4ed32292bd11c45ba204f16d5ee0326fb0350f2"
+  },
+  {
+   "path": "w10_hn_s20261013_fbdsv/stage_status.json",
+   "sha256": "81b82df7ecd4b205f522b35b14069c793f74ee4fd7aad20ca4dc52774b903146"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_005.csv",
+   "sha256": "32f7bdd43157a3d611fe99e8d45a23ee76b33f6fa8d76ee432621c3394c84912"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_007.csv",
+   "sha256": "6fd3af33b091c50ea76231b1f42b6a08d56617cabb1180c51f1d52584c3d481d"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_009.csv",
+   "sha256": "31d5fb50d3f67840bfff22b31c01f237d86d3af93db01399ed4194cb02a15cf9"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_027.csv",
+   "sha256": "232b504b825842be4a7c3b2a4e61b5831985cc2293b8cdd9ca02e50eefc6e525"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_030.csv",
+   "sha256": "d10c850dfc2ae2450684e4940c7814037a1d55bd4e0ed6c4a38f7302c0de68f9"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_037.csv",
+   "sha256": "aaac4ab5707fcfad5d6c35e109813fe6c7029297b54b7a861b180a6e5330f92f"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_047.csv",
+   "sha256": "d09b140bae8a333b58216adaba00b5a3013302701c85592d3fdac815efb97926"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_048.csv",
+   "sha256": "064e4e3b3dc0de0548b7b1d272f83c439c65f631a079e6f1ba73f72c2f853099"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_AIRPLANE_052.csv",
+   "sha256": "a2cc13c1fc4f84eed6274a8ee3744aea53f2303d7f560154862faff7d9cf55bf"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_BIRD_025.csv",
+   "sha256": "41d094308c9776015f56c674308977ffc1d590b2f81d56049088b8c9b45e6ad1"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_BIRD_037.csv",
+   "sha256": "9e7fb43647946cf5ac9b8078a2f90bb007e29e9d95dc2ba22cf31f81eb9ec9b9"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_BIRD_041.csv",
+   "sha256": "f208e925a4bada11511db5ac76afe32c840ca2fb0d796534f2d1e633a48ed8ac"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_004.csv",
+   "sha256": "f250ba8c92cfc798fdc90d0dcbeb1a77da74d0298355894b7d55c9d9f7eefe4e"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_010.csv",
+   "sha256": "3a8ef1fc4ca10a19ebada5ab62ed299ca2c4667106464820a797072d9ebab4b4"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_011.csv",
+   "sha256": "a8089f6bd291b6611d9303aa863eb9586e7cdbc821448a6dacbb8be133404178"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_018.csv",
+   "sha256": "2fb1fc68ac6d40516e8528c687de8b75c95d40ed2162d75be7bf28ff0d319c40"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_023.csv",
+   "sha256": "3715222d78af2e462e16ddd0258b98f8ee3ffe1f9f1b95eb2dc304542737fd37"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_025.csv",
+   "sha256": "2b99bd9b9c0e34bb63684d0233f441159f3800e84d63fb6281eb88eff3a3bb6d"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_029.csv",
+   "sha256": "ddf41a66e75d887068ffe355d14ec549a61d50e5dd047763221a38608558f469"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_032.csv",
+   "sha256": "cadbbfe9450cac54da6e32c892eff31ca557a75c281302516aea0de77bbc8d21"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_044.csv",
+   "sha256": "f43695f0c63a9c9c990625db7641411a4e64e4676e22f106535fbb8b1505fdfb"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_049.csv",
+   "sha256": "d2d0bd89776042888b2f16d922f9b65802f222bdf86002b110f73b0b295c7ee3"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_060.csv",
+   "sha256": "5c352020588e5f6938f7b1372856d1ae235cf6bf15a0904631ed40b507ba2fd3"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_077.csv",
+   "sha256": "9e2b47d91e53a2ceee196e5d7ac52df4c315a01d1913664da1925f228e6f1402"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_078.csv",
+   "sha256": "e4c04fd51407aead6e40b9105fa086c8cdd07124b9e8cf6ab34d9230b1647d21"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_080.csv",
+   "sha256": "cff93d82c0f3684c66fd05e3307fdb9492c52c587787ba875efc74c0c28c0728"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_088.csv",
+   "sha256": "706d77920fef4800a1c25b4a50d1da48abb2b6dd0077f39cd41218677da690b1"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_095.csv",
+   "sha256": "68b2f48c9d98f01c24541df21307472cf59a6ddd46d933c51940e832b0e00d52"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_DRONE_096.csv",
+   "sha256": "f135c3619b1a2e72c4634f19768933a7656b3901a25d8849c6b455a6b40df111"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_005.csv",
+   "sha256": "8a9133b844c761f22ddacd280e591c76369f0f1083fdad901ce643a92970e5a9"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_010.csv",
+   "sha256": "bec8dd88f76bfddac7ca6ff3c9063ffc733112c9ecb7d51186f9f9e750d56885"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_011.csv",
+   "sha256": "fd02f4b15c1001fb1ee056e980ec61158b9558c74842f7bd43652ff297107cac"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_012.csv",
+   "sha256": "7bbe7c72066bdba82a19181d196243dd787f401073c2db48d22945e17aedb159"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_031.csv",
+   "sha256": "64fb59947dae580f0d517862eef83d4e9a1339e2ee39936209ca29e586416b6b"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_039.csv",
+   "sha256": "db3b0be1a1b6f1c21aecc010e1d37bf67fae189fcb6695c44417ce1c7687bb3a"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_041.csv",
+   "sha256": "cef8606fa23f37e66e93a416e1eeb00b900b80e2a9c0cb5be7fbffb05fb75976"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_053.csv",
+   "sha256": "dc27aedbb6afc19177295440d15b74f87e9fea20eb0013c6e9c1476bcf43f28e"
+  },
+  {
+   "path": "w10_hn_s20261013_val/dets/V_HELICOPTER_056.csv",
+   "sha256": "0c3759b4db73d21ad4d24525d5a9b85070739dbc5cea37194fcd3853ef630ab5"
+  },
+  {
+   "path": "w10_hn_s20261013_val/env.json",
+   "sha256": "9c0fcf8b707219c2fccbf8554cf03c023cb9067e038c82dd48072f57c60d23a6"
+  },
+  {
+   "path": "w10_hn_s20261013_val/events.sqlite",
+   "sha256": "2a49432ec55d85f788c90b0ab57ebb59a76f6d5f6a5a60eb3a055831357c3849"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_005.jsonl.gz",
+   "sha256": "69b86d7f3c9386437cb9819a7af93ecab6a15a4cf0c86b0a19b2049b2004a9ef"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_007.jsonl.gz",
+   "sha256": "d8bf9d1aae419df072ab67a9c53f80160f15db6039e913301e070b8379eb900e"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_009.jsonl.gz",
+   "sha256": "b5c93d8497ef1aaeebf8749e529aa5eb013212a33bcd8441fcdd6a8aa27b8c26"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_027.jsonl.gz",
+   "sha256": "fd89bbde77db6850c81bf7864c6db1d2fa0e836bf532a94c01e26a59b7a8dd76"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_030.jsonl.gz",
+   "sha256": "51398c0f891dcbd1d4d7c521939fd0a913216090ae21671cb3342eb13b04bed8"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_037.jsonl.gz",
+   "sha256": "cd09732f91ae15cf1dcaffa44927dd894880d73eb07e442654cbb68ae5f179a2"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_047.jsonl.gz",
+   "sha256": "241ec62505e08b19a2a94f44f700e3da14c74fdb0790cf75d438f297673df479"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_048.jsonl.gz",
+   "sha256": "b5d44e5af8b81ea7b956bbc15dfdeaf32a4cb68624a8fe71eca4043a6452b2e8"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_AIRPLANE_052.jsonl.gz",
+   "sha256": "dbe9e07b1bdc8252f98d8ad44523e71382538fc0c13d7a498ba49398ece729c7"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_BIRD_025.jsonl.gz",
+   "sha256": "f9e4c77578c6436080e5fb48e75bb7f545f02d6a9e8e466434b84fd892c47a05"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_BIRD_037.jsonl.gz",
+   "sha256": "fa275d54bbc0f11d53bcd66c96750b4110093dd47832be54fe9eb0d9c55fb8ee"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_BIRD_041.jsonl.gz",
+   "sha256": "a23a14af7e7a0e6628d06890b1d3fbd1309f544f6c7c3f0783c2bf35ec62c931"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_004.jsonl.gz",
+   "sha256": "da37401214295601878c37343e0bdc3d965c24d4cec519a6a343a97f1da9209a"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_010.jsonl.gz",
+   "sha256": "1831289c633971ca0d3d2c705ff04270f93620073f87f4b54c7badcb15c07399"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_011.jsonl.gz",
+   "sha256": "ccce73d6bad8f928228d9c7759fa4deff039999e8e7b4ec0e3ae504e840aff7b"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_018.jsonl.gz",
+   "sha256": "577d5d4a4d2c27e245ae071b7b6afd163b341ba674c31587ef2203c9ff684b23"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_023.jsonl.gz",
+   "sha256": "bb4f0c57712c812bb1621491104275989976ee2683d9c711387925e84cfdb066"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_025.jsonl.gz",
+   "sha256": "083fd3aa45e23aceb7ba6ae7298a07a40a50e1dd17967b3e9e8f7588e3cea7b8"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_029.jsonl.gz",
+   "sha256": "de6888770e4349138896b740718194333bbe9d3a71f8c3b1da7ad841b7d83d1a"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_032.jsonl.gz",
+   "sha256": "3e610c0091127cc24dd3dfe372e32131a04e30b17398a4cf64265a3260a648e7"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_044.jsonl.gz",
+   "sha256": "d06555bcf466adeedc8b769813a85c78929cbdf2958d2a9280b700150b810ac2"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_049.jsonl.gz",
+   "sha256": "53ca8cff8797e7dbf9f35637752a79f022418d80ba9b30ba26d6dc9a3774d903"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_060.jsonl.gz",
+   "sha256": "4d02d16d66d942f5c9fb741aca2ad074ac7c16bd60f634f8935191dc1b93489c"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_077.jsonl.gz",
+   "sha256": "dcd8afb131d2a18cbe962e087fcc6563c20eb23b846432963b5d21a0670c4f26"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_078.jsonl.gz",
+   "sha256": "2f47ca82d52ac6ee9395e1ef408ef2bf39d749985948b9a27105f894f9100d5b"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_080.jsonl.gz",
+   "sha256": "660082a435ca687c7d2d047ede129a3c4d89b9bea36712c357dfbc881c1792cf"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_088.jsonl.gz",
+   "sha256": "15cfdfe965007a31aa7974d5f3063a032749f0ebae857c6d1efc5575df2c85a0"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_095.jsonl.gz",
+   "sha256": "078613853683d9f8ccb5b9973ba0be5d9b80c89b92b7f3b853c1a0828177c611"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_DRONE_096.jsonl.gz",
+   "sha256": "4a9f872839cc761f80b42ba0b3989f081b6227a61338b3beb9e2ce8418155cdd"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_005.jsonl.gz",
+   "sha256": "4a085923a31bb09a3c38ae27c98212db365a0c5b897f05eba75ce17d7f7dd288"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_010.jsonl.gz",
+   "sha256": "1486099fa7d8f3c0cdad34abaec5de7eb83b958f1e1afe0161c494a4b86c9dec"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_011.jsonl.gz",
+   "sha256": "d462239d122288f5b302ab1763bd8dc348b5df5a4a2d6abc335ea413d82bf16c"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_012.jsonl.gz",
+   "sha256": "4f32b649d9e8efee9a7e91cc61e85311165e7cee4aa0770549046ca42604f88f"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_031.jsonl.gz",
+   "sha256": "8eacff0c25b19e6d3aaf0a786af00c9bce18d62f598bea8adf96646c4ee7ff1a"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_039.jsonl.gz",
+   "sha256": "bd89a0610fc4d1b7d1c05a29d71a9884afd7c2d5535f1d739ad4aaa0643a43b3"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_041.jsonl.gz",
+   "sha256": "960c8f8f8422b3e31c37a2e2f0fc91925a9f66297213585b37882f128955c5c6"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_053.jsonl.gz",
+   "sha256": "15f249326aad313b4ddd53542ade758b3c66b82406bb1eee431b35cd0a119475"
+  },
+  {
+   "path": "w10_hn_s20261013_val/frames/w10_hn_s20261013_val/V_HELICOPTER_056.jsonl.gz",
+   "sha256": "e7dfa9fabd093f94df5986a64e2b80fda22869dcc87dc1152770bc76c63e02e1"
+  },
+  {
+   "path": "w10_hn_s20261013_val/inputs.json",
+   "sha256": "ed40d6752db3c9dc6aa2b26255b7c78c4a82286711fb861aeb7d74cd2424a1af"
+  },
+  {
+   "path": "w10_hn_s20261013_val/latency.csv.gz",
+   "sha256": "ac444d422d847bb5e292e7f8790d114fa67b88c732388332d04c6cb598fa12c9"
+  },
+  {
+   "path": "w10_hn_s20261013_val/meta.csv",
+   "sha256": "2e813fb54e9c4c99128124add7529cc69e28f14d3914f8c9e67c54ac37959111"
+  },
+  {
+   "path": "w10_hn_s20261013_val/stage_status.json",
+   "sha256": "c9e156d274e5b4c62ac001dd355cc16875cc83be2e904bd905684d404b70d561"
+  },
+  {
+   "path": "w10_hn_s20261013_val/summary.json",
+   "sha256": "a78d9a1135ef189fa9edd64c85e511fbd795079ee07edd88b3c6364404197450"
+  },
+  {
+   "path": "w10_hn_s20261013_val/timing.csv",
+   "sha256": "1777e04f0cc0b9a74a259f092e0968a54371c4095cfe6aa19ca12840a4382bf4"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+   "sha256": "732cd5484da5f5c55775bd1ed3369795d290d8894f357b46c27fa7fc6b0e14a4"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+   "sha256": "f3f160ccff1d8b4af9d2ef72dd599891d5ada6a3530b47ef826e71a8ff467020"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_009.csv",
+   "sha256": "dc268643b3cb13f1cbac999af459f9c966fa1ebfbeaab2ca4017d854f8d8e084"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_027.csv",
+   "sha256": "cf33dcaf4399ee27e011400b271861db6a8d3c45237f748cce6fc4955be035ea"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_030.csv",
+   "sha256": "1cdc42125688a50325540dabc6d34332fe9597803d28fbdfa75ddf7d733b454c"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_037.csv",
+   "sha256": "6b48f60c9a47a98cd0d01e4417c80ff47fe63520d9374edabe67eec3e699166e"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_047.csv",
+   "sha256": "649c46b4dd58c87be1876f69a36817e7242cab7e74d2ac02292f5008338957bc"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_048.csv",
+   "sha256": "5d19a92c3145c642644731b80fc47a092e84f95a8e0ae42f19bf40bae56ec798"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_052.csv",
+   "sha256": "d96f36059ce02e30825a8d209188adc4ce435c5e2e99e16ba09ce60da9a7c761"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_BIRD_025.csv",
+   "sha256": "e72260e5c2f1ef71123cf7fec50fb2f5f8dab29abb1bc8d8749d3e88d016a8ae"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_BIRD_037.csv",
+   "sha256": "d5644bc077628ab1e29839e3269e55f70a5e7b7de8a847f8f853d1ca28e7ed2a"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_BIRD_041.csv",
+   "sha256": "a597d385f4a638edb0b9fd915a637b4bf2a212ef0d966c19ee38326c23a37f34"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_004.csv",
+   "sha256": "a6f7dd914bc1b4786943ee29588a651537b077b02bc74b8168926fb7f36e97ea"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_010.csv",
+   "sha256": "a0189169dd5f49b7adc9780026b904eff2e04067a90631f2b0d461a7624fbcec"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_011.csv",
+   "sha256": "74f859f548bf27c229bcd2deb664b74b28f533193b0927eafdc525eed250a06e"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_018.csv",
+   "sha256": "f1d256f0fc4bec590d2d0f5bcede88ba2d55691b7240aa8bedc2f3187f8104e1"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_023.csv",
+   "sha256": "cd3b6e344c7fe4da1d8f922e41f29685e4ec5da0c815fe3f373b3d35bf621f67"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_025.csv",
+   "sha256": "ff778dc8e6e40f16eac7275d0cdfc5df385b07f3f1ed636ad690e0cd33f6b3a1"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_029.csv",
+   "sha256": "c980c10a1d63147eb2fbbedafc912524f22ff3b34eca6c79780c7be546442d59"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_032.csv",
+   "sha256": "08d92d3f4a964716480d1419331325d9a9424f7b17a3b64ebcdaecc730b30b9f"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_044.csv",
+   "sha256": "3a4691f42a4fb95f5092e98d50c9211f42c69e9213cdd94bd411057099332ff6"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_049.csv",
+   "sha256": "f1e71c47856ada5b771a7d0a8e1610e8c9babdb5d5b10f7c0fd8e78c79797c98"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_060.csv",
+   "sha256": "862523be6e65a3f3116de15ca96f0dd11d1865653f89027cfd701b59c6e3a8ad"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_077.csv",
+   "sha256": "c249a103b9d21fc5ea2e9583ba9055d42ed830457e78b89356faf5ee24bd7813"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_078.csv",
+   "sha256": "19ab3ba864b38c159f12438b855383d00c6ff25c5d9fda4ee0d5eaef4a9c7bfd"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_080.csv",
+   "sha256": "5d1b3fb152d11d7a610baec3abb8255336d85cf1e7ed5d90110b5556c0fc8e7b"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_088.csv",
+   "sha256": "8c18af94a3bedb2e24717a28c1378ed84263fb991bab97b44e4a86e45d3af728"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_095.csv",
+   "sha256": "8e69ce0b77975976a74d772e9374efa36c5d08f1a61c3d917cb07d81381ebf17"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_DRONE_096.csv",
+   "sha256": "85127d5a4d2f2d3bc3635a3ad3634f93fda81c8c8c4a99027dcd310f988bbc9a"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_005.csv",
+   "sha256": "de6093d9cf0ccc4388b09151ffd5fb3e56a32b753536bc0f438c8efb618da4dc"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_010.csv",
+   "sha256": "ea2d05a382fbeb0058382ae4d003396d89564af2591a9abd0d99feff2153a052"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_011.csv",
+   "sha256": "d95347561f9954ac22f0acf53532ed9ffed859d6130ab3ee6070c05195929576"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_012.csv",
+   "sha256": "a71caa86418a9334e320ae6d562b0fa7d4497452ed7e29fc0d29699487291d7c"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_031.csv",
+   "sha256": "a5d6ba29a9bc680753fa1d16a4b9dc46d5f3371ecbb75cb2ab68c32fdd395bdb"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_039.csv",
+   "sha256": "e9b68571e75ac902e5da7c6b557505f9b17455ba7ab60c6d855df1289fa41a8c"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_041.csv",
+   "sha256": "949a25c2594eed18e9d135bfa0bb1d34d92ed14078b88376ea69924c9fd1ef19"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_053.csv",
+   "sha256": "26faca8043b0e61c4533b8a32543ce4cde7063cb7bf0a4b679a3fee1b0ab72e8"
+  },
+  {
+   "path": "w10_hn_s20261013_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_056.csv",
+   "sha256": "f40bd3b149b95bb5a2fe910cf2cf9277a4a4d458f9ab28545f2d0d2b4cc7430d"
+  },
+  {
+   "path": "w10_hn_s20261029_commons/env.json",
+   "sha256": "a0a376efa341bf5f8ced8795cd98a46b022aefc67821397e69ae2090aff9fb8b"
+  },
+  {
+   "path": "w10_hn_s20261029_commons/neg_summary.json",
+   "sha256": "f72af551072602b08749455b4ad28621fea6f1dee017de756b5533e65db2b4a0"
+  },
+  {
+   "path": "w10_hn_s20261029_commons/per_clip.csv",
+   "sha256": "511265f722277b00e35f9c2bb9323b057fac4a3fbeae7af1ba88826da7f14a3f"
+  },
+  {
+   "path": "w10_hn_s20261029_commons/stage_status.json",
+   "sha256": "d4e55a239f11bb479384c858c743af7f96aae3c43f106937f9f52d570d0207a2"
+  },
+  {
+   "path": "w10_hn_s20261029_fbdsv/env.json",
+   "sha256": "0d83cb6b3035fb896a9718b087998adeb3cd94a6fb8d4c9a967179d7df48f644"
+  },
+  {
+   "path": "w10_hn_s20261029_fbdsv/neg_summary.json",
+   "sha256": "bc38450709e0dfe1dbf7fc8052b587044917385878bbf8a0f8401cda23100bdb"
+  },
+  {
+   "path": "w10_hn_s20261029_fbdsv/per_clip.csv",
+   "sha256": "f8f9df13a405a9eb3cb702fd00c053eeda0c484765d9c1ce2b93ecc55474c460"
+  },
+  {
+   "path": "w10_hn_s20261029_fbdsv/stage_status.json",
+   "sha256": "2e3dab0a189d7f596e82652b79881d5c982bdeeb6c08b19be4cdcd4dc110e0c9"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_005.csv",
+   "sha256": "fae523a0bb26b7efd68298f95a7ee13962640b91003b74f0080ab1e76e85202d"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_007.csv",
+   "sha256": "c6b8bf10ab374b45d72b2c60d186dcb2e4ef563a41049234c6f31f720f34d68b"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_009.csv",
+   "sha256": "3ba1a3a63d3c6bce479be2da2f8b1ac4dcd6f78b9a77fad20c07296f8e6f1e5a"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_027.csv",
+   "sha256": "232b504b825842be4a7c3b2a4e61b5831985cc2293b8cdd9ca02e50eefc6e525"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_030.csv",
+   "sha256": "d5b239dcd643cb604f8ad55f242b104723f818cae536874de5f5b4f8bf971189"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_037.csv",
+   "sha256": "238a19a360843bd4e3f48efdab9a7be5caaf0a1e0589b72023f6c2311c915e2e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_047.csv",
+   "sha256": "7c40792dc2ac3188c77bca75945dbc7b4a54bc121a09415c54554f5b21b34e9e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_048.csv",
+   "sha256": "1bd37c74baa7e7e813c7e0da3f8adb3a174022af2f511517f95f17c54fd74a83"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_AIRPLANE_052.csv",
+   "sha256": "934bc70ba0a739760eec5b85442a21efb2b0f05444e13a849fb849dc2fb2fbe0"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_BIRD_025.csv",
+   "sha256": "e04b4f79aa1a6d77b7c266b628784b78a1be4bbddce0fe05224d2225fd088a27"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_BIRD_037.csv",
+   "sha256": "7b8c28525bd1761b8824bc9415a557156aa3f5593bb50fd1778fe835e3b9a94e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_BIRD_041.csv",
+   "sha256": "c70107bb072b0271afc87b73cfcc25753aa01130a4630292f58db9464cf7eca9"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_004.csv",
+   "sha256": "7e54f5ce4c37c5994383638eed87843a93f5fbe6a67cfbf40d21dd4f1dd391e5"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_010.csv",
+   "sha256": "b45b5127a402ac1f189d46527c99b10638c4c8e104619cc8cdb2cb484714b288"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_011.csv",
+   "sha256": "1a287d03e9867530c8a87a80e354d354e8baef610fbc4e3534957c0c55d6af22"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_018.csv",
+   "sha256": "1c3d07c04b71602fac2785261fe2a85c9991afa157a1b286055dd64c62625265"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_023.csv",
+   "sha256": "c5a3341ed3b0e86ad66ea60afbf79b1074b9a5a247d5cb3d6e706629ef4d7284"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_025.csv",
+   "sha256": "7ae02a070dfc0ed91404def5e53b6db8d405a379945581eb63a7112a7bd750c2"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_029.csv",
+   "sha256": "a4b36d493ba25f9e0539f03ccd3d3ab69c76086f85c6ca736c05348d047b8195"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_032.csv",
+   "sha256": "9e5b5ecdae6b9fc552d9788a7090f7bff5655c8d78bd6fa4cebf827a03621805"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_044.csv",
+   "sha256": "1ff572cc5956ace07c65e873983f79ec632ad7994f0e3a31994598268f462153"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_049.csv",
+   "sha256": "8bc5917a5b9a553e2eba6c2beff0eb6503fa6f4e26c41469fb4c2a93bcf4b103"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_060.csv",
+   "sha256": "223eed5383ef54af67278c1afa2fb3c970c0b9c9f887db69306e6c4b618f5ea6"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_077.csv",
+   "sha256": "5fc84dedd71557f190b1a7456f42ddb16482bb2530ae8fe22f2b3f0019f60d90"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_078.csv",
+   "sha256": "2edfb345511fa00dc911ffe09429ebcd73ccf843715dad79056bdc508c4a0d7a"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_080.csv",
+   "sha256": "aa1347852954a584522b0229aadf311f78e89266778a72d5197e841d5eb58cac"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_088.csv",
+   "sha256": "640078e841525ffbc5c159831b7e699fc9f9e187c7aaa591390952c872b910c3"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_095.csv",
+   "sha256": "15e0e51c8b9fe8eccf7e099b297ce52ff4c8e6a588a9f4ec83319b9e7b7521ba"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_DRONE_096.csv",
+   "sha256": "e6c64607a8976b9e33bf8a3f531feeaaca4bec20e91d6ab72009931455951f6e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_005.csv",
+   "sha256": "dd98bd07d3ad7fd8c6de72f3df67b00ae619886d61173dca88075da300fcde9a"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_010.csv",
+   "sha256": "3bcf3d58cff5d943d05a392ee122466b82902de81ad1ccbd776509aabcce2538"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_011.csv",
+   "sha256": "2ae18589aaaf3035997a15e8a5900a7e0e3dffa6fd718fd654bc87badd209b52"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_012.csv",
+   "sha256": "6b8d1ab2fda84b6862b3b352faea79c53c8e0e123af8b7cc47ace66eecb1ff1f"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_031.csv",
+   "sha256": "7aa0da968ffe24094c7dbe97d00322493d55abffee4b384d51fe695b5adfb41f"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_039.csv",
+   "sha256": "aa2858496cb0a967f98716584fc612d454fe54384a93a07920e69231cf4f3688"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_041.csv",
+   "sha256": "4720f0e2297c4abfd12658d42b79f3ee0880e76ffbd3edaeb0a1d773d9efb786"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_053.csv",
+   "sha256": "7cdd5061f12d4e6f6b028df0945b849f44ac84a6e64e05ef9dce29d14f5b147a"
+  },
+  {
+   "path": "w10_hn_s20261029_val/dets/V_HELICOPTER_056.csv",
+   "sha256": "6518fadcbf8c4e193730d461803a57d1fa814a19d21ba99ced2a1dd5339523d4"
+  },
+  {
+   "path": "w10_hn_s20261029_val/env.json",
+   "sha256": "69d95f4f59a9faf80df657120572af69dcf03c80e0817669ef36cb9de35f7ea4"
+  },
+  {
+   "path": "w10_hn_s20261029_val/events.sqlite",
+   "sha256": "967f5595ed2ed8c1a9b43b128f5d831b5dfc711696e8ed35d4af975bd20c0c0a"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_005.jsonl.gz",
+   "sha256": "5e78da74954a26ed77b43e38fa333bbdaa4db405bddf521dbe34836bd6e1fb50"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_007.jsonl.gz",
+   "sha256": "cefaabde4adedb2b1eed8e9a874e1704eed419db06ed164afcec7b4f3af58b9c"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_009.jsonl.gz",
+   "sha256": "42fb35622f00f2abfa3a86bf4346f89e19c6bbc6e716a7a6f3647dec3ce287e1"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_027.jsonl.gz",
+   "sha256": "d0dcf0cd858d96b06c2a831ebdeacb99e7d96b712d1ea5e5f3eac2d1063ff250"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_030.jsonl.gz",
+   "sha256": "fdee3f8845d5ad147ecea3e71be36ebc93028d9b72b1e075276381da6f9d5611"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_037.jsonl.gz",
+   "sha256": "eaf4442537d5d2f5cd80c09a1859b072a9ad462325853066706b12bab9fbabfb"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_047.jsonl.gz",
+   "sha256": "12ef3d75a18f32b7548db3314c96bf8d83a691bbdcdf0f617859c47eafb6ba01"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_048.jsonl.gz",
+   "sha256": "8760f9caa795b5f2669718691a2265970a2c3a0fb030b74c32ce1768d83fd3b6"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_AIRPLANE_052.jsonl.gz",
+   "sha256": "f139202776a75b5ea636449cde054c5cac58968f394dab3913412c61c8231f94"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_BIRD_025.jsonl.gz",
+   "sha256": "c9d6ed5abbb9ac44be3620e8aebfeccfde3a8b02a471880f229745d64ef7737a"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_BIRD_037.jsonl.gz",
+   "sha256": "3da3dc9053ff7ba045463d2d2916c02709863e001da11b03f2be741c64de88c4"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_BIRD_041.jsonl.gz",
+   "sha256": "9429099457402585891324bed4b36fe178dbcabba03afe9a448c4283e9d75480"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_004.jsonl.gz",
+   "sha256": "510b2a0dac347b0d8cd49ef740c34ec140bbc595995d2df4373c4c36cf0b9bfa"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_010.jsonl.gz",
+   "sha256": "262c7ae176d8931ebf3fe9c87372036f8ef84c5a9be75cfde51cb1b36d19e598"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_011.jsonl.gz",
+   "sha256": "be8f29ffa851becc8603ab984bee1693a4d09b8b7b68a4e15cbf87c3fbc7d2a0"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_018.jsonl.gz",
+   "sha256": "e64be60c594edb83935581d3e0fdc204d7ad38138ca5c413c98f422d0fb17fb0"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_023.jsonl.gz",
+   "sha256": "f64c349adf7628772e98de753c35747ea7308d9febdd5f88dade7a7b8ef7ec83"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_025.jsonl.gz",
+   "sha256": "0404f3151388ceed71b87b29f7cdefc9906abb6ef5456a5e5fb0da7b164665ac"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_029.jsonl.gz",
+   "sha256": "331ba8b0d1b2f7614ef3d4c859d7824884ae4a481a12fa021d5a172e25d9a809"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_032.jsonl.gz",
+   "sha256": "d4b3bbfb05bf0724848f1d8997025bcc02bdd05438575d58c58de92f0a5eaa84"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_044.jsonl.gz",
+   "sha256": "a17cd9cd44c373f42963a65630c6dbd3055ae77eab7a3fe6972ceedac1efc204"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_049.jsonl.gz",
+   "sha256": "fb570617e1ac3b54acd1580f7c92e1424ec785e18c9c2e7e4007745652769eb8"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_060.jsonl.gz",
+   "sha256": "a0f087667abd6412407f82de6301f0d2ab02c5a61dd22fd1fcf69e69759d1dd2"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_077.jsonl.gz",
+   "sha256": "7e409f699472b49b3208fa84353dfac0164a3e5dea06206054141ce611c81788"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_078.jsonl.gz",
+   "sha256": "318d4cf67666c90083f3c58550768837563fe5eeee647dd6fe2ad799e3f3e16f"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_080.jsonl.gz",
+   "sha256": "0a2692f5ccaf2f960e036e78de06c4d0602b726afd4a809f70babe660725d2f3"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_088.jsonl.gz",
+   "sha256": "c1a0f05fa200d112cf708a05f4f0166ee9ea3ab535722276f3cf707c85c72f2e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_095.jsonl.gz",
+   "sha256": "8b2193a0e0d457633c9a0e8f280042514f28be3ec12349c2797c42fbde0f52e9"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_DRONE_096.jsonl.gz",
+   "sha256": "20496ce1e08357f51c029f12125bb7841c595150e9ae3ddf82bfecd9e4db13ff"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_005.jsonl.gz",
+   "sha256": "20a7a669565383aa2ceb67ab111895cd9b7afaabf35f7958d97d1aa3aba79a32"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_010.jsonl.gz",
+   "sha256": "9e8a6572f71b37d920356086365240f9cf8376946891014e44d4abbacb64267d"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_011.jsonl.gz",
+   "sha256": "d69456420230f7a45582b7fc0b5c82b7c13eb44441580205c193a845901f7ac6"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_012.jsonl.gz",
+   "sha256": "8a7d765bb3708b22f54eb164eb8d4aa57ce301c5692847c177fb09005c35498b"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_031.jsonl.gz",
+   "sha256": "16dd9c64bb7087106c5d15811c8eefd57ae516c6aeba57663278f585f15f00db"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_039.jsonl.gz",
+   "sha256": "1e5e00ebdc03d23d4558ff5bf91ff5a4362211ce0637b4db7b2bb4cb65cd0bd7"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_041.jsonl.gz",
+   "sha256": "463e0867c07d14884dabf382b93cf49aeadc6743ffba52687e510ab7e8481acb"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_053.jsonl.gz",
+   "sha256": "638f6de1fbd4bf8ab36e393db79d2189628d704a2f7b3b65d00c07f26bdbcec1"
+  },
+  {
+   "path": "w10_hn_s20261029_val/frames/w10_hn_s20261029_val/V_HELICOPTER_056.jsonl.gz",
+   "sha256": "3cfc36d3429d0a6125fac8ba81a12747791eb45350bcec2dbbb38a45fc3efc6c"
+  },
+  {
+   "path": "w10_hn_s20261029_val/inputs.json",
+   "sha256": "bf0311edae2398ffbc7f4c32fbe6fc4064f7169b0f96c7c15a10e493039fe1f9"
+  },
+  {
+   "path": "w10_hn_s20261029_val/latency.csv.gz",
+   "sha256": "3a259ba96f6d3aa1ed7659260c540a65d4a28ddf820004a7eb2eb1cdcb764138"
+  },
+  {
+   "path": "w10_hn_s20261029_val/meta.csv",
+   "sha256": "2e813fb54e9c4c99128124add7529cc69e28f14d3914f8c9e67c54ac37959111"
+  },
+  {
+   "path": "w10_hn_s20261029_val/stage_status.json",
+   "sha256": "3023c8f52735f822beab099bd7510d8571ca9dbf6bc4b76673bf984dbe2dbb2e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/summary.json",
+   "sha256": "c785613e401ab62f41ac8bccb25d289130dea28db9b43945e2a5a8f8c7ab8615"
+  },
+  {
+   "path": "w10_hn_s20261029_val/timing.csv",
+   "sha256": "ba812fdc86de19b9c7b54cfdea60678074fedaf14a21a2a9d3349d4945ca0a0a"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+   "sha256": "1359a303dd455cc29f634479c4a552e78f236fa0026f1dd7082e562e25b9811b"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+   "sha256": "459e095b89c6b1107bebea60d2f9f2d5890b72d5d841a1fb768d7af4729b8d73"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_009.csv",
+   "sha256": "c0170743cffda9980fc1621f21cc05c84535f852ef6759cba68e69397beedd22"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_027.csv",
+   "sha256": "cf33dcaf4399ee27e011400b271861db6a8d3c45237f748cce6fc4955be035ea"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_030.csv",
+   "sha256": "f537681328ef7db2953d8c2ddc696419a322f4b038afce0da40f6c9da0c79342"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_037.csv",
+   "sha256": "3c3e8115c466392a3d93c83951455ae440cd90dbc15dbca1284cb5f393a54cc6"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_047.csv",
+   "sha256": "9046cd5b6cfde085c0d8fd3c9e6ce0e55b3eca9bc9dd925ed864b11139e14e2d"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_048.csv",
+   "sha256": "8fed6661e5c7e75a8b36e38f3874568c6c6c3fdaeda3389dc42cb85f7aa66d77"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_052.csv",
+   "sha256": "4c1ef497e5836f98dc4adc022053ac1ae8b631e226c4db42b9f73819be972fe9"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_BIRD_025.csv",
+   "sha256": "edbaa9a06d166aa4f451548b2153758e04317ae7e243b97cd4ac15030c985e66"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_BIRD_037.csv",
+   "sha256": "c63fe8526358ae1e7dbd457656035efe288c28483bee6d0bc3526150937973e1"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_BIRD_041.csv",
+   "sha256": "6c249e99e0467b26d0f691de205ca23b350e1d43ba95c5308faeb8ba1600737f"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_004.csv",
+   "sha256": "3e385d4fa8b651421f5e000143c89f99e0ad2835368d72daaff447d47a9381d6"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_010.csv",
+   "sha256": "bf48193996ec9d6ee1811a047cf4c266b7d2c0a867dcfb232c002896fedda41e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_011.csv",
+   "sha256": "4ee191f492473454abce1c4e460b2520810eaaea802dfbc25e3d1be77e7787ba"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_018.csv",
+   "sha256": "782aa2cd018eaeb3ecadf2983a5d95c42e66a8b6b173d911c984b10661b7f422"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_023.csv",
+   "sha256": "f7f709e0d513c9f041bafebd72b3581fc21ef9593d8956912e792c2a7194c7ca"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_025.csv",
+   "sha256": "18f909653627a1a667aaeb0532b987c8dcb1682bac38987030864c4f3ef1ed17"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_029.csv",
+   "sha256": "ae254a156f839eaba6a1bd0a7240aed74c47e2bb4c885b3bc532ea7bbbc3e386"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_032.csv",
+   "sha256": "9e7b3910d7dabb0a0b1cf83b2b809bb799d939adda1eeca3871a29a5055377d5"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_044.csv",
+   "sha256": "5b6dfcfa1137104390807c8d4463b5afb806912f6fbef9ce625226e4c8c1824b"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_049.csv",
+   "sha256": "d2854c17efdfc54179540568092221ec028a1bd2279a8abe6c4c05195ea76ddf"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_060.csv",
+   "sha256": "11f517a758994c25685b70f873171cd4441f63244dfa4e11fe88220f3b7f480d"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_077.csv",
+   "sha256": "1953dc1faba1360c56365ea5b06209b2655d46dd9d895ddbd55f7bc8a8b36375"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_078.csv",
+   "sha256": "ab6b20d33a4c16244d84bca31287781d458a9cb4d417366e6c1ca6bede752fef"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_080.csv",
+   "sha256": "82837c9cec4efda456ddbfdc08fa5fc4db43116ba696199b68605377ef319d86"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_088.csv",
+   "sha256": "2087ba2db2648d17ac3e6c4f7359c1c049a3f3cf1026ed68a8e0f4c49b17a51e"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_095.csv",
+   "sha256": "2521bc8058a7105c0bf9a4c655c7c1236a7250562babeedd1671820a3cc91ad7"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_DRONE_096.csv",
+   "sha256": "b924a8168ae6bc4d35c7a18fc5105f1c237b6dcefa250f67240877a72bd26d8f"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_005.csv",
+   "sha256": "1a9c6dfad3427a683e1156d12130d562aae2fda4193fc72b41f0e6c13ce37a12"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_010.csv",
+   "sha256": "428f31ea793106d5e729d5e0ddc3eba7ad0823ddee8f492b3335eb9bae4c7ad8"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_011.csv",
+   "sha256": "e89e528c372b6dc4fb2da5369d8f9e77ad80c2af751ea55d0510e03826e73431"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_012.csv",
+   "sha256": "a7b549b51b62e304327adf4c2ba0fe1dd5d738a64ba40d60ef3c5942f72553cc"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_031.csv",
+   "sha256": "e7a39fc9c3d8a50acb4b54d741efe98dc577a9972f9e9c9f48eb9b5948dc7f11"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_039.csv",
+   "sha256": "14d0d97d810b123cdc819001b501ce77737c4ffd12da040d42a65aa09f8aa715"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_041.csv",
+   "sha256": "d22c455c370f3d07d4796459d2fc81029793c035e722eee09ee8074ec57bcb62"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_053.csv",
+   "sha256": "ec3fa99d9d13e2f0bdd0b066dcfcb5be5e17c9dca284825956ce1f063deb50e9"
+  },
+  {
+   "path": "w10_hn_s20261029_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_056.csv",
+   "sha256": "535f8a40db2fe54ffb30043f731515fa45045866a2e083db414bf835366de0bd"
+  },
+  {
+   "path": "w10_hn_s20261030_commons/env.json",
+   "sha256": "deba3dda588a56e4c2819ae517309c9027c2324fd727045bb57a7fe0e0d13c0d"
+  },
+  {
+   "path": "w10_hn_s20261030_commons/neg_summary.json",
+   "sha256": "c77a6a98142f47b9790a10b94259c7b5037f82de708bd7c3e2694abbb3c389f9"
+  },
+  {
+   "path": "w10_hn_s20261030_commons/per_clip.csv",
+   "sha256": "fd63f1d933c80419b6907544c454eb6c75b5234598082951b9fb6e22e41908ed"
+  },
+  {
+   "path": "w10_hn_s20261030_commons/stage_status.json",
+   "sha256": "3dc50a5094dea1ba0e174e1bbb7fd09cb18f81e5c1ccebc5f40e4e871695d30f"
+  },
+  {
+   "path": "w10_hn_s20261030_fbdsv/env.json",
+   "sha256": "0d83cb6b3035fb896a9718b087998adeb3cd94a6fb8d4c9a967179d7df48f644"
+  },
+  {
+   "path": "w10_hn_s20261030_fbdsv/neg_summary.json",
+   "sha256": "490aad6c63bc174dcc80b96145597ae3b05c54e98b545acb3cdf52f10463fc32"
+  },
+  {
+   "path": "w10_hn_s20261030_fbdsv/per_clip.csv",
+   "sha256": "0c8abfef45019ff6aa57eab0ec36a30dc628fd2c79ba07878069f1a3743f17aa"
+  },
+  {
+   "path": "w10_hn_s20261030_fbdsv/stage_status.json",
+   "sha256": "d2ce454c1800d79067dd7db60a5339a3695d1a97aeba804291c12b9c945dc492"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_005.csv",
+   "sha256": "7aa00a239a5eb5aac457d8511425442f37c4ef15159acabbe461ee464823cfac"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_007.csv",
+   "sha256": "bec9242a95125d16543a6ccb4020e95f146be32075db0e5c03ca04e3e2da3f78"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_009.csv",
+   "sha256": "8989ff576d5879fe4c8fa8a091a8116cfd9a13bb55f410939de1e023a5e9e740"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_027.csv",
+   "sha256": "232b504b825842be4a7c3b2a4e61b5831985cc2293b8cdd9ca02e50eefc6e525"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_030.csv",
+   "sha256": "7baed2a39ddbc6ad18b642c4fcce878b81123198a2a0374191ea16998569ede6"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_037.csv",
+   "sha256": "2bbffe99d6dd62eae1f5c7077648c3ea239a0496efd52859a170f3584f35b560"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_047.csv",
+   "sha256": "887c5b9b426bfb3828d0c1bcfd2130031dd30761d4c1e139b67a87d5cadd0ffc"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_048.csv",
+   "sha256": "88be2794f6455d6a43be7edd29bdc74a096ebff3a50ee951dfc5e970df6c3088"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_AIRPLANE_052.csv",
+   "sha256": "59442d74040727d0e91817f4342d2170e098aa86938ecd50221915df36200bcd"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_BIRD_025.csv",
+   "sha256": "b2db463361118b0091b28e8a4c6fd7d2d180f0ae10ace40ee013c514f2b395a7"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_BIRD_037.csv",
+   "sha256": "e1827d296a3f78ce0f4e8b1382a55c0eb596f0a1e930064619daf7964b4b1e3e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_BIRD_041.csv",
+   "sha256": "7ad4aedbc8fa8a99c9b04fa42b319074988d88c282b431d15debaf32e88c6583"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_004.csv",
+   "sha256": "7914b20bc363da6d2213515e58245417093121935b863d49bdbcbf8abc603de0"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_010.csv",
+   "sha256": "8fdae7a810cfc1730524cd809c6a5eaba86e523b581f043c8ac3b757c2d08c23"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_011.csv",
+   "sha256": "908c9762b810bddc6546f2aa0d481cc8aba6c7f44383a91486d7554f1348ea33"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_018.csv",
+   "sha256": "446b926b5764593924346bb4ac77527993c5a5a8892927c09db97637bc592271"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_023.csv",
+   "sha256": "a4af84ee0098ddff66d8507ba600877665333a7d42b83f97686796bf2faa04a0"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_025.csv",
+   "sha256": "fa39c0ca2a899e5dad74ac3b0796860da11b2ce03e582eea2688f9695fb46b96"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_029.csv",
+   "sha256": "121b1f13b83c064fa5618462c0a8f0e16783785de9d24b347ffee48970f25405"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_032.csv",
+   "sha256": "c9367b906e070152eee6474c5e245121e4f20dfd19474175af236b41c3181bf2"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_044.csv",
+   "sha256": "8712a5a82ee5e323cc465b24f6970b7a65e239432eb67a97d015e47a3253bc55"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_049.csv",
+   "sha256": "3e7ace3b2dfa123b23b5af58b8c2b6ca54e3cf5c292338981dc15107bce8161e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_060.csv",
+   "sha256": "d1694f0b27ad17b9251abd0c5f90fc378131236326bad2571f5bc8703894a12e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_077.csv",
+   "sha256": "87a4a284c0b369b39c8912a6b3307f9369462137597c4ccf6ab13504926be7f5"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_078.csv",
+   "sha256": "0f42b247f3f5b536cd601516f87ec8834729291003fbc53f784a6bad375f099d"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_080.csv",
+   "sha256": "76dd627a28cd931defc987b4c3bf2646c0ffb32113fcb2cff08924c1ec673418"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_088.csv",
+   "sha256": "3ba6211891efb333d22056ece1ff9bc03a28d41d705074bf03c378d398a6510f"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_095.csv",
+   "sha256": "ae5f48ac920c77e41f62f8a21b5d8526dfabc8a7be7ba8a582b932e8ad566a83"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_DRONE_096.csv",
+   "sha256": "d506a90898fda55817a65c1a44db5e904097d9ec73ef01ba8e6ca840788d01ee"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_005.csv",
+   "sha256": "d47a197393dabac10a1db3fb73b944446f33fe272fc21e69ae5c01e9cdee60ef"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_010.csv",
+   "sha256": "e8f9a4864b11ae8157abc4687971ee2e3f202f41aa9516ea26096725ddab6e86"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_011.csv",
+   "sha256": "9af0fa4da69c42c3df834244ed413e3a416010c2ef098e3bb2c9baf22de81423"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_012.csv",
+   "sha256": "67e1c456691e71a83997d249d87a7800bf147eaeb102a29d72ce8e478c24b0ee"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_031.csv",
+   "sha256": "fc9d5248f643781028d17e2a3fbe04f80afa6986e56dd8cfb6dd24780cfb0c00"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_039.csv",
+   "sha256": "b3892a34d08e431430cc3a010002ba577c9523948b13d8e6adc27ab714a6b639"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_041.csv",
+   "sha256": "3719e48749611159e5d7b5a301ef17607b2fbf59027ff2d08427deefd9ad11c8"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_053.csv",
+   "sha256": "b5724ff01a99b1365930c3bceda2bd990cb23387d4ebce15bd122a51f2b2c244"
+  },
+  {
+   "path": "w10_hn_s20261030_val/dets/V_HELICOPTER_056.csv",
+   "sha256": "9925f759e02d9afdf98d81c3a808a2a694febda388e208e5f648655564131b41"
+  },
+  {
+   "path": "w10_hn_s20261030_val/env.json",
+   "sha256": "292c38c08d25e0b96f52cca599564d6daf127d799b5b44994fe42ec371c58a27"
+  },
+  {
+   "path": "w10_hn_s20261030_val/events.sqlite",
+   "sha256": "53f33fdaf2570174234f37cd7a6148467f80cf02c3179e5c76a395a94b61e02b"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_005.jsonl.gz",
+   "sha256": "b5ba0b5243a4462abcf7cf99cdf03b5c1ac32bd0f4b37dba709bc40871d129c3"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_007.jsonl.gz",
+   "sha256": "e8c4fa7ebdaecaada09f635413b6081df0758f5f85d0706394384c1d3bc14210"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_009.jsonl.gz",
+   "sha256": "fc5e1095db763b80d23be1567fb358c7886a53125ada77b159ab46f3f13179e5"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_027.jsonl.gz",
+   "sha256": "615dbba594912670a5f9d7b00bde0979da301fc5613476aa7ef911f65c96a119"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_030.jsonl.gz",
+   "sha256": "d2d7f7d637a42a23da5466cd63d66c228f871620f1592c0eb00762ce0671efd4"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_037.jsonl.gz",
+   "sha256": "ad6a44f59681938e7bee917a9b6d75f33ae8b339a79d1cf1b531c6faa9037b6c"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_047.jsonl.gz",
+   "sha256": "95f6d9a62b2d7101a58a64f1bbf1dc36d1693d6e0f39912f98af9d7db15aaa22"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_048.jsonl.gz",
+   "sha256": "e4f601f9bce0f79c1ffa66f751c222530a9559b4b8aa7a9d1afec0b8f8ec2955"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_AIRPLANE_052.jsonl.gz",
+   "sha256": "b6bc1f5fdede38268b36aeda29f66e81f4c9990d68456feeede0667a32775ffe"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_BIRD_025.jsonl.gz",
+   "sha256": "45617f86cdba2e2aa9d05029a2b34a1b35c16035946f1ff2b531c763d2999237"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_BIRD_037.jsonl.gz",
+   "sha256": "bb22c15bff45eeb5e3648248406a394fba216d4ac9f3478c87cf8e802b6272ed"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_BIRD_041.jsonl.gz",
+   "sha256": "9c55505c6d85818a0e41b7e34e2bc9147d1493dd5cfaf3d3b4786d5a9d8d98e6"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_004.jsonl.gz",
+   "sha256": "3bcbfd5b0c4bf46c22513d4bbdb1b36c1f3c144538428ec469aeeb0e7964c8bf"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_010.jsonl.gz",
+   "sha256": "df117c09e2faaca3e84bd6a1831da69c5fd887d85482a1857f235177d371361f"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_011.jsonl.gz",
+   "sha256": "75fd7e13c74e36bcec3179b1b7436e60625b75a378f644659b52e2b3a73f4e13"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_018.jsonl.gz",
+   "sha256": "4fa52f68ba7f5a5e57cf45e2628bd33ffd7013224064566c70776a6b1c3a10de"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_023.jsonl.gz",
+   "sha256": "91ef72bc6cb455973420cdd0cbf8884b63882d1aac1c9de6cb8c5180ca71863c"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_025.jsonl.gz",
+   "sha256": "b258aea5b5a5fe88d2ea571176b674fbe507096f4aa8ace2d4a495f9fc6a166f"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_029.jsonl.gz",
+   "sha256": "3ee05ac5568365203af4a0cbbe707366c761958fcc8ede580b0aff5d6c57e974"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_032.jsonl.gz",
+   "sha256": "8d76a1b9993ef9e1af29d46e5b4e47c82a43b6e540cb63c8bf01d06ce71ec66f"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_044.jsonl.gz",
+   "sha256": "01bfc04f5f0e7502a68287d4618cb7907d6139dfa0be163c21875a992576cb5a"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_049.jsonl.gz",
+   "sha256": "9d8d49040303c95530424ea848cea5c12fe016a204a18c8f3c7f049115284380"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_060.jsonl.gz",
+   "sha256": "577d698df1878a03c0cd74d4b7b60c8a48d26a12bce4676c3250cf4664498cca"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_077.jsonl.gz",
+   "sha256": "8ede53af80081c1dac782f0fc80381738847d611861942435da7be0dfb3cb37d"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_078.jsonl.gz",
+   "sha256": "af80934be608ee4437e7f261a610045d941f438719b7e1279f992832492e236a"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_080.jsonl.gz",
+   "sha256": "ad55efcd99be5a52b21a2868e487a3db857a2fff4e491c716a1d9812c9e95431"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_088.jsonl.gz",
+   "sha256": "df8c3754d7641286691038108f46ff518b555beb36cc134b724e0aee9df6ec68"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_095.jsonl.gz",
+   "sha256": "d202efd7142c912824264d4946349ecef558cbf82e5ec22d57e83bea110b81a4"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_DRONE_096.jsonl.gz",
+   "sha256": "e16056f587d5a66f2114077722e8c092315623a162f18871ad32bc0f9c059bb0"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_005.jsonl.gz",
+   "sha256": "6442b7eaf3043a6d85cb83d63c13c31bbe22097c76928e42fcf5903af609830e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_010.jsonl.gz",
+   "sha256": "5a8b221f75bc30938ff68512927b5b207d57a2f6c071a0c1c74d1774b97ef8cd"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_011.jsonl.gz",
+   "sha256": "01a57504f88c75c751c4f52451247048da0dc61d06f90bd2ddd9309b85f15091"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_012.jsonl.gz",
+   "sha256": "bad6790316e3b040fb820a575545ff45b442190aa1a561c2015a7ccf58f2d4a5"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_031.jsonl.gz",
+   "sha256": "be01b391206b266e352659508e87e333d531c5be5b4fa89ec2fc566c17c509ff"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_039.jsonl.gz",
+   "sha256": "55562dd852591d62ff83d30ffcdcdf8842f21110e2400fc4a897c8cd145eea70"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_041.jsonl.gz",
+   "sha256": "aa4b7d8580dd90314c4da13b09fd8fe027748b036883bd11374380f39a73087c"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_053.jsonl.gz",
+   "sha256": "f0a764faf63854e19f12ff3b980d98e5f1a086e68657afc3159aa40d820115ff"
+  },
+  {
+   "path": "w10_hn_s20261030_val/frames/w10_hn_s20261030_val/V_HELICOPTER_056.jsonl.gz",
+   "sha256": "e841537610e223d9afbffd0312b8c8212e7faee2859a2bb0a2b84160653900b4"
+  },
+  {
+   "path": "w10_hn_s20261030_val/inputs.json",
+   "sha256": "afcb86841fd82246dae871b216fd0667dd3e41fe4daf79ddbfd37162646518af"
+  },
+  {
+   "path": "w10_hn_s20261030_val/latency.csv.gz",
+   "sha256": "e456e14d8ff25264adb9b9837f5c15876255ebe127fdfd958d3e66d278969f1e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/meta.csv",
+   "sha256": "2e813fb54e9c4c99128124add7529cc69e28f14d3914f8c9e67c54ac37959111"
+  },
+  {
+   "path": "w10_hn_s20261030_val/stage_status.json",
+   "sha256": "c1f73cdd67224bdd5b52dd760d1b1bbf5e02f32d506fe38374865b6a1865111d"
+  },
+  {
+   "path": "w10_hn_s20261030_val/summary.json",
+   "sha256": "33e02bad529877e2d115f1308b0bf8cf76801427271f724a65756447f5b7328b"
+  },
+  {
+   "path": "w10_hn_s20261030_val/timing.csv",
+   "sha256": "165ab24f423dc400256fbc36f5f2863310e34f72ea5bb132c37d50ffe1dbafb3"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+   "sha256": "3ad4f5e2ffc1ee542b58c89c4ea5f58c67f768a462d4b3cd177ec6df1408cf76"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+   "sha256": "0f6c938f3ba46ff9eb09031ca56e1cf2a9824c0e3094b48f26d942a9b3af181c"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_009.csv",
+   "sha256": "9ec34410d1415b29a6bba3067bc48eecd4b1ac213e966ed788a080f9134c8824"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_027.csv",
+   "sha256": "cf33dcaf4399ee27e011400b271861db6a8d3c45237f748cce6fc4955be035ea"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_030.csv",
+   "sha256": "afb905a61b9fdbeacb97bf8da2156f028df6df8eeaba406c55f1957a32d38b50"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_037.csv",
+   "sha256": "8ebd09deb903731cf914216a3cd1581900dc06029cdc7a23fb1332ea0310814c"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_047.csv",
+   "sha256": "5b4d6d77e863a791b55fc68c865dcca9b3522e50bedaf4b359e1558c11c569b7"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_048.csv",
+   "sha256": "4db21cef6c0e9cab710ff84586783f2fa6342631f85d7989beef7db486a78827"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_AIRPLANE_052.csv",
+   "sha256": "5b405594b0e6263be3861e5214e5c9acaaff5281c5ab7c8a51486a37a0ddab58"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_BIRD_025.csv",
+   "sha256": "72bce253f627767898ed04a7a6da35f432ec05805ca49eb9bc38c2c8cb2d53cf"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_BIRD_037.csv",
+   "sha256": "a94b0c07cffd79e06ded6569c40216dcd05c4cabcbc35e76f0a7897857b3f5bd"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_BIRD_041.csv",
+   "sha256": "126f3a1341af34c036dced246f1d61371e75934c5d9e87e9a42edb4e614bc4cb"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_004.csv",
+   "sha256": "7ae4d8a50ff3df106adab9ab7e132d9beea6cf4bc4587f17bd91a90871930da5"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_010.csv",
+   "sha256": "26221c0f7759437cc8e39140eca2d0e27a2ad87cc4cb589726ec765a737c08bc"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_011.csv",
+   "sha256": "e04fe66768d0378faad905db39cfcb8c1321b15718e4b4bbf0e9c3aab5e3e387"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_018.csv",
+   "sha256": "92088cc4336a06bf7015b3040884d23e9666a59b76e73a081c2cb1ef737af23a"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_023.csv",
+   "sha256": "5dba353c983d72ebe46c8032a537429eb805c62c3a932b1423e09d52d370f418"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_025.csv",
+   "sha256": "2e5de608247368d28ed74579d94695095b96203d03aeb45ccc9936e4e66d690e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_029.csv",
+   "sha256": "2ee37603b464d61384b7728635f5b137e06e0a8cecd8e27fa0c858c03ebfba54"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_032.csv",
+   "sha256": "e1e1abc78c7346d7f61297e730141c4e9736ae15fba855a148c15b006654674e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_044.csv",
+   "sha256": "c9459607c06cf1bc821ed5fd1547bd996919e48ecbb74c8df901c099f17d6d0b"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_049.csv",
+   "sha256": "c0613167324d7b9182aa0d7036defc834f14f30aca3a684b897ae08a137d2be2"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_060.csv",
+   "sha256": "583ce1ad355894d6ff5067afcf054c74412df337146c6a7f6a7ea89b95fae0d2"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_077.csv",
+   "sha256": "0076ef3b45fb097e6b576751938d434e8c0298ffe32b381f461b5c28cfa7a403"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_078.csv",
+   "sha256": "58eaa6e81229c7acfc3c1a020d0a635d0cfe59e2bdd4220eca7e3968192882f7"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_080.csv",
+   "sha256": "7932bfd7a0f09a0bd5421a760aedb6d511a94d9b6336388775cf899537213c1e"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_088.csv",
+   "sha256": "897e4b86a7ad1445774d75a1b48bce365f5ca2a7601b830f4bd41c9af806cfd9"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_095.csv",
+   "sha256": "5e949f8ac8d772a1df2b6561800e33c06afd8fd5a308da44be8435aae1e3c2b8"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_DRONE_096.csv",
+   "sha256": "4ab667cbc24c0f985f2d11629139d94c11c155b5e8526e211a164db338f9febc"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_005.csv",
+   "sha256": "48a541a31574d7a632fa9ed093149098991f8f8babc0790fb9657657631d0efb"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_010.csv",
+   "sha256": "bf31f2a20a579d967b1af80c343f7f3b2049ca7eebf34fa4fb13c73c99133466"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_011.csv",
+   "sha256": "6849530bcea91f02d4042ef56588c0365b1283e19efaa7920ead068bc8179eb1"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_012.csv",
+   "sha256": "b76d6c277fcb0ab6ddd7dc5862b1e30c2e220a4808679941fdce1338686b0473"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_031.csv",
+   "sha256": "ef430458dfbf586923cf9f560622594f64d860a1a7bcac0b9ba8db0f2ac22d93"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_039.csv",
+   "sha256": "dc6ed0c5c9203693d684fa3b2e3754648ea8a5f00c372fbe74d98068de2f7db0"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_041.csv",
+   "sha256": "7caa789271f7f2d04cd3fb49b8c6e869865843d24c5c15edc4b3301a18dff629"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_053.csv",
+   "sha256": "60127f21891f699fc8ab86d7c185bcd575bcb9e887311d6c075f2203b19b2666"
+  },
+  {
+   "path": "w10_hn_s20261030_val/tracks/tracker_bytetrack_e1/V_HELICOPTER_056.csv",
+   "sha256": "debcdca1a5d9228e76fdcc5375699c073318f1f0b610d037664c6b55aebaee24"
+  },
+  {
+   "path": "w10_hn_weights.json",
+   "sha256": "40a01de4dbca4ebac4c1e334b67cdb9baef92e86474314cd25854c8d39d9d2c5"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+# Cau hinh hieu luc: yolo11n_640_hn.yaml voi train.seed = 20261013 (--seed)
+experiment: yolo11n_640_hn_s20261013
+dataset_version: e1-yolo-v1-hn
+model: yolo11n.pt
+ultralytics_version: ''
+train:
+  imgsz: 640
+  epochs: 50
+  patience: 15
+  batch: 32
+  seed: 20261013
+  deterministic: true
+  workers: 4
+  optimizer: auto
+  pretrained: true
+  close_mosaic: 10
+  cache: false
+  plots: true
+  val: true
+val:
+  split: val
+  imgsz: 640
+  batch: 32
+  conf: 0.001
+  iou: 0.6
+  plots: true
+  save_json: true
+seed_override:
+  seed: 20261013
+  base_config: yolo11n_640_hn.yaml
+  base_config_sha256: 5b06f829ce557af3ea67c0915ecbef5d8968ecc0a111359f7a2d130e85c843e3

@@ -1,0 +1,102 @@
+{
+  "status": {
+    "inputs": "OK",
+    "curves": "OK",
+    "operating_points": "OK",
+    "breakdown_selected": "OK"
+  },
+  "stages": {
+    "inputs": {
+      "status": "OK",
+      "val_images": 1202,
+      "pred_images": 1174,
+      "category_offset": 1,
+      "predictions_sha256": "3db79bea24011d56748c880d64813b4a1fc8184db86185ee5172eb8999913846",
+      "manifest_sha256": "4766ab0dca05b473088fdd36fe64f65de6caa02e1676267c73898619ea205b37",
+      "commit": "9bceaa712ed720c587c39cc82a17f211679f7a91"
+    },
+    "curves": {
+      "status": "OK",
+      "epochs_run": 39,
+      "best_epoch_by_map50_95": 24,
+      "map50_95_at_best": 0.3367
+    },
+    "operating_points": {
+      "status": "OK",
+      "selection_rule": "max Drone F1 on val; tie -> higher conf (training_protocol.md muc 7)",
+      "conf_selected_on_val": 0.25,
+      "Drone_P": 0.8182,
+      "Drone_R": 0.8563,
+      "Drone_F1": 0.8368,
+      "macro_F1": 0.7717,
+      "all_P": 0.7912,
+      "all_R": 0.7892,
+      "reference_conf_max_macro_F1": 0.25,
+      "reference_macro_F1": 0.7717,
+      "drone_class_id": 2
+    },
+    "breakdown_selected": {
+      "status": "OK",
+      "conf": 0.25,
+      "recall_small_all": 0.8484,
+      "negatives": {
+        "negative_images": 40,
+        "images_with_fp": 37,
+        "conf": 0.25
+      },
+      "videos": 38
+    }
+  },
+  "ultralytics_metrics": {
+    "overall": {
+      "experiment": "yolo11n_640_hn_s20261013",
+      "split": "val",
+      "precision_mean": 0.75354,
+      "recall_mean": 0.82463,
+      "map50": 0.78912,
+      "map50_95": 0.33369,
+      "speed_ms_per_image": {
+        "preprocess": 1.0188,
+        "inference": 4.05505,
+        "loss": 0.00033,
+        "postprocess": 0.74138
+      },
+      "note": "Danh gia tren VAL; val cung dung de dung som/chon best.pt nen so lieu lac quan. Test bi khoa."
+    },
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "Airplane",
+        "precision": 0.76693,
+        "recall": 0.55791,
+        "ap50": 0.63509,
+        "ap50_95": 0.32509
+      },
+      {
+        "class_id": 1,
+        "class_name": "Bird",
+        "precision": 0.62973,
+        "recall": 0.9863,
+        "ap50": 0.80361,
+        "ap50_95": 0.3392
+      },
+      {
+        "class_id": 2,
+        "class_name": "Drone",
+        "precision": 0.81353,
+        "recall": 0.86214,
+        "ap50": 0.80336,
+        "ap50_95": 0.25099
+      },
+      {
+        "class_id": 3,
+        "class_name": "Helicopter",
+        "precision": 0.80396,
+        "recall": 0.89217,
+        "ap50": 0.91442,
+        "ap50_95": 0.41947
+      }
+    ]
+  },
+  "note": "Danh gia tren VAL; nguong chon tren VAL nen so lieu lac quan. Test bi khoa. Nhan val da duoc kiem tra dinh dang (5 truong, class id, toa do chuan hoa) va khop has_bbox voi manifest truoc khi tinh metric."
+}

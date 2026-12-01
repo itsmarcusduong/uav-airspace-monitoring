@@ -67,13 +67,13 @@ def gate_b(c0: Path, run17: Path = RUN17) -> dict:
             "events_identical": got_ev == want_ev, "pass": rate >= 0.99 and got_ev == want_ev}
 
 
-def accuracy(rep1: Path, rois, acfg, ignore) -> dict:
+def accuracy(rep1: Path, rois, acfg, ignore, expect_sha: str | None = None) -> dict:
     """Danh gia mot cau hinh bang cung ham voi W8 (duong predict), GT lay tu run 17."""
     with tempfile.TemporaryDirectory() as td:
         ev = Path(td) / rep1.name
         shutil.copytree(rep1, ev, ignore=shutil.ignore_patterns("frames", "latency.csv.gz", "events.sqlite"))
         shutil.copytree(RUN17 / "gt", ev / "gt")
-        r = vv.evaluate_run(ev, 0.5, rois, acfg, ignore)
+        r = vv.evaluate_run(ev, 0.5, rois, acfg, ignore, **({"expect_sha": expect_sha} if expect_sha else {}))
     t = r["tracking"]["all"]; a1 = r["alerts"]["center_hex|center|R1"]
     return {"drone_recall": r["image_level"]["per_class"]["Drone"]["R"], "drone_precision": r["image_level"]["per_class"]["Drone"]["P"],
             "r1_detected": a1["detected"], "r1_events": a1["events"], "r1_false_nondrone": a1["false_alerts_nondrone"],
