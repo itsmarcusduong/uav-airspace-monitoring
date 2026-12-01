@@ -7,6 +7,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import shutil
+
 import numpy as np
 import pytest
 
@@ -109,6 +111,13 @@ def test_job_end_to_end(tmp_path, monkeypatch):
     assert sum(u.startswith("https://cdn.example/") for u, _ in log) > sum(u.startswith("https://huggingface.co/") for u, _ in log)
     with pytest.raises(SystemExit):
         nb.main(["--tools", str(tools), "--model", f"v1={wt}:{sha}", "--parts", "0", "--out", str(out)])
+    # chan doan run 23b: chi toa do hop, khong anh
+    import w10_airbirds_diag as dg
+    shutil.copy(ROOT / "scripts/kaggle/w10_airbirds_diag.py", tools / "scripts/kaggle/w10_airbirds_diag.py")
+    assert dg.main(["--tools", str(tools), "--weights", str(wt), "--weights-sha", sha, "--chains", "2", "--out", str(tmp_path / "d")]) == 0
+    rows = list(csv.DictReader((tmp_path / "d/w10_airbirds_diag/detections.csv").open()))
+    assert rows and rows[0]["cls"] == "2" and 285 <= int(rows[0]["orig_x1"]) <= 1635
+    assert not [p for p in (tmp_path / "d").rglob("*") if p.suffix in (".png", ".jpg")]
 
 
 def test_crc_mismatch_raises():

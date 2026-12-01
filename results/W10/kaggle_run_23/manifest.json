@@ -1,0 +1,44 @@
+{
+ "files": [
+  {
+   "path": "ACTIONS_OUTPUT_MANIFEST.json",
+   "sha256": "782c968a51d2abeee8b61c53be6fa9fe38b11983b86beec201ed19cda06e0365"
+  },
+  {
+   "path": "README.md",
+   "sha256": "7743a354f5029fe689d2d020094a74491ba97ef8a3f0140a201de51d587c5bba"
+  },
+  {
+   "path": "w10_airbirds_smoke/inputs.json",
+   "sha256": "dbb74a08c70051bb5d891d58b0c7f00297cc33d485c7021fc1fe7f8f40b16d60"
+  },
+  {
+   "path": "w10_airbirds_smoke/neg_summary.json",
+   "sha256": "4282bcacd9f7754e54a0204adcf273406d8165ad971dbec6f21ec884e756bc51"
+  },
+  {
+   "path": "w10_airbirds_smoke/per_chain.csv",
+   "sha256": "ad4dbaea807a7eaee95d1d9b96b2d1259dc512f79d3633e958d8917ea63c158b"
+  },
+  {
+   "path": "w10_airbirds_smoke/stage_status.json",
+   "sha256": "b0dc112cc3d2201b19d55af9c75af1abbd39a58035e496de818cdce60390fec1"
+  },
+  {
+   "path": "w10_neg_airbirds/inputs.json",
+   "sha256": "915526f9e421f9ca6762fda7bed759792b378400d2020475a4af04aa2e67b322"
+  },
+  {
+   "path": "w10_neg_airbirds/neg_summary.json",
+   "sha256": "6bff5ef3226a6364e84aa0b013dd7606aa3c5514c90fed5705ef4a937230f24f"
+  },
+  {
+   "path": "w10_neg_airbirds/per_chain.csv",
+   "sha256": "0f7672d6d6952d86151a27111d099e12f863b21dd252c86cdf5a611ace5ede34"
+  },
+  {
+   "path": "w10_neg_airbirds/stage_status.json",
+   "sha256": "b9b77de759fb63deb12d959d28d8e085fcfb82cbd50d0ead12cac1178ceb11a4"
+  }
+ ]
+}
