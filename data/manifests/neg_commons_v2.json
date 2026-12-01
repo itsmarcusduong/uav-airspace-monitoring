@@ -1,0 +1,30 @@
+{
+  "candidates": 99,
+  "needs_review_author": 0,
+  "screened": 99,
+  "kept": 14,
+  "agreement": 0.8889,
+  "cohen_kappa": 0.6488,
+  "groups": {
+    "neg_train": 8,
+    "neg_eval": 4
+  },
+  "clips": {
+    "neg_train": 9,
+    "neg_eval": 5
+  },
+  "minutes": {
+    "neg_train": 6.0,
+    "neg_eval": 6.92
+  },
+  "train_fraction_target": 0.25,
+  "inputs_sha256": {
+    "neg_commons_v2_candidates.csv": "889e637cc18e151be14df4014d6157ac04cb6fa935550f6a7ce473004fc85da4",
+    "neg_commons_v2_screen_quang.csv": "7fba8294e035cc4e22feb7e8a2eb04ef4ccec30b98529be685eaa814d6474d7c",
+    "neg_commons_v2_screen_an.csv": "dcbaeff0d6d6502097f4a3670ab0a6d9be9d28bb9c0e549717e4a79bcc9d8caa",
+    "neg_commons_v1.csv": "f5eeee6338ea5eb6f31aafca13c461ee4ceb2da98864afdcd97f86ff695cb7b7"
+  },
+  "prior_manifests": [
+    "neg_commons_v1.csv"
+  ]
+}

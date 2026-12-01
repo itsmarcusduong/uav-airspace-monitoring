@@ -73,6 +73,12 @@ Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Huggin
 5. **Đo** bằng job Kaggle run 23 (`scripts/kaggle/w10_neg_airbirds.py`): đọc từng ảnh bằng HTTP Range, kiểm CRC-32 với mục lục zip, chỉ giữ trong bộ nhớ (không ghi đĩa, không có trong Output). Cắt giữa 5:4 (1350×1080, cùng phép cắt của `w9_neg_fbdsv.VF`), resize 640×512 bicubic, đưa vào e1pipe C0 như video 5 fps. Mô hình: v1 `s20261030` và mô hình chọn cho test nếu khác v1.
 6. **Báo cáo**: khối chính (phần 0–3, chuỗi ≥ 10 ảnh) và hai khối độ nhạy của phần 0; mỗi khối có số chuỗi, phút, R0/R1, cận trên Poisson 95%, số chuỗi có cảnh báo sai, số cảnh báo R1 còn mở lúc hết chuỗi (chốt tại EOF: `last_in ≥ n − 1 − timeout`), tỷ lệ frame có Drone ở conf ≥ 0,25, số hộp chim có nhãn (trong vùng cắt) bị gọi là Drone ở IoU ≥ 0,3.
 
+### 3d. Thêm phần 4 (viết 01/12 sau khi gộp Commons, trước khi chạy detector trên AirBirds; Quang đồng ý 01/12)
+- [DOCUMENT, đếm từ các manifest] `neg_eval` ngoài AirBirds sau khi gộp Commons v1+v2: FBD-SV 19,13 + val Svanström không Drone 3,7 + Commons 18,81 + test Svanström không Drone (21 video giữ) 3,66 = **45,3 phút**. Phần 0–3 AirBirds dù giữ 100% chỉ thêm 74,2 phút, tổng tối đa **119,5 < 120**. Theo mục 3 (tải theo thứ tự tới khi tổng đạt 120 phút), cần phần tiếp theo.
+- [DECISION] Thêm **phần 4** (195 chuỗi chính, 7.811 ảnh, 26,0 phút trước sàng lọc), cùng quy tắc 3b, không thêm chuỗi ngắn (độ nhạy giữ ở phần 0). Sàng lọc là đợt riêng: trang `sang_loc_airbirds_v2.html` (chỉ phần 4), tệp `neg_airbirds_screen_<người>_v2.csv`, gộp ra `airbirds_keep_v2.csv`. Job đọc mọi `airbirds_keep_v*.csv`.
+- Phần 5 chỉ thêm nếu sau sàng lọc phần 0–4 tổng `neg_eval` vẫn dưới 120 phút (cần AirBirds giữ ≥ 75% thời lượng phần 0–4); quyết định đó chỉ dựa trên thời lượng sau sàng lọc, trước khi chạy detector.
+- Lý do và giới hạn khi báo cáo khối chính: phần 0–4 (không còn "phần 0–3" như mục 3c.6).
+
 ## 4. DVIDS (dự phòng)
 - Chỉ dùng nếu sau Commons v2 và AirBirds tổng `neg_eval` vẫn dưới 120 phút. Khi đó viết phụ lục riêng (xử lý gói B-roll ghép nhiều cảnh, phù hiệu, câu miễn trừ của Bộ Quốc phòng Mỹ).
 
@@ -85,3 +91,7 @@ Xem bằng trình duyệt: danh sách tệp trong `labels0.zip` (revision Huggin
    - Sửa trước khi bất kỳ ai sàng lọc và trước khi chạy detector: trần cứng, tổng ≤ 330 phút; xét tệp theo thứ tự SHA-256 của tên tệp, tệp làm vượt trần thì bỏ qua và xét tệp tiếp theo. Quy tắc vẫn chỉ dùng tên tệp và thời lượng, không dùng nội dung.
    - Điều đã thấy trước khi sửa: chỉ số lượng, thời lượng, phân bố theo category và tên 5 tệp dài nhất; không xem video.
    - Danh sách trước trần được lưu thêm (`neg_commons_v2_candidates_uncapped.csv`) để truy vết. Danh sách 81 tệp của lần chạy lỗi bị bỏ; Quang xóa ba tệp đó và chạy lại.
+2. **30/11, run 21 lần đầu (Actions):** `upload.wikimedia.org` trả HTTP 429 cho Kaggle ("Too many requests … use a less disruptive approach"), thử lại 5 lần vẫn bị chặn, job dừng ở bước tải trước khi chạy detector.
+   - Cách xử lý (chỉ đổi đường tải, không đổi danh sách hay luật): Quang tải 36 tệp gốc của `neg_commons_v1.csv` và `neg_commons_v2.csv` trên máy mình bằng `scripts/dataset/commons_download.py`, tuần tự, đợi theo Retry-After. Script kiểm SHA-1 từng tệp với cột `sha1` của Commons.
+   - Tệp được đưa lên dataset Kaggle **Private** `e1-commons-neg`, kèm `COMMONS_LOCAL_INDEX.csv` (giấy phép, tác giả từng tệp).
+   - Job đọc tệp bằng `--local-dir` và kiểm lại SHA-1. Nội dung tệp vì vậy giống hệt tệp tải trực tiếp từ Commons.
