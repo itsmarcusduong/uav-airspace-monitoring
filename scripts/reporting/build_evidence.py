@@ -15,6 +15,7 @@ import csv
 import gzip
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
@@ -696,6 +697,102 @@ def w09(w: Week):
             w.fig(f, cap)
 
 
+def w10(w: Week):
+    """W10 (dot 30/11-02/12, ADR-0017): tap am tinh v2 (Commons v1+v2, AirBirds), thi nghiem hard negative (giu v1),
+    mo test mot lan (run 24) voi mo hinh chon tren val, tong hop neg_eval moi nguon."""
+    import sys
+    import tempfile
+    for sub in ("scripts/experiments", "scripts/alert", "scripts/pipeline", "scripts/tracking"):
+        sys.path.insert(0, str(ROOT / sub))
+    import w10_test_metrics as tm  # noqa: E402
+    T = "results/W10/kaggle_run_24/w10_test"
+    st = rjson(f"{T}/stage_status.json")
+    w.check("run24_all_stages_ok", all(v.get("status") == "OK" for v in st.values()), json.dumps({k: v.get("status") for k, v in st.items()}), f"{T}/stage_status.json")
+    rc = rjson("results/W10/kaggle_run_24/reproduce_offline/reproduce_check.json")
+    w.check("run24_offline_reproduction_pass", rc["pass"] and not rc["differences"], f"{len(rc['differences'])} khac biet, tol {rc['tolerance']}",
+            "results/W10/kaggle_run_24/reproduce_offline/reproduce_check.json")
+    tmj = rjson(f"{T}/metrics/test_metrics.json")
+    new, _ = tm.evaluate(ROOT / T, n_boot=0)
+    diff = tm.compare(new["point"], tmj["point"])
+    w.check("test_point_metrics_recomputed_now", not diff, f"{len(diff)} khac biet (bootstrap khong chay lai)", f"{T}/metrics/test_metrics.json")
+    man = rcsv("data/manifests/test_manifest_v1.csv")
+    kept = [r for r in man if r["include"] == "True"]
+    inp = rjson(f"{T}/inputs.json")
+    w.check("test_videos_match_manifest", len(kept) == int(inp["videos"]) == tmj["videos"] and inp["split"] == "test",
+            f"{len(kept)}/{len(man)} video giu; run 24: {inp['videos']}", "data/manifests/test_manifest_v1.csv")
+    ch = rjson("data/manifests/test_model_choice.json")
+    w.check("test_model_is_val_choice", ch["weights_sha256"] == inp["weights_sha256"] and ch["decision_sha256"] == sha256(ROOT / ch["decision_file"]),
+            f"{ch['model']} {ch['experiment']} weights {ch['weights_sha256'][:12]}", "data/manifests/test_model_choice.json")
+    with tempfile.TemporaryDirectory() as td:
+        import w10_hn_select as hs  # noqa: E402
+        import w10_neg_eval_summary as ns  # noqa: E402
+        hs.main(["--run22", str(ROOT / "results/W10/kaggle_run_22"), "--v1-commons", str(ROOT / "results/W10/kaggle_run_21/w10_neg_commons"), "--out", f"{td}/hn"])
+        ns.main(["--out", f"{td}/ne"])
+        hn_new = json.loads((Path(td) / "hn/hn_decision.json").read_text(encoding="utf-8"))
+        ne_new = json.loads((Path(td) / "ne/neg_eval_summary.json").read_text(encoding="utf-8"))
+    HN, NE = "results/W10/hn/hn_decision.json", "results/W10/neg_eval/neg_eval_summary.json"
+    hn = rjson(HN); ne = rjson(NE)
+    w.check("hn_decision_reproduced", hn_new == hn, f"chon -hn: {hn['choose_hn']}; dieu kien that bai: {[k for k, v in hn['conditions'].items() if not v['pass']]}", HN)
+    w.check("neg_eval_summary_reproduced", ne_new == ne, f"{ne['total_with_airbirds_run23']['minutes']} phut (co AirBirds)", NE)
+    w.check("neg_eval_ge_120_min_with_airbirds", ne["total_with_airbirds_run23"]["ge_120_min"] and not ne["total_without_airbirds"]["ge_120_min"],
+            f"co AirBirds {ne['total_with_airbirds_run23']['minutes']} phut; khong AirBirds {ne['total_without_airbirds']['minutes']} phut", NE)
+    for r in ("21", "22", "23", "23b", "23c", "24"):
+        d_ = ROOT / f"results/W10/kaggle_run_{r}"
+        if d_.is_dir():
+            files = [p for p in d_.rglob("*") if p.suffix.lower() in (".mp4", ".jpg", ".jpeg", ".png", ".webm", ".avi")]
+            charts = [p for p in files if p.suffix.lower() == ".png" and re.search(r"curve|confusion_matrix|^results\.png$|^fig_", p.name)]
+            media = [p for p in files if p not in charts]
+            w.check(f"run{r}_no_dataset_frames_in_repo", not media, f"{len(media)} anh/video du lieu; {len(charts)} bieu do Ultralytics/phan tich (khong phai anh du lieu)", f"results/W10/kaggle_run_{r}/")
+    for r in ("23", "23c"):
+        S = f"results/W10/kaggle_run_{r}/w10_neg_airbirds"
+        sst = rjson(f"{S}/stage_status.json")
+        w.check(f"run{r}_stages_ok", all(sst[k].get("status") == "OK" for k in ("inputs", "measure", "summary")), json.dumps({k: sst[k].get("status") for k in ("inputs", "measure", "summary")}), f"{S}/stage_status.json")
+        mm = rjson(f"{S}/neg_summary.json")["models"]["v1_s20261030"]["main_ge10"]
+        pc = rcsv(f"{S}/per_chain.csv")
+        w.m(f"airbirds_run{r}_R1_false_alerts", mm["R1"]["false_alerts"], "canh bao", f"AirBirds {mm['chains']} chuoi, {mm['minutes']} phut", "v1 C0", f"{S}/neg_summary.json", "scripts/kaggle/w10_neg_airbirds.py")
+        w.m(f"airbirds_run{r}_R0_false_alerts", mm["R0"]["false_alerts"], "canh bao", f"AirBirds {mm['chains']} chuoi", "v1 C0", f"{S}/neg_summary.json", "scripts/kaggle/w10_neg_airbirds.py")
+        w.m(f"airbirds_run{r}_frac_frames_drone_det", mm["frac_frames_drone_det"], "", "AirBirds", "v1 C0", f"{S}/neg_summary.json", "scripts/kaggle/w10_neg_airbirds.py")
+    k1 = rcsv("data/manifests/airbirds/airbirds_keep_v1.csv"); k2 = rcsv("data/manifests/airbirds/airbirds_keep_v2.csv")
+    both = [r for r in k1 + k2 if r["screened"] == "True"]
+    w.check("airbirds_screening_two_person", all(r["decision_1"] and r["decision_2"] for r in both) and all((r["keep"] == "True") == (r["decision_1"] == r["decision_2"] == "keep") for r in both),
+            f"{len(both)} chuoi sang loc hai nguoi, giu {sum(r['keep'] == 'True' for r in both)}", "data/manifests/airbirds/")
+    w.m("airbirds_chains_screened", len(both), "chuoi", "AirBirds phan 0-4", "", "data/manifests/airbirds/airbirds_keep_v1.csv", "scripts/dataset/airbirds_index.py")
+    w.m("airbirds_chains_kept", sum(r["keep"] == "True" for r in both), "chuoi", "AirBirds phan 0-4", "", "data/manifests/airbirds/airbirds_keep_v1.csv", "scripts/dataset/airbirds_index.py")
+    for v in ("v1", "v2"):
+        rows = rcsv(f"data/manifests/neg_commons_{v}.csv")
+        w.check(f"commons_{v}_two_person_keep", all(r["screen_quang"] == "keep" and r["screen_an"] == "keep" for r in rows),
+                f"{len(rows)} clip; neg_train {sum(r['split'] == 'neg_train' for r in rows)}, neg_eval {sum(r['split'] == 'neg_eval' for r in rows)}", f"data/manifests/neg_commons_{v}.csv")
+        w.m(f"commons_{v}_clips_kept", len(rows), "clip", "Wikimedia Commons", "", f"data/manifests/neg_commons_{v}.csv", "scripts/dataset/commons_manifest.py")
+    for s_ in ne["sources"]:
+        for k in ("minutes", "r1", "r0"):
+            w.m(f"neg_{s_['source']}_{k}", s_[k], "phut" if k == "minutes" else "canh bao", "neg_eval", "v1 C0", NE, "scripts/experiments/w10_neg_eval_summary.py")
+    for key in ("total_without_airbirds", "total_with_airbirds_run23", "total_with_airbirds_run23c"):
+        x = ne[key]
+        w.m(f"neg_{key}_minutes", x["minutes"], "phut", x["name"], "v1 C0", NE, "scripts/experiments/w10_neg_eval_summary.py")
+        for r in ("R0", "R1"):
+            for k in ("false_alerts", "per_hour", "per_hour_upper95"):
+                w.m(f"neg_{key}_{r}_{k}", x[r][k], "", x["name"], "v1 C0", NE, "scripts/experiments/w10_neg_eval_summary.py")
+    for c, x in hn["conditions"].items():
+        w.m(f"hn_cond_{c}", "PASS" if x["pass"] else "FAIL", "", "val + neg_eval (FBD-SV, Commons)", "v1 vs -hn s" + str(hn["representative_seed"]), HN, "scripts/experiments/w10_hn_select.py")
+    for s_, x in hn["per_seed"].items():
+        for k in ("map50_95", "drone_recall", "drone_precision", "neg_drone_frames"):
+            w.m(f"hn_s{s_}_{k}", x[k], "", "val / neg_eval", f"-hn s{s_}", HN, "scripts/experiments/w10_hn_select.py")
+    P = tmj["point"]; B = tmj["bootstrap"]["metrics"]
+    for k, v in P.items():
+        ci = B.get(k, {}).get("ci95")
+        w.m(f"test_{k}", round(v, 5), "", f"test {tmj['videos']} video" + (f"; CI95 [{ci[0]:.4f}, {ci[1]:.4f}]" if ci else ""), "v1 s20261030 C0", f"{T}/metrics/test_metrics.json", "scripts/experiments/w10_test_metrics.py", inp["commit"][:7])
+    for k, v in tmj["adr0005"].items():
+        w.m(f"test_adr0005_{k}", "PASS" if v else "FAIL", "", "test", "v1 s20261030 C0", f"{T}/metrics/test_metrics.json", "scripts/experiments/w10_test_metrics.py", inp["commit"][:7])
+    for adr in ("ADR-0017-rut-lich-w10-w14", "ADR-0018-nguon-am-tinh-v2"):
+        f = next((ROOT / "docs/decisions").glob(adr[:8] + "*.md"))
+        txt = f.read_text(encoding="utf-8").split("\n## ")[0]
+        w.check(f"{adr[:8].lower()}_accepted", "**Accepted**" in txt, "Accepted" if "**Accepted**" in txt else "chua Accepted", str(f.relative_to(ROOT)))
+    for f, cap in (("results/W10/fig_w10_test.png", "AP@0.5 theo lớp và P/R/F1 Drone trên test, CI 95% bootstrap theo video (run 24)"),
+                   ("results/W10/fig_w10_neg.png", "Cảnh báo sai/giờ theo nguồn âm tính (neg_eval_summary.json)"),
+                   ("results/W10/fig_w10_hn.png", "Hard negative: recall Drone trên val và % frame Drone trên neg_eval, v1 so với 3 seed -hn")):
+        w.fig(f, cap)
+
+
 def _find_count(obj, key):
     if isinstance(obj, dict):
         if key in obj and isinstance(obj[key], int):
@@ -748,6 +845,8 @@ INFO = {
             "Kaggle run 17: V2 (NMS cùng lớp IoU 0,5) trong detector, áp luật đặt trước W8_PLAN mục B → áp dụng V2; chẩn đoán hộp trùng video so với ảnh val (mục C, trường hợp 3). Pipeline phát lại: kho sự kiện SQLite chỉ thêm, API FastAPI + WebSocket, dashboard, nhật ký review và cấu hình (ADR-0015). 13 kịch bản E2E của An: 9 đạt, 0 trượt, 4 không kiểm được ở chế độ phát lại. Tập âm tính e1-neg-v1 chưa xong (chuyển W9)."),
     "W09": ("Tuan9", "Tối ưu inference, FPS/latency",
             "Pipeline e1pipe chạy từng frame có độ trễ từng bước, qua cổng tái tạo so với run 17 (luật B). Benchmark C0/C1/C2/CPU trên 38 video val, chọn cấu hình vận hành theo luật C viết trước; chạy ổn định 60 phút (run 20). Tập âm tính: FBD-SV-2024 chuẩn hóa và đo cảnh báo sai/giờ (run 19b3), kích hoạt ADR-0011; danh sách ứng viên Wikimedia Commons lập từ API gốc, sàng lọc hai người chuyển W10."),
+    "W10": ("Tuan10", "Đánh giá detection + tracking trên test",
+            "Đợt rút gọn 30/11–02/12 (ADR-0017). Tập âm tính v2: sàng lọc hai người Commons v1/v2 và AirBirds, đo cảnh báo sai theo nguồn (run 21, 23, 23c), tổng neg_eval 137,2 phút. Thí nghiệm hard negative e1-yolo-v1-hn 3 seed (run 22), áp luật ADR-0011 mục 4: giữ v1. Mở test một lần (run 24) với mô hình chọn trên val, giao thức viết trước (An), tái lập ngoài Kaggle; phân tích lỗi hậu nghiệm (An)."),
     "W04": ("Tuan4", "Tuning + augmentation, so sánh baseline",
             "Kiểm chứng chiều lệch nhãn (run 06 và tập chuẩn CVAT, ADR-0006), train và so sánh 6 mô hình trên cùng dữ liệu (run 09), áp luật chọn đặt trước (ADR-0007)."),
 }
@@ -759,6 +858,7 @@ LINKS = {
     "W06": "Issue #74–#79, #88; PR #80–#83, #86, #87, #89–#95. Báo cáo: reports/w6/ (báo cáo công việc, v0.6). Trạng thái: docs/status/W06_planned_done_evidence.md. Kế hoạch: docs/w6/W6_PLAN.md. ADR-0009, ADR-0010, ADR-0011. Phân tích: docs/w6/alert_error_review.md, docs/w6/val_negative_frames.md, docs/w7/data_expansion_proposal.md.",
     "W08": "Issue #113, #115–#119; PR #114, #120–#127 và PR chốt tuần. Báo cáo: reports/w8/ (báo cáo công việc, v0.8). Trạng thái: docs/status/W08_planned_done_evidence.md. Kế hoạch: docs/w8/W8_PLAN.md. ADR-0014, ADR-0015. Kết quả: docs/w8/v2_verify_results.md, results/W08/e2e/README.md.",
     "W09": "Issue #129–#134; PR #135–#155 và PR chốt tuần. Báo cáo: reports/w9/ (báo cáo công việc, v0.9). Trạng thái: docs/status/W09_planned_done_evidence.md. Kế hoạch: docs/w9/W9_PLAN.md. ADR-0016. Kết quả: results/W09/benchmark/, results/W09/kaggle_run_18/README.md, results/W09/kaggle_run_19/README.md, results/W09/kaggle_run_20/README.md. Giao thức sàng lọc: docs/w9/neg_screening_protocol.md.",
+    "W10": "Issue #157–#162; PR #163–#183 và PR chốt đợt. Báo cáo: reports/w10/ (báo cáo công việc, v0.10). Trạng thái: docs/status/W10_planned_done_evidence.md. Kế hoạch: docs/w10/W10_W14_PLAN.md. ADR-0017, ADR-0018. Giao thức: docs/w10/test_eval_protocol.md, docs/w10/hn_experiment.md, docs/w10/neg_sources_v2_protocol.md. Kết quả: results/W10/ (kaggle_run_21–24, hn/, neg_eval/). Phân tích: docs/w10/test_error_analysis.md.",
     "W07": "Issue #97–#101; PR #102–#109 và PR chốt tuần. Báo cáo: reports/w7/ (báo cáo công việc, v0.7). Trạng thái: docs/status/W07_planned_done_evidence.md. Kế hoạch: docs/w7/W7_PLAN.md. ADR-0012, ADR-0013. Phân tích: docs/w7/postproc_results.md, docs/w7/confusion_analysis.md.",
     "W04": "Issue #24, #36–#42, #48, #49; PR #43–#47, #50–#55. Báo cáo: reports/w4/ (báo cáo công việc, v0.4). Trạng thái: docs/status/W04_planned_done_evidence.md. Kế hoạch: docs/w4/W4_PLAN.md. ADR-0006, ADR-0007. Giao thức: docs/w4/training_protocol_w4.md.",
 }
@@ -810,7 +910,7 @@ Milestone **{ms}** · Tạo bởi `scripts/reporting/build_evidence.py` tại co
 ```
 python scripts/reporting/build_evidence.py --weeks {w.week}
 ```
-Số liệu trên validation là lạc quan (val dùng để chọn checkpoint/ngưỡng); test khóa tới đánh giá cuối (ADR-0005).
+{"Số liệu trên validation là lạc quan (val dùng để chọn checkpoint/ngưỡng); test chỉ mở một lần ở W10 (run 24) theo giao thức viết trước (ADR-0005, ADR-0017)." if w.week >= "W10" else "Số liệu trên validation là lạc quan (val dùng để chọn checkpoint/ngưỡng); test khóa tới đánh giá cuối (ADR-0005)."}
 """
     (w.dir / "README.md").write_text(readme, encoding="utf-8")
     files = sorted(p for p in w.dir.rglob("*") if p.is_file() and p.name != "manifest.json")
@@ -835,7 +935,7 @@ def main() -> int:
         if w.dir.exists():
             shutil.rmtree(w.dir)
         w.dir.mkdir(parents=True)
-        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09}[wk](w)
+        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09, "W10": w10}[wk](w)
         if a.pytest_xml and wk == a.weeks[-1]:
             shutil.copy2(a.pytest_xml, w.dir / "test-results.xml")
             junit_to_checks(w, a.pytest_xml)
