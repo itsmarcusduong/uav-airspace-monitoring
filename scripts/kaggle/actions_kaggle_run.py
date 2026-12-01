@@ -108,7 +108,7 @@ def sh(*cmd: str, check: bool = True) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--job", choices=["check", *JOBS], required=True)
+    ap.add_argument("--job", choices=["check", "fetch", *JOBS], required=True)
     ap.add_argument("--commit", required=True)
     ap.add_argument("--config", default="", help="run20_stability: C0/C1/C2")
     ap.add_argument("--tag", default="", help="nhan run (ADR-0016 muc 2), vd. b2: tao notebook Kaggle rieng e1-w9-<job>-<tag>, khong ghi de notebook dang chay")
@@ -127,6 +127,12 @@ def main() -> int:
             print(f"{d}: {s}")
         (a.out / "ACTIONS_OUTPUT_MANIFEST.json").write_text(json.dumps({"job": "check", "commit": a.commit, "datasets": res}, indent=2) + "\n")
         return 0 if all("ready" in s.lower() for s in res.values()) else 1
+    if a.job == "fetch":                                  # chi cho + tai Output cua notebook (vd. ban Quang chay tay), khong day notebook
+        if a.config not in JOBS:
+            raise SystemExit(f"fetch can --config <job>, mot trong {sorted(JOBS)}")
+        a.out.mkdir(parents=True, exist_ok=True)
+        slug = f"{USER}/e1-w9-{a.config.replace('_', '-')}" + (f"-{a.tag}" if a.tag else "")
+        return wait_and_fetch(slug, a)
     if a.job == "run20_stability" and a.config not in ("C0", "C1", "C2"):
         raise SystemExit("run20_stability can --config C0/C1/C2")
     build = a.out / "_build"
@@ -199,12 +205,24 @@ def main() -> int:
     out_push = sh("kaggle", "kernels", "push", "-p", str(kd))
     if "error" in out_push.lower():
         raise SystemExit(f"kernels push loi: {out_push.strip()[-300:]}")
-    t0 = time.time(); state = ""
+    return wait_and_fetch(slug, a, build)
+
+
+def wait_and_fetch(slug: str, a, build: Path | None = None) -> int:
+    """Cho notebook xong roi tai Output. Neu ban do Actions day len bi huy (Quang huy ban QUEUED va chay tay ban moi tren
+    Kaggle), tiep tuc theo doi toi 15 phut xem co ban moi chay khong; trang thai la cua ban moi nhat cua notebook."""
+    t0 = time.time(); state = ""; cancel_at = None
     while time.time() - t0 < a.timeout_min * 60:
         time.sleep(60)
         state = sh("kaggle", "kernels", "status", slug, check=False).lower()
-        if "complete" in state or "error" in state or "cancel" in state:
+        if "complete" in state or "error" in state:
             break
+        if "cancel" in state:
+            cancel_at = cancel_at or time.time()
+            if time.time() - cancel_at > 15 * 60:
+                break
+        else:
+            cancel_at = None
     res = a.out / "kernel_output"; res.mkdir(parents=True, exist_ok=True)
     sh("kaggle", "kernels", "output", slug, "-p", str(res), check=False)
     for lg in sorted(res.glob("*.log")):                   # in duoi log cua notebook de doc ngay trong Actions
@@ -214,7 +232,8 @@ def main() -> int:
            "kaggle_cli": sh("kaggle", "--version", check=False).strip(),
            "files": [{"path": p.relative_to(res).as_posix(), "bytes": p.stat().st_size, "sha256": sha256(p)} for p in files]}
     (a.out / "ACTIONS_OUTPUT_MANIFEST.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    shutil.rmtree(build, ignore_errors=True)
+    if build is not None:
+        shutil.rmtree(build, ignore_errors=True)
     return 0 if "complete" in state else 1
 
 
