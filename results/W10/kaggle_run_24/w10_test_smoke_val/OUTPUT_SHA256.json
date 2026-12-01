@@ -1,0 +1,78 @@
+[
+ {
+  "path": "ap_preds.csv.gz",
+  "sha256": "2e6047e3b413320bfda687c5ac547836f59d22ddcc5c8d8aae9ee17ac3eff47c"
+ },
+ {
+  "path": "dets/V_AIRPLANE_005.csv",
+  "sha256": "e3c71ad8567df08bc3f3ff8ef8d77311e6cb254b25e4f8ab1d247ce9a02ab745"
+ },
+ {
+  "path": "dets/V_AIRPLANE_007.csv",
+  "sha256": "4a1812ed6f7bb478d56ac3aac5af17cf7645a54bf2241b1744bcbd52b6442be9"
+ },
+ {
+  "path": "env.json",
+  "sha256": "bb987266377f8e85c203eb77f2ec93523b63f34cf0f26936b1976e8789ed2c09"
+ },
+ {
+  "path": "events.sqlite",
+  "sha256": "8de2789b3f6e925d3d3afa7e7a4de6a353035205fad1d203eae161d6f83e9c8f"
+ },
+ {
+  "path": "frames/w10_test_smoke_val/V_AIRPLANE_005.jsonl.gz",
+  "sha256": "517ab7fa1c3a02f8b1e0ed437f43d52a1fe0ff7a3be43d20a0d879f24fbb1149"
+ },
+ {
+  "path": "frames/w10_test_smoke_val/V_AIRPLANE_007.jsonl.gz",
+  "sha256": "6c9230c909cbb266047a80331f6571d7b780a7eaf7f2d8d557ebb7ed645a1ffb"
+ },
+ {
+  "path": "gt/V_AIRPLANE_005.csv",
+  "sha256": "e23c1e1d3e8355b219cd8c788674bcb95b6c6b73ac2ab875f8251ea9b2f8c511"
+ },
+ {
+  "path": "gt/V_AIRPLANE_007.csv",
+  "sha256": "01803c12400524e4572f108f4e9018fd61d550eb0c827b5e7eaf8421f9332e53"
+ },
+ {
+  "path": "inputs.json",
+  "sha256": "de5b8837e519b38c50d3d9417eae418442dcb2553108594a22eb3942f23d7212"
+ },
+ {
+  "path": "meta.csv",
+  "sha256": "34163c590b23599026a79c3384073d6dfb8c3538efc929c13ca0bb73a874d0fc"
+ },
+ {
+  "path": "metrics/test_confusion.csv",
+  "sha256": "6bf018f32fc7477ba2a1c5ba445e1ac2b1f5a00baf6a44769fcd3cbd7e4c3b1c"
+ },
+ {
+  "path": "metrics/test_metrics.json",
+  "sha256": "005f35f36756801ba7940bda92766e2193321cddaca38d8dacec1a975db12246"
+ },
+ {
+  "path": "metrics/test_per_video.csv",
+  "sha256": "3bd72e6a273f6b4aa9786b5598961c4638cc49a65b3e778dbabf05c7efb1a6da"
+ },
+ {
+  "path": "metrics_log.txt",
+  "sha256": "b4e9f9a1fefbcdfc76d410eacfe18358112ed6fa87baa60beb829550ffe38e9b"
+ },
+ {
+  "path": "stage_status.json",
+  "sha256": "dce4c4a44c3084c573655c7c1c54ae0767257d66572cd3190cfdf62213e12271"
+ },
+ {
+  "path": "timing.csv",
+  "sha256": "d146a563a4bc501555a7c4f13274c8cfe9b13c3f8918c00e4cc27352339ff8d4"
+ },
+ {
+  "path": "tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+  "sha256": "727d82a685a0ceadac6351207d0387f0962359b757f4ac252469090f615e343b"
+ },
+ {
+  "path": "tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+  "sha256": "aeb353df5a09cc27847b69b9af5429716952024751de29c288ccd390ad421b41"
+ }
+]
