@@ -1,0 +1,39 @@
+{
+  "source": "wikimedia_commons",
+  "split": "neg_eval",
+  "config": "C0",
+  "model_tag": "hn_s20261013",
+  "clips": 21,
+  "frames": 33800,
+  "hours": 0.313,
+  "minutes": 18.78,
+  "R1": {
+    "false_alerts": 2,
+    "per_hour": 6.39,
+    "per_hour_upper95": 20.12,
+    "clips_with_false_alert": 2
+  },
+  "R0": {
+    "false_alerts": 17,
+    "per_hour": 54.32,
+    "per_hour_upper95": 81.48,
+    "clips_with_false_alert": 8
+  },
+  "frames_drone_det_conf025": 499,
+  "frac_frames_drone_det": 0.01476,
+  "normalization": {
+    "vf": "crop='min(iw,ih*5/4)':'min(ih,iw*4/5)',scale=640:512,fps=30",
+    "source_sizes": [
+      "1080x1920@59.94",
+      "1280x720@25.0",
+      "1280x720@29.97",
+      "1280x720@30.0",
+      "1920x1080@25.0",
+      "1920x1080@29.97",
+      "1920x1080@30.0",
+      "1920x1080@30.01",
+      "848x478@60.0",
+      "848x480@30.0"
+    ]
+  }
+}

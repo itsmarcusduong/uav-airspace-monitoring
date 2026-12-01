@@ -1,0 +1,51 @@
+{
+  "overall": {
+    "experiment": "yolo11n_640_hn_s20261029",
+    "split": "val",
+    "precision_mean": 0.75534,
+    "recall_mean": 0.82142,
+    "map50": 0.79606,
+    "map50_95": 0.33687,
+    "speed_ms_per_image": {
+      "preprocess": 0.94325,
+      "inference": 4.04359,
+      "loss": 0.00031,
+      "postprocess": 0.75138
+    },
+    "note": "Danh gia tren VAL; val cung dung de dung som/chon best.pt nen so lieu lac quan. Test bi khoa."
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "Airplane",
+      "precision": 0.73728,
+      "recall": 0.6409,
+      "ap50": 0.70148,
+      "ap50_95": 0.32895
+    },
+    {
+      "class_id": 1,
+      "class_name": "Bird",
+      "precision": 0.60054,
+      "recall": 0.9863,
+      "ap50": 0.80641,
+      "ap50_95": 0.33006
+    },
+    {
+      "class_id": 2,
+      "class_name": "Drone",
+      "precision": 0.76359,
+      "recall": 0.77144,
+      "ap50": 0.74507,
+      "ap50_95": 0.2543
+    },
+    {
+      "class_id": 3,
+      "class_name": "Helicopter",
+      "precision": 0.91994,
+      "recall": 0.88702,
+      "ap50": 0.93127,
+      "ap50_95": 0.43416
+    }
+  ]
+}

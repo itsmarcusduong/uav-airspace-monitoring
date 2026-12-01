@@ -1,0 +1,9 @@
+path: /tmp/e1data/e1-yolo-v1-hn
+train: images/train
+val: images/val
+nc: 4
+names:
+- Airplane
+- Bird
+- Drone
+- Helicopter

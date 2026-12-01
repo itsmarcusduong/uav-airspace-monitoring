@@ -45,10 +45,11 @@ def median_fps(ev: Path) -> float:
         return round(statistics.median(float(r["fps"]) for r in csv.DictReader(fh) if r["tracker"] == TRACKER), 2)
 
 
-def evaluate_run(ev: Path, nms_expected: float, rois, acfg, ignore: set[str]) -> dict:
+def evaluate_run(ev: Path, nms_expected: float, rois, acfg, ignore: set[str], expect_sha: str = w7.WEIGHTS) -> dict:
+    """expect_sha: weights phai khop inputs.json (mac dinh v1 s20261030; W10 truyen SHA cua mo hinh -hn)."""
     import evaluate_alerts as ea
     import w5_track_metrics as tm
-    vids, inp = ea.load_evidence(ev, TRACKER, w7.WEIGHTS)
+    vids, inp = ea.load_evidence(ev, TRACKER, expect_sha)
     if abs(inp["detector"]["nms_iou"] - nms_expected) > 1e-9:
         raise ValueError(f"{ev}: NMS IoU {inp['detector']['nms_iou']} != ky vong {nms_expected}")
     per, preds = [], {}

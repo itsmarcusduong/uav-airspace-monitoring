@@ -1,0 +1,12 @@
+{
+  "model": "e1-yolo-v1",
+  "experiment": "yolo11n_640_s20261030",
+  "seed": 20261030,
+  "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+  "kaggle_kernel": "minhquangdng/e1-w5-run13",
+  "rule": "ADR-0011 muc 4; docs/w10/hn_experiment.md muc 3",
+  "choose_hn": false,
+  "decision_file": "results/W10/hn/hn_decision.json",
+  "decision_sha256": "eb2b4489e75a69be2ef1433babb4a2653a0b9ffaffbad7e04b64c281c6e7022c",
+  "note": "chon chi dua tren val (ADR-0003, ADR-0011 muc 4); test chua mo khi ghi tep nay"
+}
