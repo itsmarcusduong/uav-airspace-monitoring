@@ -78,6 +78,9 @@ def errors_for_video(v: dict) -> list[dict]:
         preds.sort(key=lambda p: -p[1])
         matched: set[int] = set()
         for cls, conf, pred_box in preds:
+            overlaps = [(wm.iou(pred_box, gt_box), j) for j, (_, gt_box) in enumerate(gt)]
+            nearest_iou, nearest_index = max(overlaps, default=(None, None))
+            nearest_was_matched = nearest_index in matched if nearest_index is not None else False
             best_iou, best_index = 0.0, None
             for j, (gt_cls, gt_box) in enumerate(gt):
                 if j in matched:
@@ -101,8 +104,26 @@ def errors_for_video(v: dict) -> list[dict]:
                     "confidence_bin": confidence_bin(conf),
                     "predicted_box_size": wm.size_of(pred_box),
                     "gt_iou": best_iou if best_index is not None else None,
+                    "max_gt_iou": round(nearest_iou, 4) if nearest_iou is not None else None,
+                    "nearest_gt_class": wm.CLASSES[gt[nearest_index][0]] if nearest_index is not None else None,
+                    "nearest_gt_already_matched": nearest_was_matched,
                 })
     return out
+
+
+def unmatched_drone_category(error: dict) -> str:
+    if error["max_gt_iou"] is None:
+        return "no_gt_box_in_frame"
+    overlap = error["max_gt_iou"]
+    nearest = error["nearest_gt_class"]
+    if nearest == "Airplane" and overlap >= 0.5 and error["nearest_gt_already_matched"]:
+        return "duplicate_over_matched_airplane"
+    rounded = round(overlap, 2)
+    if nearest == "Drone" and 0.39 <= rounded <= 0.48:
+        return "drone_localization_iou_0.39_to_0.48"
+    if nearest == "Drone" and overlap < 0.3:
+        return "drone_localization_iou_below_0.3"
+    return "other_unmatched_gt"
 
 
 def aggregate_errors(errors: list[dict]) -> dict:
@@ -122,6 +143,14 @@ def aggregate_errors(errors: list[dict]) -> dict:
         "by_video": rows(by_video, ("target", "source", "video_id")),
         "by_predicted_box_size": rows(by_size, ("target", "source", "size")),
         "by_confidence": rows(by_conf, ("target", "source", "confidence")),
+        "unmatched_drone_reasons": rows(
+            Counter(
+                (unmatched_drone_category(e),)
+                for e in errors
+                if e["target"] == "Drone" and e["source"] == "nen"
+            ),
+            ("reason",),
+        ),
         "records": errors,
     }
 
@@ -215,12 +244,23 @@ def main() -> int:
                 "val": round(v, 6), "test": round(t, 6),
                 "delta_test_minus_val": round(t - v, 6),
             }
+    w9_reported_precision = json.loads(
+        (ROOT / "results/W09/benchmark/benchmark_summary.json").read_text(encoding="utf-8")
+    )["accuracy"]["C0"]["drone_precision"]
+    comparison["Drone"]["P"]["w9_reported_excluding_40_label_error_images"] = round(
+        w9_reported_precision, 6
+    )
+    comparison["Drone"]["P"]["test_minus_w9_reported"] = round(
+        comparison["Drone"]["P"]["test"] - w9_reported_precision, 6
+    )
     summary = {
         "scope": "post-hoc; no model, threshold, or alert rule selection",
         "evidence": {
             "test": "results/W10/kaggle_run_24/w10_test",
             "val_detections_tracks": "results/W09/kaggle_run_18/w9_C0_rep1",
             "val_ground_truth": "results/W08/kaggle_run_17/w8_run17/gt",
+            "val_reported_metrics": "results/W09/benchmark/benchmark_summary.json",
+            "val_label_error_exclusion": "results/W06/val_negative_frames/manual_review_classification.csv (40 images; not excluded from the current val recalculation)",
             "confusion_matching": "scripts/experiments/w7_postproc.py::det_metrics",
             "metric_implementation": "scripts/experiments/w10_test_metrics.py",
             "confidence": wm.CONF_OP,

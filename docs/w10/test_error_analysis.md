@@ -23,14 +23,25 @@ AP và P/R là hai đường inference riêng theo giao thức: AP từ `ap_pred
 
 ### 1.1 Vì sao precision Drone là 0,832
 
-Ở ngưỡng vận hành có 312 TP và 63 FP Drone, tức `312 / (312 + 63) = 0,832`. Theo matching hình học, không xét lớp, của confusion W7, 63 lỗi này gồm:
+Ở ngưỡng vận hành có 312 TP và 63 FP Drone, tức `312 / (312 + 63) = 0,832`. Trong confusion W7, `nen→Drone` nghĩa là dự đoán **không ghép được với GT nào ở IoU ≥ 0,5**; không có nghĩa frame không có hộp GT. Script tính thêm IoU lớn nhất của mỗi dự đoán với mọi GT trong frame, kể cả GT đã được dự đoán trước đó:
 
-| Nguồn theo GT | Bị dự đoán là Drone | Video tập trung | Cỡ hộp dự đoán | Confidence dự đoán |
+| Nguồn trong confusion W7 | Số FP Drone | Video tập trung | Cỡ hộp dự đoán | Confidence dự đoán |
 |---|---:|---|---|---|
-| Hộp GT Airplane | 22 | `V_AIRPLANE_020`: 12; `V_AIRPLANE_035`: 6; `V_AIRPLANE_040`: 4 | 21 medium, 1 small | 21 ở `[0,25; 0,50)`, 1 ở `[0,50; 0,75)` |
-| Không có hộp GT ở frame đó (`nen`) | 41 | `V_DRONE_054`: 7; `V_DRONE_035`: 6; `V_DRONE_050`: 6; `V_AIRPLANE_035`: 5; `V_AIRPLANE_020`: 4; các video còn lại: 13 | 22 small, 19 medium | 26 ở `[0,25; 0,50)`, 12 ở `[0,50; 0,75)`, 3 ở `[0,75; 1,00]` |
+| `Airplane→Drone` | 22 | `V_AIRPLANE_020`: 12; `V_AIRPLANE_035`: 6; `V_AIRPLANE_040`: 4 | 21 medium, 1 small | 21 ở `[0,25; 0,50)`, 1 ở `[0,50; 0,75)` |
+| `nen→Drone` (không ghép GT ở IoU ≥0,5) | 41 | `V_DRONE_054`: 7; `V_DRONE_035`: 6; `V_DRONE_050`: 6; `V_AIRPLANE_035`: 5; `V_AIRPLANE_020`: 4; các video còn lại: 13 | 22 small, 19 medium | 26 ở `[0,25; 0,50)`, 12 ở `[0,50; 0,75)`, 3 ở `[0,75; 1,00]` |
 
-Như vậy lỗi nhầm Airplane chiếm 22/63 FP; lỗi tại frame không có hộp GT chiếm 41/63. “Không có hộp GT” không đồng nghĩa chắc chắn là nền trống: dữ liệu chỉ lưu nhãn/hộp, không xác định vật thể chưa gán nhãn hay thành phần cảnh. Tỷ lệ Drone không có GT và các nhóm cỡ hộp ở bảng tính theo **hộp dự đoán**, không phải diện tích hộp GT.
+Phân rã IoU lớn nhất của 41 dự đoán `nen→Drone`:
+
+| Trường hợp | Số |
+|---|---:|
+| Frame thật sự không có hộp GT | 12 |
+| GT Drone gần nhất có IoU 0,39–0,48 (lỗi định vị/kích thước, dưới ngưỡng ghép 0,5) | 14 |
+| GT Drone gần nhất có IoU < 0,3 | 6 |
+| GT Airplane có IoU 0,76–0,89 nhưng đã được một dự đoán Airplane ghép trước (hộp trùng khác lớp) | 9 |
+
+Vì vậy, có **31/63** FP Drone liên quan đến Airplane: 22 `Airplane→Drone` trong confusion cộng 9 hộp Drone trùng lên một GT Airplane đã được ghép. 9 hộp này phù hợp với việc NMS V2 chỉ lọc trong cùng lớp. 14 trường hợp IoU 0,39–0,48 là lỗi định vị gần ngưỡng, không phải 14 vật thể không phải Drone bị nhận nhầm. Chỉ 12/63 là ở frame không có hộp GT. Các nhóm và IoU từng dòng được xuất trong `confusion_errors_test.unmatched_drone_reasons` và `confusion_errors_test.records` của JSON do script sinh.
+
+Các lỗi tại frame không có hộp GT không đồng nghĩa chắc chắn là nền trống: dữ liệu chỉ lưu nhãn/hộp, không xác định vật thể chưa gán nhãn hay thành phần cảnh. Tỷ lệ Drone không ghép GT và các nhóm cỡ hộp ở bảng tính theo **hộp dự đoán**, không phải diện tích hộp GT.
 
 ### 1.2 Bird và cỡ vật thể
 
@@ -59,6 +70,8 @@ So với val, test có recall theo track cao hơn nhưng IDSW/1.000 frame cao h�
 
 So sánh dùng C0 cùng weights SHA-256 `a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a`, cùng `conf=0,25`, IoU 0,5, stride-10 và cùng metric implementation. W9 không lưu GT trong bundle rep1; script dùng GT W8 cho đúng 38 video val. Đã xác nhận danh sách video, lớp, số frame, FPS, chiều rộng và chiều cao khớp hoàn toàn với `results/W09/kaggle_run_18/w9_C0_rep1/meta.csv`. Đây là P/R/F1 ở operating point; không so AP vì W9 C0 chỉ lưu detection `conf=0,1`, không lưu tập candidate `conf=0,001` để tái lập AP.
 
+Precision Drone 0,867 trong phép tính hiện tại **không loại 40 ảnh val lỗi nhãn**. Số W9 C0 chính thức là 0,8962 (`results/W09/benchmark/benchmark_summary.json`), tính sau khi bỏ 40 ảnh trong `results/W06/val_negative_frames/manual_review_classification.csv`. Recall Drone không đổi (0,8718) vì các ảnh bị loại không có GT Drone. Do đó precision test 0,832 giảm **3,5 điểm phần trăm** so với phép tính val hiện tại, hoặc **6,4 điểm phần trăm** nếu so với số precision W9 đã báo chính thức.
+
 | Lớp | Precision val → test (Δ điểm %) | Recall val → test (Δ điểm %) | F1 val → test (Δ điểm %) |
 |---|---:|---:|---:|
 | Airplane | 0,809 → 0,821 (+1,3) | 0,702 → 0,801 (+9,9) | 0,752 → 0,811 (+5,9) |
@@ -85,8 +98,11 @@ Tập không Drone trong test chỉ có 3,66 phút (0,0611 giờ). Cả hai lu�
 
 ## 5. Hướng đánh giá tiếp theo (không tối ưu trên test)
 
-1. **Giảm nhầm Airplane/nen thành Drone:** trong W11–W12, xác định trước một tập validation âm tính theo video, không trùng test; so sánh baseline với một biến thể huấn luyện hard-negative chỉ dùng train. Chỉ xem xét biến thể nếu false Drone/giờ trên validation âm tính giảm ≥30% và recall Drone không giảm quá 0,02; giữ nguyên test và báo đây là phép thử mới, không phải điều chỉnh theo test.
-2. **Kiểm tra lỗi Bird:** lập danh sách frame có FP Bird từ validation, phân loại thủ công bằng giao thức đóng băng (vật đã nhãn, vật chưa nhãn, nền/artefact, nhầm lớp); nếu thiếu nhãn thì sửa dữ liệu train/val theo quy trình độc lập rồi đánh giá lại validation. Không dùng 63 frame test để bổ sung train.
-3. **Giảm phân mảnh tracking:** benchmark cấu hình tracker hiện tại và tối đa một phương án đã định nghĩa trước trên validation; tiêu chí chọn là giảm IDSW/1.000 frame GT ≥20% mà track recall không giảm quá 0,02. Chỉ đưa kết quả sang W11/W12 nếu đạt, không dùng các video test có fragment cao để dò tham số.
+Hard negative đã được thử trong W10 (#175): số frame Drone sai trên `neg_eval` giảm từ 12.001 xuống 152 (98,7%), nhưng recall Drone val giảm từ 0,8718 xuống 0,8408 (−0,031), vượt mức giảm tối đa 0,02 của ADR-0011 mục 4. Biến thể `-hn` vì vậy bị loại; mô hình được giữ là v1. Không lặp lại thí nghiệm này như một đề xuất mới.
+
+1. **W12 (a) NMS không xét lớp:** so sánh V1 với NMS cùng lớp hiện tại trên validation đã khóa; báo confusion Airplane→Drone, các chỉ số P/R/F1 từng lớp và R0/R1. Đặt trước ngưỡng và tiêu chí trước khi chạy; không chọn theo test. Giả thuyết là giảm các hộp chồng khác lớp đã thấy trong phân tích hậu nghiệm.
+2. **W12 (b) ngưỡng Drone riêng cho `-hn`:** chỉ như một thí nghiệm, không thay đổi quyết định giữ v1. Chọn ngưỡng riêng trên val để recall Drone đạt ít nhất `recall_v1 − 0,02`; đóng băng ngưỡng rồi mới đo false Drone frames và cảnh báo sai trên `neg_eval`. Không chọn ngưỡng theo test.
+3. **Kiểm tra lỗi Bird:** lập danh sách frame có FP Bird từ validation, phân loại thủ công bằng giao thức đóng băng (vật đã nhãn, vật chưa nhãn, nền/artefact, nhầm lớp); nếu thiếu nhãn thì sửa dữ liệu train/val theo quy trình độc lập rồi đánh giá lại validation. Không dùng 63 frame test để bổ sung train.
+4. **Giảm phân mảnh tracking:** benchmark cấu hình tracker hiện tại và tối đa một phương án đã định nghĩa trước trên validation; tiêu chí chọn là giảm IDSW/1.000 frame GT ≥20% mà track recall không giảm quá 0,02. Chỉ đưa kết quả sang W11/W12 nếu đạt, không dùng các video test có fragment cao để dò tham số.
 
 Các đề xuất trên là giả thuyết, không phải kết luận nhân quả. Test giữ nguyên kết quả và chỉ phục vụ báo cáo cuối.
