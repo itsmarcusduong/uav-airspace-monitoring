@@ -1,0 +1,541 @@
+{
+  "tag": "w10_hn_s20261030_val",
+  "config": "C0",
+  "rep": 1,
+  "frames": 11821,
+  "wall_seconds": 133.876,
+  "fps_wall": 88.298,
+  "fps_excl_warmup": 89.65,
+  "latency_ms": {
+    "frames_measured": 11791,
+    "decode": {
+      "p50": 0.387,
+      "p95": 0.538,
+      "mean": 0.426
+    },
+    "detect": {
+      "p50": 9.917,
+      "p95": 11.002,
+      "mean": 10.018
+    },
+    "track": {
+      "p50": 0.535,
+      "p95": 0.69,
+      "mean": 0.531
+    },
+    "alert": {
+      "p50": 0.03,
+      "p95": 0.047,
+      "mean": 0.031
+    },
+    "persist": {
+      "p50": 0.065,
+      "p95": 0.093,
+      "mean": 0.084
+    },
+    "total": {
+      "p50": 10.963,
+      "p95": 12.268,
+      "mean": 11.09
+    }
+  },
+  "gpu_peak_mb": 69.5,
+  "memory_samples": [
+    {
+      "minute": 0.1,
+      "rss_mb": 1456.8,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.15,
+      "rss_mb": 1458.7,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.21,
+      "rss_mb": 1459.1,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.27,
+      "rss_mb": 1459.3,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.33,
+      "rss_mb": 1459.6,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.39,
+      "rss_mb": 1460.1,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.44,
+      "rss_mb": 1460.8,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.5,
+      "rss_mb": 1460.9,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.56,
+      "rss_mb": 1461.0,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.62,
+      "rss_mb": 1461.2,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.68,
+      "rss_mb": 1461.3,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.74,
+      "rss_mb": 1461.5,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.8,
+      "rss_mb": 1461.5,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.85,
+      "rss_mb": 1461.6,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.91,
+      "rss_mb": 1461.7,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 0.97,
+      "rss_mb": 1461.7,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.02,
+      "rss_mb": 1461.8,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.08,
+      "rss_mb": 1461.9,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.14,
+      "rss_mb": 1462.0,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.2,
+      "rss_mb": 1462.1,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.26,
+      "rss_mb": 1462.2,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.31,
+      "rss_mb": 1462.6,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.37,
+      "rss_mb": 1462.7,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.43,
+      "rss_mb": 1462.9,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.49,
+      "rss_mb": 1462.9,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.54,
+      "rss_mb": 1463.0,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.6,
+      "rss_mb": 1463.2,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.66,
+      "rss_mb": 1463.3,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.72,
+      "rss_mb": 1463.4,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.77,
+      "rss_mb": 1463.4,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.83,
+      "rss_mb": 1463.5,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.88,
+      "rss_mb": 1463.7,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 1.94,
+      "rss_mb": 1463.9,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 2.0,
+      "rss_mb": 1463.9,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 2.06,
+      "rss_mb": 1464.0,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 2.11,
+      "rss_mb": 1464.1,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 2.17,
+      "rss_mb": 1464.1,
+      "gpu_alloc_mb": 42.0
+    },
+    {
+      "minute": 2.23,
+      "rss_mb": 1464.2,
+      "gpu_alloc_mb": 42.0
+    }
+  ],
+  "per_video": [
+    {
+      "video_id": "V_AIRPLANE_005",
+      "frames": 328,
+      "events": 0,
+      "seconds": 5.7184,
+      "fps": 57.36,
+      "lat_rows": 328
+    },
+    {
+      "video_id": "V_AIRPLANE_007",
+      "frames": 300,
+      "events": 0,
+      "seconds": 3.3257,
+      "fps": 90.21,
+      "lat_rows": 300
+    },
+    {
+      "video_id": "V_AIRPLANE_009",
+      "frames": 325,
+      "events": 0,
+      "seconds": 3.7504,
+      "fps": 86.66,
+      "lat_rows": 325
+    },
+    {
+      "video_id": "V_AIRPLANE_027",
+      "frames": 321,
+      "events": 0,
+      "seconds": 3.1746,
+      "fps": 101.12,
+      "lat_rows": 321
+    },
+    {
+      "video_id": "V_AIRPLANE_030",
+      "frames": 320,
+      "events": 0,
+      "seconds": 3.5915,
+      "fps": 89.1,
+      "lat_rows": 320
+    },
+    {
+      "video_id": "V_AIRPLANE_037",
+      "frames": 312,
+      "events": 1,
+      "seconds": 3.5102,
+      "fps": 88.88,
+      "lat_rows": 312
+    },
+    {
+      "video_id": "V_AIRPLANE_047",
+      "frames": 328,
+      "events": 0,
+      "seconds": 3.5605,
+      "fps": 92.12,
+      "lat_rows": 328
+    },
+    {
+      "video_id": "V_AIRPLANE_048",
+      "frames": 303,
+      "events": 0,
+      "seconds": 3.394,
+      "fps": 89.28,
+      "lat_rows": 303
+    },
+    {
+      "video_id": "V_AIRPLANE_052",
+      "frames": 314,
+      "events": 0,
+      "seconds": 3.5608,
+      "fps": 88.18,
+      "lat_rows": 314
+    },
+    {
+      "video_id": "V_BIRD_025",
+      "frames": 319,
+      "events": 0,
+      "seconds": 3.6441,
+      "fps": 87.54,
+      "lat_rows": 319
+    },
+    {
+      "video_id": "V_BIRD_037",
+      "frames": 326,
+      "events": 0,
+      "seconds": 3.5964,
+      "fps": 90.65,
+      "lat_rows": 326
+    },
+    {
+      "video_id": "V_BIRD_041",
+      "frames": 305,
+      "events": 0,
+      "seconds": 3.4964,
+      "fps": 87.23,
+      "lat_rows": 305
+    },
+    {
+      "video_id": "V_DRONE_004",
+      "frames": 303,
+      "events": 1,
+      "seconds": 3.3943,
+      "fps": 89.27,
+      "lat_rows": 303
+    },
+    {
+      "video_id": "V_DRONE_010",
+      "frames": 301,
+      "events": 1,
+      "seconds": 3.3597,
+      "fps": 89.59,
+      "lat_rows": 301
+    },
+    {
+      "video_id": "V_DRONE_011",
+      "frames": 302,
+      "events": 1,
+      "seconds": 3.4409,
+      "fps": 87.77,
+      "lat_rows": 302
+    },
+    {
+      "video_id": "V_DRONE_018",
+      "frames": 302,
+      "events": 2,
+      "seconds": 3.2966,
+      "fps": 91.61,
+      "lat_rows": 302
+    },
+    {
+      "video_id": "V_DRONE_023",
+      "frames": 301,
+      "events": 1,
+      "seconds": 3.431,
+      "fps": 87.73,
+      "lat_rows": 301
+    },
+    {
+      "video_id": "V_DRONE_025",
+      "frames": 305,
+      "events": 2,
+      "seconds": 3.5158,
+      "fps": 86.75,
+      "lat_rows": 305
+    },
+    {
+      "video_id": "V_DRONE_029",
+      "frames": 301,
+      "events": 1,
+      "seconds": 3.3271,
+      "fps": 90.47,
+      "lat_rows": 301
+    },
+    {
+      "video_id": "V_DRONE_032",
+      "frames": 314,
+      "events": 1,
+      "seconds": 3.538,
+      "fps": 88.75,
+      "lat_rows": 314
+    },
+    {
+      "video_id": "V_DRONE_044",
+      "frames": 312,
+      "events": 1,
+      "seconds": 3.5286,
+      "fps": 88.42,
+      "lat_rows": 312
+    },
+    {
+      "video_id": "V_DRONE_049",
+      "frames": 307,
+      "events": 1,
+      "seconds": 3.4717,
+      "fps": 88.43,
+      "lat_rows": 307
+    },
+    {
+      "video_id": "V_DRONE_060",
+      "frames": 308,
+      "events": 2,
+      "seconds": 3.5009,
+      "fps": 87.98,
+      "lat_rows": 308
+    },
+    {
+      "video_id": "V_DRONE_077",
+      "frames": 316,
+      "events": 2,
+      "seconds": 3.513,
+      "fps": 89.95,
+      "lat_rows": 316
+    },
+    {
+      "video_id": "V_DRONE_078",
+      "frames": 300,
+      "events": 2,
+      "seconds": 3.2741,
+      "fps": 91.63,
+      "lat_rows": 300
+    },
+    {
+      "video_id": "V_DRONE_080",
+      "frames": 300,
+      "events": 2,
+      "seconds": 3.3271,
+      "fps": 90.17,
+      "lat_rows": 300
+    },
+    {
+      "video_id": "V_DRONE_088",
+      "frames": 316,
+      "events": 1,
+      "seconds": 3.5757,
+      "fps": 88.37,
+      "lat_rows": 316
+    },
+    {
+      "video_id": "V_DRONE_095",
+      "frames": 312,
+      "events": 1,
+      "seconds": 3.4003,
+      "fps": 91.76,
+      "lat_rows": 312
+    },
+    {
+      "video_id": "V_DRONE_096",
+      "frames": 325,
+      "events": 1,
+      "seconds": 3.6198,
+      "fps": 89.78,
+      "lat_rows": 325
+    },
+    {
+      "video_id": "V_HELICOPTER_005",
+      "frames": 311,
+      "events": 0,
+      "seconds": 3.4145,
+      "fps": 91.08,
+      "lat_rows": 311
+    },
+    {
+      "video_id": "V_HELICOPTER_010",
+      "frames": 303,
+      "events": 0,
+      "seconds": 3.1028,
+      "fps": 97.65,
+      "lat_rows": 303
+    },
+    {
+      "video_id": "V_HELICOPTER_011",
+      "frames": 309,
+      "events": 0,
+      "seconds": 3.4638,
+      "fps": 89.21,
+      "lat_rows": 309
+    },
+    {
+      "video_id": "V_HELICOPTER_012",
+      "frames": 314,
+      "events": 0,
+      "seconds": 3.5481,
+      "fps": 88.5,
+      "lat_rows": 314
+    },
+    {
+      "video_id": "V_HELICOPTER_031",
+      "frames": 304,
+      "events": 0,
+      "seconds": 3.3084,
+      "fps": 91.89,
+      "lat_rows": 304
+    },
+    {
+      "video_id": "V_HELICOPTER_039",
+      "frames": 308,
+      "events": 0,
+      "seconds": 3.4181,
+      "fps": 90.11,
+      "lat_rows": 308
+    },
+    {
+      "video_id": "V_HELICOPTER_041",
+      "frames": 312,
+      "events": 0,
+      "seconds": 3.5198,
+      "fps": 88.64,
+      "lat_rows": 312
+    },
+    {
+      "video_id": "V_HELICOPTER_053",
+      "frames": 322,
+      "events": 0,
+      "seconds": 3.5098,
+      "fps": 91.74,
+      "lat_rows": 322
+    },
+    {
+      "video_id": "V_HELICOPTER_056",
+      "frames": 312,
+      "events": 0,
+      "seconds": 3.4601,
+      "fps": 90.17,
+      "lat_rows": 312
+    }
+  ]
+}

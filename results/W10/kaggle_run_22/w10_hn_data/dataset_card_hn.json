@@ -1,0 +1,137 @@
+{
+  "source": "wikimedia_commons",
+  "split": "neg_train",
+  "stride": 10,
+  "clips": 15,
+  "frames_added": 2413,
+  "minutes": 13.38,
+  "manifests": [
+    "neg_commons_v1.csv",
+    "neg_commons_v2.csv"
+  ],
+  "train_images_before": 5667,
+  "train_images_after": 8080,
+  "val_list_sha256": "e9bdc99820269f9cfb56b6fd051d6384c58165f7923eb3b9cf58e8faedcc3818",
+  "per_clip": [
+    {
+      "title": "File:2022-06-03 LJUBLJANA Doma zanimivi oblaki 2.webm",
+      "key": "1ed51b1cf5b39840",
+      "manifest": "neg_commons_v1.csv",
+      "sha256": "e21ea25cef455cf4a3971ca7fea4f60715dcad23d244ca71cc7c3c4af4098c5e",
+      "frames_video": 657,
+      "frames_added": 66
+    },
+    {
+      "title": "File:2022-06-03 LJUBLJANA Doma zanimivi oblaki.webm",
+      "key": "4838af3ccac4148b",
+      "manifest": "neg_commons_v1.csv",
+      "sha256": "7af78dd0a6a66a51ffae506cf70940de8150a9e64a4b020bae89850a5748112a",
+      "frames_video": 818,
+      "frames_added": 82
+    },
+    {
+      "title": "File:Cumulonimbus Lightning 2017-08-29 seen from Rende, Italy.webm",
+      "key": "44d8d91a99e0ec17",
+      "manifest": "neg_commons_v1.csv",
+      "sha256": "002f3a6388cb71a1c17e137857197a4ce58ae5ef550adec56e9d286d9211b5fc",
+      "frames_video": 1877,
+      "frames_added": 188
+    },
+    {
+      "title": "File:EZY G-EZII on EZY3245 landing at LJU from STN.webm",
+      "key": "46328a418393709c",
+      "manifest": "neg_commons_v1.csv",
+      "sha256": "34092f29bd9c4303865a99425de442f409e70ee0e49e6594114c34ab58bcae2b",
+      "frames_video": 1348,
+      "frames_added": 135
+    },
+    {
+      "title": "File:Glider Budapest.webm",
+      "key": "27b7bef06bd3f028",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "dcde1fc7b2bb2013fc467b817fbd45722694933849a1fcdf6e495bb030bdbfc6",
+      "frames_video": 331,
+      "frames_added": 34
+    },
+    {
+      "title": "File:Intervention d'un hélicoptère bombardier d'eau, feu de forêt, Nantua et Les Neyrolles, 8 juillet 2026 en fin de journée.webm",
+      "key": "21d9c603f27554b2",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "6dd930a5c045a3bf79fbed726a32b079e06b93ed9dab8a4d9bc92fde47aa3481",
+      "frames_video": 924,
+      "frames_added": 93
+    },
+    {
+      "title": "File:LightningStrike240FPS.webm",
+      "key": "53083876b77e9fc5",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "cfc9677fdeebdb20c19144fe5b581924f9d887dd811946764c56f9e759887391",
+      "frames_video": 338,
+      "frames_added": 34
+    },
+    {
+      "title": "File:Lightningblackout1.webm",
+      "key": "4f6db25482aac544",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "a139990fcf99ef8b713b8cdf26fd69b43e6478e131e85f6bbc0010f01ac8a376",
+      "frames_video": 451,
+      "frames_added": 46
+    },
+    {
+      "title": "File:Lightningstorm01.webm",
+      "key": "1c0aa984bcd275d2",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "10379e9523a016d1c968e13a94ea69e1ae68bc600e46f6cab90d558e347a475c",
+      "frames_video": 5967,
+      "frames_added": 597
+    },
+    {
+      "title": "File:Nedelja 21-08-2022 oblaki (s podstrešja) 2.webm",
+      "key": "f9c3239ab8a5e024",
+      "manifest": "neg_commons_v1.csv",
+      "sha256": "c9534174a5d51d0040b8c8dc22c9f7b8f6fe4cc46adff4fe8edb3bd7844c3589",
+      "frames_video": 4306,
+      "frames_added": 431
+    },
+    {
+      "title": "File:Nedelja 21-08-2022 oblaki (s podstrešja).webm",
+      "key": "7a617de08e072e7a",
+      "manifest": "neg_commons_v1.csv",
+      "sha256": "e0ac1db356aa70b262918c566f05b7c90dfd9e342ca6d309f81d5ea71b6f2364",
+      "frames_video": 4306,
+      "frames_added": 431
+    },
+    {
+      "title": "File:RoulettesFly-by2023.webm",
+      "key": "4c1213d5f84ead07",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "07f1ef579f5a56e48418537fb5dd86c1b27e05f3e6e0f573aa8d1254fc99f446",
+      "frames_video": 500,
+      "frames_added": 50
+    },
+    {
+      "title": "File:Sky Lightning Phenomenon.webm",
+      "key": "046660f4a84f6c9c",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "83de0fbc047868174cead484024eaacac5ea3302435327caa778ae226b77c8d8",
+      "frames_video": 420,
+      "frames_added": 42
+    },
+    {
+      "title": "File:Thundersnow in Kaifeng.webm",
+      "key": "0636d9095f6bb840",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "b6da21a9e3eeb9cce723e4906c1c97b0086d55fc22543cd4782be32dc58087f8",
+      "frames_video": 1390,
+      "frames_added": 139
+    },
+    {
+      "title": "File:VID 20170903 111721.webm",
+      "key": "134d11fcddf1d141",
+      "manifest": "neg_commons_v2.csv",
+      "sha256": "fb9d0014074877212e9a566caeedfb99c73e5648bce36c347169e5d1a4b39ee3",
+      "frames_video": 442,
+      "frames_added": 45
+    }
+  ]
+}

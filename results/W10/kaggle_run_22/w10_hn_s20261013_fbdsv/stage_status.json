@@ -1,0 +1,29 @@
+{
+  "normalize": {
+    "status": "OK",
+    "clips": 483,
+    "seconds": 281.1,
+    "seconds_by_step": {
+      "index": 0.5,
+      "copy": 72.6,
+      "sha": 14.5,
+      "ffmpeg": 528.3,
+      "probe": 505.1
+    },
+    "source_sizes": [
+      "1280x720@25.0"
+    ]
+  },
+  "measure": {
+    "status": "OK",
+    "clips": 483,
+    "seconds": 359.4,
+    "frames": 34438
+  },
+  "summary": {
+    "status": "OK",
+    "minutes": 19.13,
+    "r1_false": 1,
+    "r0_false": 5
+  }
+}

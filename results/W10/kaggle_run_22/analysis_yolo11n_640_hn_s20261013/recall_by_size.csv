@@ -1,0 +1,14 @@
+class,size,gt,tp,recall
+ALL,large,113,101,0.8938
+ALL,medium,574,413,0.7195
+ALL,small,475,403,0.8484
+Airplane,large,34,22,0.6471
+Airplane,medium,174,62,0.3563
+Airplane,small,81,68,0.8395
+Bird,medium,2,1,0.5
+Bird,small,71,71,1.0
+Drone,medium,252,217,0.8611
+Drone,small,263,224,0.8517
+Helicopter,large,79,79,1.0
+Helicopter,medium,146,133,0.911
+Helicopter,small,60,40,0.6667

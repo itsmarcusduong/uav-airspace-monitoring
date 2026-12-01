@@ -1,0 +1,50 @@
+{
+  "env": {
+    "status": "OK",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "commit": "9bceaa712ed720c587c39cc82a17f211679f7a91",
+    "config_file": "yolo11n_640_hn.yaml",
+    "config_sha256": "5b06f829ce557af3ea67c0915ecbef5d8968ecc0a111359f7a2d130e85c843e3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "ultralytics": "8.4.183",
+    "nvidia_smi": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04"
+  },
+  "data": {
+    "status": "OK",
+    "data_yaml": "/kaggle/working/data_runtime.yaml",
+    "dataset_version": "e1-yolo-v1-hn",
+    "fingerprint": "d0ac7e230b385132c4bbec90eb5af2c5740a478fec6c79aeb245acca032c27de",
+    "images": 6869,
+    "train_images": 8080,
+    "val_images": 1202
+  },
+  "train": {
+    "status": "OK",
+    "train_dir": "/kaggle/working/runs/yolo11n_640_hn_s20261030"
+  },
+  "val": {
+    "status": "OK"
+  },
+  "metrics": {
+    "status": "OK",
+    "map50": 0.80344,
+    "map50_95": 0.35985
+  },
+  "artefacts": {
+    "status": "OK",
+    "files": 17
+  },
+  "weights": {
+    "status": "OK",
+    "best.pt": "5c8ffcc6386f",
+    "last.pt": "df3bffaad9e4"
+  },
+  "bundle": {
+    "status": "OK",
+    "zip": "train_yolo11n_640_hn_s20261030.zip",
+    "sha256": "dd6c7b12a4d3fbfbf56d03afaa998610e552113be84c974b512b7264e8b627bc"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "best.pt": {
+    "sha256": "5c8ffcc6386f94e0867f5d6361b2c271c73783f1ee18ee09505eb48e649b20f6",
+    "bytes": 5494682,
+    "kaggle_path": "/kaggle/working/runs/yolo11n_640_hn_s20261030/weights/best.pt",
+    "drive_link": ""
+  },
+  "last.pt": {
+    "sha256": "df3bffaad9e45959a4df5d2ebe286ad0a69e6f440acb21aed0d47945bbe9d4be",
+    "bytes": 5494682,
+    "kaggle_path": "/kaggle/working/runs/yolo11n_640_hn_s20261030/weights/last.pt",
+    "drive_link": ""
+  }
+}

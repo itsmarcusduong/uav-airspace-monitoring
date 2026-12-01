@@ -1,0 +1,77 @@
+{
+  "rule": "ADR-0011 muc 4; docs/w10/hn_experiment.md muc 3",
+  "representative_seed": 20261029,
+  "conditions": {
+    "1_map_mean_drop_le_0.01": {
+      "v1": 0.34403,
+      "hn": 0.34347,
+      "pass": true
+    },
+    "2_drone_recall_drop_le_0.02": {
+      "v1": 0.8718,
+      "hn": 0.8408,
+      "pass": false
+    },
+    "3_r1_event_recall_not_lower": {
+      "v1": "23/23",
+      "hn": "23/23",
+      "pass": true
+    },
+    "4_neg_eval_drone_frames_reduction_ge_30pct": {
+      "v1": 12001,
+      "hn": 152,
+      "reduction": 0.9873,
+      "pass": true
+    }
+  },
+  "choose_hn": false,
+  "per_seed": {
+    "20261013": {
+      "map50_95": 0.33369,
+      "map50": 0.78912,
+      "drone_recall": 0.8311,
+      "drone_precision": 0.8327,
+      "r1_detected": 23,
+      "r1_events": 23,
+      "r1_false_nondrone": 1,
+      "track_recall_pooled": 0.8208,
+      "idsw_per_1000": 3.275,
+      "neg_frames": 68238,
+      "neg_drone_frames": 711
+    },
+    "20261029": {
+      "map50_95": 0.33687,
+      "map50": 0.79606,
+      "drone_recall": 0.8408,
+      "drone_precision": 0.8591,
+      "r1_detected": 23,
+      "r1_events": 23,
+      "r1_false_nondrone": 0,
+      "track_recall_pooled": 0.8397,
+      "idsw_per_1000": 3.361,
+      "neg_frames": 68238,
+      "neg_drone_frames": 152
+    },
+    "20261030": {
+      "map50_95": 0.35985,
+      "map50": 0.80344,
+      "drone_recall": 0.8485,
+      "drone_precision": 0.8004,
+      "r1_detected": 23,
+      "r1_events": 23,
+      "r1_false_nondrone": 1,
+      "track_recall_pooled": 0.8373,
+      "idsw_per_1000": 1.379,
+      "neg_frames": 68238,
+      "neg_drone_frames": 2025
+    }
+  },
+  "v1": {
+    "map_mean": 0.34403,
+    "drone_recall": 0.8718,
+    "r1_detected": 23,
+    "r1_events": 23,
+    "neg_frames": 68238,
+    "neg_drone_frames": 12001
+  }
+}

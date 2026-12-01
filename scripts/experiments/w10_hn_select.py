@@ -81,7 +81,8 @@ def main(argv=None) -> int:
     for s in SEEDS:
         exp = f"yolo11n_640_hn_s{s}"
         m = rj(next((a.run22 / f"train_{exp}").glob("*_val_metrics.json")))["overall"]
-        acc = bs.accuracy(a.run22 / f"w10_hn_s{s}_val", rois, acfg, ignore)
+        wsha = rj(a.run22 / f"w10_hn_s{s}_val" / "inputs.json")["weights_sha256"]     # weights -hn cua seed nay (khong phai v1)
+        acc = bs.accuracy(a.run22 / f"w10_hn_s{s}_val", rois, acfg, ignore, expect_sha=wsha)
         neg = neg_counts([a.run22 / f"w10_hn_s{s}_fbdsv", a.run22 / f"w10_hn_s{s}_commons"])
         per[s] = {"map50_95": m["map50_95"], "map50": m["map50"], **acc, "neg": neg}
     rep = sorted(SEEDS, key=lambda s: per[s]["map50_95"])[1]                   # seed trung vi (ADR-0007)
