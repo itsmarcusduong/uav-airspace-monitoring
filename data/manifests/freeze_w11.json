@@ -1,0 +1,40 @@
+{
+  "freeze": "w11",
+  "plan": "docs/w11/W11_PLAN.md muc A",
+  "model": {
+    "model": "e1-yolo-v1",
+    "experiment": "yolo11n_640_s20261030",
+    "seed": 20261030,
+    "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+    "kaggle_kernel": "minhquangdng/e1-w5-run13"
+  },
+  "detector": {
+    "config": "C0",
+    "runtime": "pytorch",
+    "quantize": null,
+    "conf": 0.1,
+    "nms_iou": 0.5,
+    "nms": "same_class (V2, ADR-0012)",
+    "imgsz": 640,
+    "batch": 1,
+    "conf_op": 0.25
+  },
+  "ultralytics": "8.4.183",
+  "files": {
+    "configs/tracker_bytetrack_e1.yaml": "380fb748c2e658b24b59cbd868f6fa20b80ea6b81c868ccf011578acaf7c9b7f",
+    "configs/roi_w6.yaml": "b8babbbcd19cb702190d970d16e6073bfc7bc020a0fde4270983db84ca2c6337",
+    "configs/alert_e1.yaml": "2d4cee9f0cc7e3bd63eb616dc426f2a149aedf3e49d8504df9c32f4eeff8d2c9",
+    "configs/yolo11n_640.yaml": "fe9493117114596988410a5580747892c52c4f26bc0e54c1d071e79be1ada2bb",
+    "scripts/pipeline/api.py": "4c713acca63c3280cf0115b9967154dad24679db9b9add66f225c93600c487a6",
+    "scripts/pipeline/build_bundle.py": "b500800bcc5262f57e1c48716acd14f8b43fa1f3a01fed7f0b9aad2681e52d4a",
+    "scripts/pipeline/e1pipe.py": "491580a3dea987096cc34e54c11f2e1ddd819e27c82899eabef70da7e53e6bdc",
+    "scripts/pipeline/e1store.py": "d4760a19952047fadec348f4fdbfb5a176879ab5cba80d45dde52d0f71be730d",
+    "scripts/pipeline/e2e_fixtures.py": "4db48911636a0b6615d2ef81c3e43f943b1f2d61ff0e13c5460d94a7c0cd11ae",
+    "scripts/pipeline/static/index.html": "aef8735f3e58d26e36ac2926f229c83122a90b3f789b99b70ab82c0d9074dd95",
+    "scripts/alert/alert_engine.py": "c181a5f4a8a8ba72a6f93a7c3691e00589bfdc6c8d1ba867c49236e050fdcc27",
+    "scripts/alert/evaluate_alerts.py": "eae30360a52bae9bc9e3cbfc931e74a7856ef032920f181440cfee902a0aa7c9",
+    "data/splits/video_split_v1.csv": "a7c68acd66dbd2cf2bfcf43819f2dcc0046c4f6c956c88ec2f4c1862f9bb383f",
+    "data/manifests/test_manifest_v1.csv": "091e03d674e10cca6528edc5e72eb1f9d3df7bfc2ded6d6d22100892f944d419",
+    "data/manifests/test_model_choice.json": "ae2518ed5fb586ebc70ef9b84d293d1a4a91cc7d7121e667abe73e3dbec0e853"
+  }
+}

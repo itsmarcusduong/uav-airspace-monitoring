@@ -39,6 +39,8 @@ JOBS = {
     "run23_airbirds": {"notebook": "w10_run23_airbirds.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
     "run23b_airbirds_diag": {"notebook": "w10_run23b_airbirds_diag.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
     "run24_test": {"notebook": "w10_run24_test.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run25_robust": {"notebook": "w11_run25_robust.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run26_bench": {"notebook": "w11_run26_bench.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
