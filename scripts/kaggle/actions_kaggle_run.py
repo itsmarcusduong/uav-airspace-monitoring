@@ -42,6 +42,7 @@ JOBS = {
     "run25_robust": {"notebook": "w11_run25_robust.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run26_bench": {"notebook": "w11_run26_bench.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run27_ood": {"notebook": "w11_run27_ood.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},   # du lieu OOD tai trong notebook (#188)
+    "run27_ood_local": {"notebook": "w11_run27_ood.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-antiuav300-test"], "gpu": True},  # G4
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
@@ -174,7 +175,7 @@ def main() -> int:
         if a.config not in ("v1", "v1+v2", "v2"):
             raise SystemExit("run21_neg_commons can --config v1 / v1+v2 / v2")
         vals["MANIFESTS"] = a.config
-    if a.job == "run27_ood" and a.config:                   # run 27b (W11_PLAN G3): chi nguon da chon, vd. "antiuav300"
+    if a.job in ("run27_ood", "run27_ood_local") and a.config:                   # run 27b (W11_PLAN G3): chi nguon da chon, vd. "antiuav300"
         if not set(a.config.split()) <= {"uavdb", "antiuav300"}:
             raise SystemExit("run27_ood --config: uavdb / antiuav300 (cach nhau bang dau cach)")
         vals["SOURCES"] = a.config

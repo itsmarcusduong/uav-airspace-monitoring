@@ -53,6 +53,50 @@ def digest(p: Path, algo: str = "sha256") -> str:
     return h.hexdigest()
 
 
+MANIFEST = "ANTIUAV300_SUBSET_MANIFEST.json"
+
+
+class DirArchive:
+    """Doc thu muc nhu ZipFile (namelist/read/open) - dung cho ban con Anti-UAV300 Quang tai tay roi dua len dataset Kaggle
+    (Kaggle tu giai nen zip khi tai len)."""
+
+    def __init__(self, root: Path):
+        self.root = Path(root)
+        self._names = sorted(p.relative_to(self.root).as_posix() for p in self.root.rglob("*") if p.is_file())
+
+    def namelist(self) -> list[str]:
+        return list(self._names)
+
+    def read(self, name: str) -> bytes:
+        return (self.root / name).read_bytes()
+
+    def open(self, name: str):
+        return (self.root / name).open("rb")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def open_archive(p: Path):
+    return DirArchive(p) if Path(p).is_dir() else zipfile.ZipFile(p)
+
+
+def verify_subset(root: Path) -> dict:
+    """Kiem ANTIUAV300_SUBSET_MANIFEST.json (scripts/dataset/antiuav_subset.py): moi tep dung SHA-256, khong thieu, khong thua."""
+    man = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+    want = {f["path"]: f["sha256"] for f in man["files"]}
+    have = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p.name != MANIFEST}
+    if have != set(want):
+        raise ValueError(f"ban con Anti-UAV300 lech manifest: thieu {sorted(set(want) - have)[:3]}, thua {sorted(have - set(want))[:3]}")
+    bad = [k for k, v in want.items() if digest(root / k) != v]
+    if bad:
+        raise ValueError(f"SHA-256 lech manifest: {bad[:3]}")
+    return man
+
+
 def inventory(z: zipfile.ZipFile) -> dict:
     """Tom tat noi dung zip (khong anh): so tep theo duoi va theo 3 cap thu muc dau, 40 ten mau."""
     names = [n for n in z.namelist() if not n.endswith("/")]
@@ -187,6 +231,12 @@ def acquire(src: str, a, work: Path) -> Path:
         return z
     if a.antiuav_zip:
         return a.antiuav_zip
+    if a.antiuav_dir:                                   # ban con tai tay (W11_PLAN G4): kiem manifest truoc khi dung
+        hits = sorted(Path(a.antiuav_dir).rglob(MANIFEST))
+        if len(hits) != 1:
+            raise ValueError(f"can dung 1 {MANIFEST} trong {a.antiuav_dir}, thay {len(hits)}")
+        verify_subset(hits[0].parent)
+        return hits[0].parent
     z = work / "anti_uav300.zip"
     if not z.is_file():
         subprocess.run([sys.executable, "-m", "gdown", "--id", ANTIUAV_GDRIVE_ID, "-O", str(z)], check=True, timeout=3 * 3600)
@@ -198,12 +248,17 @@ def run_source(src: str, a, model, root: Path, work: Path, max_items: int) -> di
     import numpy as np
     t0 = time.time()
     zpath = acquire(src, a, work)
-    info = {"zip": zpath.name, "bytes": zpath.stat().st_size, "sha256": digest(zpath)}
+    if zpath.is_dir():
+        man = json.loads((zpath / MANIFEST).read_text(encoding="utf-8"))
+        info = {"subset_dir": zpath.name, "subset_files": len(man["files"]), "source_zip": man["source"]["name"],
+                "source_bytes": man["source"]["bytes"], "source_sha256": man["source"]["sha256"], "subset_manifest_sha256": digest(zpath / MANIFEST)}
+    else:
+        info = {"zip": zpath.name, "bytes": zpath.stat().st_size, "sha256": digest(zpath)}
     if src == "uavdb":
         info["md5"] = UAVDB_MD5
     d = root / src
     d.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(zpath) as z:
+    with open_archive(zpath) as z:
         (d / "inventory.json").write_text(json.dumps(inventory(z), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         items = plan_uavdb(z) if src == "uavdb" else plan_antiuav(z)
         if max_items:
@@ -255,6 +310,7 @@ def main() -> int:
     ap.add_argument("--sources", nargs="+", choices=["uavdb", "antiuav300"], default=["uavdb", "antiuav300"])
     ap.add_argument("--uavdb-zip", type=Path, default=None)
     ap.add_argument("--antiuav-zip", type=Path, default=None)
+    ap.add_argument("--antiuav-dir", type=Path, default=None, help="dataset Kaggle chua ban con test RGB + ANTIUAV300_SUBSET_MANIFEST.json")
     ap.add_argument("--max-items", type=int, default=0, help="chi de thu logic")
     ap.add_argument("--work", type=Path, default=Path("/tmp/e1_ood"), help="noi tai zip (khong nam trong Output)")
     ap.add_argument("--out", type=Path, default=Path("/kaggle/working"))
