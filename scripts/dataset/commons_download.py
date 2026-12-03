@@ -26,15 +26,38 @@ LOG = logging.getLogger("commons_download")
 FIELDS = ["key", "title", "split", "manifest", "sha1", "bytes", "license", "license_url", "artist", "page"]
 
 
-def run(manifests: list[Path], out: Path, download=npub.download) -> list[dict]:
-    rows = []
-    for split in ("neg_train", "neg_eval"):
-        try:
-            rows += [{**r, "_split": split} for r in npub.read_manifest(manifests, split)]
-        except SystemExit:
-            pass
+REQUIRED = ("title", "url", "sha1", "split", "duration_s")
+SPLITS = ("neg_train", "neg_eval")
+
+
+def read_rows(manifests: list[Path]) -> list[dict]:
+    """Moi dong cua cac manifest (ca hai split). Bao loi, khong bo qua: thieu cot, split la, title trung (ke ca giua hai split).
+
+    Ban truoc (PR #173) goi npub.read_manifest tung split va bat moi SystemExit de cho phep manifest chi co mot split; nhu
+    vay cung nuot loi thieu cot va title trung (An review #173). Gio chi "khong co dong nao" cua ca bo manifest moi la loi
+    tong; manifest chi co mot split van hop le.
+    """
+    rows, seen = [], {}
+    for p in manifests:
+        with p.open(encoding="utf-8") as fh:
+            rd = csv.DictReader(fh)
+            miss = [k for k in REQUIRED if k not in (rd.fieldnames or [])]
+            if miss:
+                raise SystemExit(f"{p.name}: thieu cot {miss} (can manifest da --finalize)")
+            for i, r in enumerate(rd, 2):
+                if r["split"] not in SPLITS:
+                    raise SystemExit(f"{p.name} dong {i}: split {r['split']!r} khong thuoc {SPLITS}")
+                if r["title"] in seen:
+                    raise SystemExit(f"title trung: {r['title']} ({seen[r['title']]} va {p.name} dong {i})")
+                seen[r["title"]] = f"{p.name} dong {i}"
+                rows.append({**r, "_manifest": p.name, "_split": r["split"]})
     if not rows:
         raise SystemExit("manifest khong co dong nao")
+    return rows
+
+
+def run(manifests: list[Path], out: Path, download=npub.download) -> list[dict]:
+    rows = read_rows(manifests)
     out.mkdir(parents=True, exist_ok=True)
     idx = []
     for i, r in enumerate(sorted(rows, key=lambda r: r["title"]), 1):

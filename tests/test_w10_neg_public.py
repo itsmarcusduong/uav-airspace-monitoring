@@ -128,3 +128,32 @@ def test_commons_download_writes_index_and_skips_existing(tmp_path):
     assert (out / f"{np_.clip_key('File:A.webm')}.src").read_bytes() == b"aaa"
     cd.run([man], out, download=dl)
     assert len(got) == 2                                   # chay lai: khong tai lai tep da dung SHA-1
+
+
+def _commons_manifest(path, rows, fields=None):
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields or (FIELDS + ["license", "artist"]), extrasaction="ignore"); w.writeheader()
+        for r in rows:
+            w.writerow({"url": "https://u/x", "sha1": "0" * 40, "duration_s": "5", "group_key": "g", "license": "CC0", "artist": "x", **r})
+    return path
+
+
+def test_commons_download_rejects_missing_column_and_duplicates(tmp_path):
+    """An review #173: loi kiem manifest khong duoc bi nuot."""
+    sys.path.insert(0, str(ROOT / "scripts" / "dataset"))
+    import commons_download as cd
+    no_sha = _commons_manifest(tmp_path / "a.csv", [{"title": "File:A.webm", "split": "neg_train"}],
+                               fields=[f for f in FIELDS if f != "sha1"] + ["license", "artist"])
+    with pytest.raises(SystemExit, match="thieu cot"):
+        cd.run([no_sha], tmp_path / "o1", download=lambda u, d: None)
+    m1 = _commons_manifest(tmp_path / "b.csv", [{"title": "File:A.webm", "split": "neg_train"}])
+    m2 = _commons_manifest(tmp_path / "c.csv", [{"title": "File:A.webm", "split": "neg_eval"}])
+    with pytest.raises(SystemExit, match="title trung"):          # trung giua hai split o hai manifest: truoc day lot qua
+        cd.run([m1, m2], tmp_path / "o2", download=lambda u, d: None)
+    bad = _commons_manifest(tmp_path / "d.csv", [{"title": "File:B.webm", "split": "train"}])
+    with pytest.raises(SystemExit, match="split"):
+        cd.run([bad], tmp_path / "o3", download=lambda u, d: None)
+    empty = _commons_manifest(tmp_path / "e.csv", [])
+    with pytest.raises(SystemExit, match="khong co dong nao"):
+        cd.run([empty], tmp_path / "o4", download=lambda u, d: None)
+    assert len(cd.read_rows([m1])) == 1                          # manifest chi co mot split van hop le
