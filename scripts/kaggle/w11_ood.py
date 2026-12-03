@@ -182,9 +182,17 @@ def _rect_ok(r) -> bool:
         return False
 
 
+def exist_value(e, where: str = "") -> int:
+    """exist phai dung bang 0 hoac 1 (An review #194: int(1.5) = 1, int(0.5) = 0 se nuot loi). Chap nhan 0/1, 0.0/1.0;
+    tu choi bool, so thap phan khac, chuoi, None."""
+    if isinstance(e, bool) or not isinstance(e, (int, float)) or e not in (0, 1):
+        raise ValueError(f"{where}: exist = {e!r} khong phai dung 0/1")
+    return int(e)
+
+
 def invalid_frames(js: dict) -> list[int]:
     """Frame exist = 1 ma gt_rect rong/khong hop le (G6: liet ke de loai, khong sua nhan)."""
-    return [f for f, (e, r) in enumerate(zip(js.get("exist") or [], js.get("gt_rect") or [])) if int(e) == 1 and not _rect_ok(r)]
+    return [f for f, (e, r) in enumerate(zip(js.get("exist") or [], js.get("gt_rect") or [])) if exist_value(e, f"frame {f}") == 1 and not _rect_ok(r)]
 
 
 def parse_antiuav(js: dict, seq: str = "", allow_invalid=frozenset()) -> list[tuple[int, tuple | None]]:
@@ -197,9 +205,7 @@ def parse_antiuav(js: dict, seq: str = "", allow_invalid=frozenset()) -> list[tu
     allow = set(allow_invalid)
     out, bad = [], []
     for f, (e, r) in enumerate(zip(ex, rects)):
-        if int(e) not in (0, 1):
-            raise ValueError(f"{seq} frame {f}: exist = {e!r} khong thuoc 0/1")
-        if not int(e):
+        if not exist_value(e, f"{seq} frame {f}"):
             out.append((0, None))
             continue
         if not _rect_ok(r):

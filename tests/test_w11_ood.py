@@ -235,3 +235,13 @@ def test_g6_subset_job_skips_listed_frames(tmp_path, monkeypatch):
     st = json.loads((tmp_path / "o/w11_ood/stage_status.json").read_text(encoding="utf-8"))["antiuav300"]
     assert st["status"] == "OK" and st["images"] == 2 and st["excluded_invalid_frames_sampled"] == 1 and st["excluded_invalid_frames_listed"] == 1
     assert st["exist0_frames"] == 0                          # frame loai khong bi tinh la exist = 0
+
+
+def test_exist_must_be_exact_0_1():
+    """An review #194: exist = 1.5 / 0.5 / "1" / True / None la loi, khong ep int."""
+    for bad in (1.5, 0.5, 2, -1, "1", True, None):
+        with pytest.raises(ValueError, match="khong phai dung 0/1"):
+            ood.parse_antiuav({"exist": [1, bad], "gt_rect": [[1, 2, 3, 4], [1, 2, 3, 4]]}, "s")
+        with pytest.raises(ValueError, match="khong phai dung 0/1"):
+            ood.invalid_frames({"exist": [bad], "gt_rect": [[0, 0, 0, 0]]})
+    assert ood.parse_antiuav({"exist": [1.0, 0.0], "gt_rect": [[1, 2, 3, 4], []]}, "s") == [(1, (1.0, 2.0, 3.0, 4.0)), (0, None)]
