@@ -217,6 +217,21 @@ def main() -> int:
     return wait_and_fetch(slug, a, build)
 
 
+def failed_stages(res: Path) -> list[str]:
+    """Moi muc FAILED trong cac stage_status.json cua Output (An review #195: notebook COMPLETE khong co nghia la job dat)."""
+    out = []
+    for p in sorted(res.rglob("stage_status.json")):
+        try:
+            st = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            out.append(f"{p.relative_to(res).as_posix()}: khong doc duoc ({e})")
+            continue
+        for k, v in (st.items() if isinstance(st, dict) else []):
+            if isinstance(v, dict) and str(v.get("status", "")).upper() == "FAILED":
+                out.append(f"{p.relative_to(res).as_posix()}:{k}: {str(v.get('error', ''))[:200]}")
+    return out
+
+
 def wait_and_fetch(slug: str, a, build: Path | None = None, cancel_grace_min: float = 15) -> int:
     """Cho notebook xong roi tai Output. Neu ban do Actions day len bi huy (Quang huy ban QUEUED va chay tay ban moi tren
     Kaggle), tiep tuc theo doi toi 15 phut xem co ban moi chay khong; trang thai la cua ban moi nhat cua notebook."""
@@ -243,7 +258,10 @@ def wait_and_fetch(slug: str, a, build: Path | None = None, cancel_grace_min: fl
     (a.out / "ACTIONS_OUTPUT_MANIFEST.json").write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if build is not None:
         shutil.rmtree(build, ignore_errors=True)
-    return 0 if "complete" in state else 1
+    bad = failed_stages(res)
+    for b in bad:
+        print(f"::error::stage FAILED {b}", flush=True)
+    return 0 if ("complete" in state and not bad) else 1
 
 
 if __name__ == "__main__":
