@@ -175,12 +175,26 @@ def plan_antiuav(z: zipfile.ZipFile) -> list[dict]:
     return items
 
 
-def parse_antiuav(js: dict, seq: str = "") -> list[tuple[int, tuple | None]]:
-    """(exist, hop) tung frame. exist = 1 ma gt_rect rong/khong hop le (khong du 4 so, w hoac h <= 0) la LOI, khong am tham coi
-    la khong co muc tieu (An review #193): bao so frame loi va vai frame dau kem ten chuoi."""
+def _rect_ok(r) -> bool:
+    try:
+        return r is not None and len(r) == 4 and float(r[2]) > 0 and float(r[3]) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def invalid_frames(js: dict) -> list[int]:
+    """Frame exist = 1 ma gt_rect rong/khong hop le (G6: liet ke de loai, khong sua nhan)."""
+    return [f for f, (e, r) in enumerate(zip(js.get("exist") or [], js.get("gt_rect") or [])) if int(e) == 1 and not _rect_ok(r)]
+
+
+def parse_antiuav(js: dict, seq: str = "", allow_invalid=frozenset()) -> list[tuple[int, tuple | None]]:
+    """(exist, hop) tung frame. exist = 1 ma gt_rect rong/khong hop le la LOI (An review #193), tru dung cac frame trong
+    allow_invalid (G6: liet ke trong ANTIUAV300_SUBSET_MANIFEST.json) -> (-1, None) = khong xac dinh, bi loai khoi danh gia
+    (khong la GT, khong la mau exist = 0). Frame trong allow_invalid ma khong loi -> cung la LOI (manifest lech nhan)."""
     ex, rects = js.get("exist"), js.get("gt_rect")
     if ex is None or rects is None or len(ex) != len(rects):
         raise ValueError(f"{seq}: json khong co exist/gt_rect cung do dai")
+    allow = set(allow_invalid)
     out, bad = [], []
     for f, (e, r) in enumerate(zip(ex, rects)):
         if int(e) not in (0, 1):
@@ -188,16 +202,18 @@ def parse_antiuav(js: dict, seq: str = "") -> list[tuple[int, tuple | None]]:
         if not int(e):
             out.append((0, None))
             continue
-        try:
-            ok = r is not None and len(r) == 4 and float(r[2]) > 0 and float(r[3]) > 0
-        except (TypeError, ValueError):
-            ok = False
-        if not ok:
-            bad.append(f)
+        if not _rect_ok(r):
+            if f in allow:
+                out.append((-1, None))
+            else:
+                bad.append(f)
             continue
         out.append((1, tuple(float(x) for x in r)))
     if bad:
         raise ValueError(f"{seq}: {len(bad)} frame exist=1 nhung gt_rect rong/khong hop le, vd. frame {bad[:5]}")
+    stray = sorted(allow - {f for f, (e, _) in enumerate(out) if e == -1})
+    if stray:
+        raise ValueError(f"{seq}: frame duoc phep loai {stray[:5]} khong phai frame loi (manifest lech nhan)")
     return out
 
 
@@ -284,8 +300,12 @@ def run_source(src: str, a, model, root: Path, work: Path, max_items: int) -> di
                         LOG.info("[uavdb] %d/%d anh", k, len(items))
             else:
                 tmp = work / "_vid"
+                excl = {}
+                if isinstance(z, DirArchive) and (z.root / MANIFEST).is_file():         # G6: chi loai dung frame da liet ke
+                    excl = json.loads((z.root / MANIFEST).read_text(encoding="utf-8")).get("excluded_invalid_frames", {})
+                n_excl = 0
                 for k, it in enumerate(items):
-                    lab = parse_antiuav(json.loads(z.read(it["label"]).decode("utf-8")), it["label"])
+                    lab = parse_antiuav(json.loads(z.read(it["label"]).decode("utf-8")), it["label"], frozenset(excl.get(it["label"], [])))
                     tmp.mkdir(exist_ok=True); vp = tmp / PurePosixPath(it["video"]).name
                     with z.open(it["video"]) as s, vp.open("wb") as t:
                         shutil.copyfileobj(s, t)
@@ -296,12 +316,17 @@ def run_source(src: str, a, model, root: Path, work: Path, max_items: int) -> di
                             break
                         if f % STRIDE == 0 and f < len(lab):
                             e, b = lab[f]
-                            wr.add(model, fr, it["video"], it["group"], f, e, [b] if b else [])
+                            if e < 0:
+                                n_excl += 1                                    # G6: frame nhan khong xac dinh
+                            else:
+                                wr.add(model, fr, it["video"], it["group"], f, e, [b] if b else [])
                         f += 1
                     cap.release(); vp.unlink()
                     if f < len(lab) - STRIDE:
                         LOG.warning("%s: giai ma %d frame < %d nhan", it["video"], f, len(lab))
                     LOG.info("[antiuav300] %d/%d chuoi, %d frame", k + 1, len(items), f)
+                info["excluded_invalid_frames_listed"] = sum(len(v) for v in excl.values())
+                info["excluded_invalid_frames_sampled"] = n_excl
         finally:
             wr.close()
     sys.path.insert(0, str(a.tools / "scripts/experiments"))

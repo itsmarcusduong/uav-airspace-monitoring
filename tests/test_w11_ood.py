@@ -193,3 +193,45 @@ def test_plan_uavdb_flat_layout():
         items = ood.plan_uavdb(z)
     assert [(i["image"], i["label"], i["group"]) for i in items] == [
         ("datasets/test/d4c6_107.jpg", "datasets/test/d4c6_107.txt", "d4c6"), ("datasets/test/d5c0_3.jpg", "datasets/test/d5c0_3.txt", "d5c0")]
+
+
+def test_g6_invalid_frames_listed_and_excluded():
+    """G6: frame exist = 1 ma gt_rect hong chi duoc loai khi liet ke; khong liet ke -> loi; liet ke frame khong loi -> loi."""
+    js = {"exist": [1, 1, 0, 1], "gt_rect": [[1, 2, 3, 4], [0, 0, 0, 0], [], [5, 6, 7, 8]]}
+    assert ood.invalid_frames(js) == [1]
+    assert ood.parse_antiuav(js, "s", frozenset([1])) == [(1, (1.0, 2.0, 3.0, 4.0)), (-1, None), (0, None), (1, (5.0, 6.0, 7.0, 8.0))]
+    with pytest.raises(ValueError, match="1 frame exist=1"):
+        ood.parse_antiuav(js, "s")
+    with pytest.raises(ValueError, match="manifest lech nhan"):
+        ood.parse_antiuav(js, "s", frozenset([1, 3]))
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="can ffmpeg")
+def test_g6_subset_job_skips_listed_frames(tmp_path, monkeypatch):
+    import ultralytics
+    sys.path.insert(0, str(ROOT / "scripts/dataset"))
+    import antiuav_subset as sub
+    vid = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=25", "-frames:v", "21",
+                    "-pix_fmt", "yuv420p", str(vid)], check=True)
+    lab = {"exist": [1] * 21, "gt_rect": [[144, 108, 32, 24]] * 21}
+    lab["gt_rect"][10] = [0, 0, 0, 0]                       # frame 10 (duoc lay mau) hong
+    az = tmp_path / "a.zip"
+    with zipfile.ZipFile(az, "w") as z:
+        z.write(vid, "test/s01/visible.mp4"); z.writestr("test/s01/visible.json", json.dumps(lab))
+    man = sub.build(az, tmp_path / "subset")
+    assert man["excluded_invalid_frames"] == {"test/s01/visible.json": [10]} and man["excluded_invalid_frames_total"] == 1
+    tools = tmp_path / "tools"
+    subprocess.run([sys.executable, str(ROOT / "scripts/kaggle/make_tools_bundle.py"), "--out", str(tools)], capture_output=True)
+    w = tmp_path / "best.pt"; w.write_bytes(b"w")
+    choice = json.loads((tools / "data/manifests/test_model_choice.json").read_text(encoding="utf-8"))
+    real = ood.digest
+    monkeypatch.setattr(ood, "digest", lambda p, algo="sha256": choice["weights_sha256"] if Path(p).name == "best.pt" else real(p, algo))
+    monkeypatch.setattr(ultralytics, "YOLO", FakeYOLO)
+    monkeypatch.setattr(sys, "argv", ["w11_ood.py", "--tools", str(tools), "--weights", str(w), "--out", str(tmp_path / "o"), "--work", str(tmp_path / "wk"),
+                                      "--sources", "antiuav300", "--antiuav-dir", str(tmp_path / "subset"), "--device", "cpu"])
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    assert ood.main() == 0
+    st = json.loads((tmp_path / "o/w11_ood/stage_status.json").read_text(encoding="utf-8"))["antiuav300"]
+    assert st["status"] == "OK" and st["images"] == 2 and st["excluded_invalid_frames_sampled"] == 1 and st["excluded_invalid_frames_listed"] == 1
+    assert st["exist0_frames"] == 0                          # frame loai khong bi tinh la exist = 0
