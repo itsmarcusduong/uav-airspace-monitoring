@@ -179,3 +179,17 @@ def test_antiuav_subset_and_dir_input(tmp_path, monkeypatch):
         ood.verify_subset(out)
     with pytest.raises(SystemExit):                       # thu muc dich da co tep
         sub.build(az, out)
+
+
+def test_plan_uavdb_flat_layout():
+    """G5: zip UAVDB Zenodo v1.0.0 xep anh va nhan cung thu muc datasets/test/ (inventory run 27)."""
+    import io
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for n in ("datasets/test/d4c6_107.jpg", "datasets/test/d4c6_107.txt", "datasets/test/d5c0_3.jpg", "datasets/test/d5c0_3.txt",
+                  "datasets/train/d1c0_24.jpg", "datasets/train/d1c0_24.txt", "datasets/val/d2c1_7.jpg", "datasets/val/d2c1_7.txt"):
+            z.writestr(n, b"x")
+    with zipfile.ZipFile(buf) as z:
+        items = ood.plan_uavdb(z)
+    assert [(i["image"], i["label"], i["group"]) for i in items] == [
+        ("datasets/test/d4c6_107.jpg", "datasets/test/d4c6_107.txt", "d4c6"), ("datasets/test/d5c0_3.jpg", "datasets/test/d5c0_3.txt", "d5c0")]

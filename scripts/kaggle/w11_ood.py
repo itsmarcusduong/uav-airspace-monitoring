@@ -114,21 +114,29 @@ def is_test(parts: tuple) -> bool:
 
 
 def plan_uavdb(z: zipfile.ZipFile) -> list[dict]:
-    """Anh test va nhan YOLO cung ten: .../images/test/<stem>.<img> <-> .../labels/test/<stem>.txt."""
+    """Anh test va nhan YOLO cung ten. Hai cach xep (G5, inventory run 27): (a) .../images/test/<stem>.jpg <-> .../labels/test/<stem>.txt;
+    (b) zip Zenodo v1.0.0 thuc te: datasets/test/<stem>.jpg va <stem>.txt cung thu muc. Nhom (video/camera) = tien to truoc dau "_"
+    cuoi cua ten tep (vd. d4c6 = bo 4, camera 6) voi cach (b), thu muc con voi cach (a)."""
     names = set(z.namelist())
     items, missing = [], 0
     for n in sorted(names):
         p = PurePosixPath(n)
-        if p.suffix.lower() not in IMG_EXT or not is_test(p.parts[:-1]) or "images" not in [x.lower() for x in p.parts]:
+        if p.suffix.lower() not in IMG_EXT or not is_test(p.parts[:-1]):
             continue
-        k = [x.lower() for x in p.parts].index("images")
-        lab = str(PurePosixPath(*p.parts[:k], "labels", *p.parts[k + 1:-1], p.stem + ".txt"))
+        low = [x.lower() for x in p.parts]
+        if "images" in low:
+            k = low.index("images")
+            lab = str(PurePosixPath(*p.parts[:k], "labels", *p.parts[k + 1:-1], p.stem + ".txt"))
+            group = "/".join(p.parts[k + 1:-1]) or "test"
+        else:
+            lab = str(p.with_suffix(".txt"))
+            group = p.stem.rsplit("_", 1)[0] if "_" in p.stem else p.parent.name
         if lab not in names:
             missing += 1
             continue
-        items.append({"image": n, "label": lab, "group": "/".join(p.parts[k + 1:-1]) or "test"})
+        items.append({"image": n, "label": lab, "group": group})
     if not items:
-        raise ValueError("khong thay cap images/test/*.jpg + labels/test/*.txt (xem inventory)")
+        raise ValueError("khong thay anh test co tep nhan YOLO cung ten (images/test + labels/test, hoac cung thu muc) - xem inventory")
     if missing > 0.05 * (len(items) + missing):
         raise ValueError(f"{missing} anh test khong co tep nhan cung ten (> 5%)")
     return items
