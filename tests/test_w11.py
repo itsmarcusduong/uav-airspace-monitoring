@@ -128,9 +128,9 @@ def test_bench_needs_three_reps(tmp_path):
 
 def test_notebooks_and_jobs_registered():
     import actions_kaggle_run as ak
-    for job, nb in (("run25_robust", "w11_run25_robust.ipynb"), ("run26_bench", "w11_run26_bench.ipynb")):
+    for job, nb in (("run25_robust", "w11_run25_robust.ipynb"), ("run26_bench", "w11_run26_bench.ipynb"), ("run27_ood", "w11_run27_ood.ipynb")):
         assert ak.JOBS[job]["notebook"] == nb
         src = "".join("".join(c["source"]) for c in json.loads((ROOT / "scripts/kaggle/notebooks" / nb).read_text(encoding="utf-8"))["cells"])
         assert "w11_freeze.py" in src and "PASS w11" in src and 'COMMIT = ""' in src
     wf = (ROOT / ".github/workflows/kaggle_run.yml").read_text(encoding="utf-8")
-    assert "run25_robust" in wf and "run26_bench" in wf
+    assert "run25_robust" in wf and "run26_bench" in wf and "run27_ood" in wf

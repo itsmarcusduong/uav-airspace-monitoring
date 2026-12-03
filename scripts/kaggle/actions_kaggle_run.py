@@ -41,6 +41,7 @@ JOBS = {
     "run24_test": {"notebook": "w10_run24_test.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run25_robust": {"notebook": "w11_run25_robust.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run26_bench": {"notebook": "w11_run26_bench.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run27_ood": {"notebook": "w11_run27_ood.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},   # du lieu OOD tai trong notebook (#188)
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 

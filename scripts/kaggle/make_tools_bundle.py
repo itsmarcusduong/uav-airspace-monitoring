@@ -31,7 +31,9 @@ INCLUDE = ["scripts/pipeline/*.py", "scripts/alert/*.py", "scripts/kaggle/*.py",
            "data/manifests/airbirds/airbirds_*_v[0-9].*",
            # W11 run 25, 26: tep khoa feature freeze va moi tep no khoa (job kiem truoc khi chay)
            "data/manifests/freeze_w11.json", "scripts/experiments/w11_freeze.py", "scripts/pipeline/static/*",
-           "data/splits/video_split_v1.csv"]
+           "data/splits/video_split_v1.csv",
+           # W11 run 27 (OOD): chi so tinh trong job (w11_ood.py nam trong scripts/kaggle/*.py)
+           "scripts/experiments/w11_ood_metrics.py"]
 
 
 def sha256(p: Path) -> str:
