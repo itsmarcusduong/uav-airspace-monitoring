@@ -1,0 +1,122 @@
+{
+  "week": "W10",
+  "milestone": "Tuan10",
+  "repo_commit": "7c289d853ba10afdc4092b12cfbfb3392684559b",
+  "generated_at": "2026-12-01T20:22:10+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5878b31badf441bb7b452e91b28aa416806a4a3d8b3819e1fe66f4056b0a7059",
+      "bytes": 2347
+    },
+    {
+      "path": "figures/fig_w10_hn.png",
+      "sha256": "8a2078f1283cd1588128fe8bf8609d9f551560dc884fe2d872caad66a23df30e",
+      "bytes": 67992
+    },
+    {
+      "path": "figures/fig_w10_neg.png",
+      "sha256": "9d7af592dae26ffa96a1eb1aee5e5e604ad2a019cc64c27103b9700ef411282e",
+      "bytes": 95852
+    },
+    {
+      "path": "figures/fig_w10_test.png",
+      "sha256": "08bdb905222a38a0d967acb135b912a1e8724b3bcadeb32dc12215c2227fbf86",
+      "bytes": 73541
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "db905079926e728c44ad3a7a10f916af8a91b00894d135719e3a85bd0a029303",
+      "bytes": 14629
+    },
+    {
+      "path": "test-results.json",
+      "sha256": "12410bcb40866ea801ad76bac16372dc54c8d87cbfa6e0a6edef53171da36f27",
+      "bytes": 39989
+    },
+    {
+      "path": "test-results.xml",
+      "sha256": "2160fea969abaafc9613ea8d03c6628d6f4d1bc623c4070b5199612b2a320a70",
+      "bytes": 21983
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/manifests/airbirds/airbirds_keep_v1.csv",
+      "sha256": "7f7e9d5468bcf9b36decbc5cb13663e016ca2ad4c9f35b61189d762a857ac188"
+    },
+    {
+      "path": "data/manifests/neg_commons_v1.csv",
+      "sha256": "f5eeee6338ea5eb6f31aafca13c461ee4ceb2da98864afdcd97f86ff695cb7b7"
+    },
+    {
+      "path": "data/manifests/neg_commons_v2.csv",
+      "sha256": "a0c39b3ce5616fc5e7ec8b43584b0bf248caed6541a3dcacf37d72e9296df8ec"
+    },
+    {
+      "path": "data/manifests/test_manifest_v1.csv",
+      "sha256": "d8c9608ea547e2806d05d22c66e8d1d53c203b8a92663e66259db36880fbd5e3"
+    },
+    {
+      "path": "data/manifests/test_model_choice.json",
+      "sha256": "ae2518ed5fb586ebc70ef9b84d293d1a4a91cc7d7121e667abe73e3dbec0e853"
+    },
+    {
+      "path": "docs/decisions/ADR-0017-compressed-schedule.md",
+      "sha256": "e3cc7eaf7323b8bc4f2d531f5636cb099802d3c25968a00362346bddda8408b9"
+    },
+    {
+      "path": "docs/decisions/ADR-0018-negative-sources-v2.md",
+      "sha256": "038659503771c414bd08d00703d2d435fde3d456cf0d99acd9d2e6d7e754b6b8"
+    },
+    {
+      "path": "results/W10/fig_w10_hn.png",
+      "sha256": "8a2078f1283cd1588128fe8bf8609d9f551560dc884fe2d872caad66a23df30e"
+    },
+    {
+      "path": "results/W10/fig_w10_neg.png",
+      "sha256": "9d7af592dae26ffa96a1eb1aee5e5e604ad2a019cc64c27103b9700ef411282e"
+    },
+    {
+      "path": "results/W10/fig_w10_test.png",
+      "sha256": "08bdb905222a38a0d967acb135b912a1e8724b3bcadeb32dc12215c2227fbf86"
+    },
+    {
+      "path": "results/W10/hn/hn_decision.json",
+      "sha256": "eb2b4489e75a69be2ef1433babb4a2653a0b9ffaffbad7e04b64c281c6e7022c"
+    },
+    {
+      "path": "results/W10/kaggle_run_23/w10_neg_airbirds/neg_summary.json",
+      "sha256": "6bff5ef3226a6364e84aa0b013dd7606aa3c5514c90fed5705ef4a937230f24f"
+    },
+    {
+      "path": "results/W10/kaggle_run_23/w10_neg_airbirds/stage_status.json",
+      "sha256": "b9b77de759fb63deb12d959d28d8e085fcfb82cbd50d0ead12cac1178ceb11a4"
+    },
+    {
+      "path": "results/W10/kaggle_run_23c/w10_neg_airbirds/neg_summary.json",
+      "sha256": "93641c26ff409b96e23e08a3db11f26d7b519bdf36821291a31ff3df3b0d1224"
+    },
+    {
+      "path": "results/W10/kaggle_run_23c/w10_neg_airbirds/stage_status.json",
+      "sha256": "8cae09a6575d3046f51a24a01f6837004576b7ec86cae44408326ead4f1f14c1"
+    },
+    {
+      "path": "results/W10/kaggle_run_24/reproduce_offline/reproduce_check.json",
+      "sha256": "8a99e98d066aef7768455d95d8250779236242d07f9360e3f8a4342fd0750c99"
+    },
+    {
+      "path": "results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json",
+      "sha256": "38e800803daac3d2777afc692b2a1e441ebc8074e2a05b18cfdd8a75dccb9f06"
+    },
+    {
+      "path": "results/W10/kaggle_run_24/w10_test/stage_status.json",
+      "sha256": "d3808e5e1b96be26f41a047da8519323e91b40c1b4c466f2ae0463dba41bb19c"
+    },
+    {
+      "path": "results/W10/neg_eval/neg_eval_summary.json",
+      "sha256": "9d39908fe21bb93828acf9c9db19c069b87225e6a7fade1a1a4d0ab08ede9657"
+    }
+  ],
+  "external_artifacts": []
+}

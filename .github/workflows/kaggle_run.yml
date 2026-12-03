@@ -9,7 +9,7 @@ on:
         description: "Job Kaggle"
         required: true
         type: choice
-        options: [check, fetch, run18_bench, run19_neg_fbdsv, run20_stability, run21_neg_commons, run22_hn, run23_airbirds, run24_test]
+        options: [check, fetch, run18_bench, run19_neg_fbdsv, run20_stability, run21_neg_commons, run22_hn, run23_airbirds, run23b_airbirds_diag, run24_test, run25_robust, run26_bench, run27_ood]
       commit:
         description: "SHA day du 40 ky tu (main da merge)"
         required: true

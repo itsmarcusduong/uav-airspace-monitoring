@@ -1,0 +1,52 @@
+{
+ "files": [
+  {
+   "path": "ACTIONS_OUTPUT_MANIFEST.json",
+   "sha256": "18b617e5a68cca4c52aab94f774d79bb57175d3847371f9364248ea111097fb9"
+  },
+  {
+   "path": "README.md",
+   "sha256": "85a4521c76993daa9ecf0c2f8c3a6778ae9b0ba0c70b18da62a3dba9dd267dd7"
+  },
+  {
+   "path": "w10_airbirds_smoke/drone_dets.csv.gz",
+   "sha256": "bb7975160fd918ac7fd23447d42cae1782594a8a083b1172f56a7e5389e09322"
+  },
+  {
+   "path": "w10_airbirds_smoke/inputs.json",
+   "sha256": "1ff2a996e8c5298f33b2f40996410dcedf04b92b4838a3ec1b242d2bedaf565e"
+  },
+  {
+   "path": "w10_airbirds_smoke/neg_summary.json",
+   "sha256": "74aaddbcdd23a04b3df2eb9478acc938c55eede745bbaba08821bf1084c11eed"
+  },
+  {
+   "path": "w10_airbirds_smoke/per_chain.csv",
+   "sha256": "41317b6e7be5677d79c49a01ab7f683878c66ebd4a7faaf358e9a0b39ec06549"
+  },
+  {
+   "path": "w10_airbirds_smoke/stage_status.json",
+   "sha256": "6dff5c0b64d7030a743373a751bef634cb7fe761ef235f8bb1e845e34a7257ee"
+  },
+  {
+   "path": "w10_neg_airbirds/drone_dets.csv.gz",
+   "sha256": "15a11862eb4927d595b2a5ab6a1b4190470824080abca117590f0cd1bc18d528"
+  },
+  {
+   "path": "w10_neg_airbirds/inputs.json",
+   "sha256": "444044b1dbeea39a5a201d0477189dcc9f706dfa8686a73ad8a861492f2ee772"
+  },
+  {
+   "path": "w10_neg_airbirds/neg_summary.json",
+   "sha256": "93641c26ff409b96e23e08a3db11f26d7b519bdf36821291a31ff3df3b0d1224"
+  },
+  {
+   "path": "w10_neg_airbirds/per_chain.csv",
+   "sha256": "58e606908144fe921368aacbadeb162d8b368806ca1197c602ca4248b402095c"
+  },
+  {
+   "path": "w10_neg_airbirds/stage_status.json",
+   "sha256": "8cae09a6575d3046f51a24a01f6837004576b7ec86cae44408326ead4f1f14c1"
+  }
+ ]
+}

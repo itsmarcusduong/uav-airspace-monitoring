@@ -1,0 +1,26 @@
+{
+  "job": "run23b_airbirds_diag",
+  "commit": "8f5d68b470fc461ff867f56a6a1adce5f6b49218",
+  "tag": "",
+  "kernel": "minhquangdng/e1-w9-run23b-airbirds-diag",
+  "final_status": "minhquangdng/e1-w9-run23b-airbirds-diag has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "46710608565",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": "e1-w9-run23b-airbirds-diag.log",
+      "bytes": 3561,
+      "sha256": "2f1718726374be36822e3cd5aaea9b425ff6d73c0ca6b8f89185712e30a4436e"
+    },
+    {
+      "path": "w10_airbirds_diag/detections.csv",
+      "bytes": 72699,
+      "sha256": "c4ea89de6071ff4f7fa3e5e60e7536ebb68124af730aa766fa57ba9617f36362"
+    },
+    {
+      "path": "w10_airbirds_diag/summary.json",
+      "bytes": 215,
+      "sha256": "538c07ddf191c7941f18ee2459bda00631eb5b1aa80e96eec9ff145bd4459311"
+    }
+  ]
+}

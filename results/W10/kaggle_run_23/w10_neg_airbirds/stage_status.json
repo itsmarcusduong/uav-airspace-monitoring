@@ -1,0 +1,44 @@
+{
+  "inputs": {
+    "status": "OK",
+    "chains": 1235,
+    "images": 28506,
+    "chains_main": 1037,
+    "models": [
+      "v1_s20261030"
+    ],
+    "revision": "731763887c6966e467f98d3e6426438ece52988b"
+  },
+  "labels": {
+    "0": {
+      "files": 10000,
+      "empty": 862
+    },
+    "1": {
+      "files": 10000,
+      "empty": 245
+    },
+    "2": {
+      "files": 10000,
+      "empty": 594
+    },
+    "3": {
+      "files": 10000,
+      "empty": 184
+    },
+    "4": {
+      "files": 10000,
+      "empty": 74
+    }
+  },
+  "measure": {
+    "status": "OK",
+    "chains": 1235,
+    "images": 28506,
+    "seconds": 7384.5
+  },
+  "summary": {
+    "status": "OK",
+    "v1_s20261030": 91.97
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "chains": 60,
+  "images": 180,
+  "detections": 621,
+  "drone_conf025": 274,
+  "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+  "note": "tham do sau run 23; khong co anh"
+}

@@ -1,0 +1,76 @@
+{
+  "job": "run23_airbirds",
+  "commit": "f1ec3ff26ce58e6c8bbdc391abbdca96fce5ac53",
+  "tag": "osd",
+  "kernel": "minhquangdng/e1-w9-run23-airbirds-osd",
+  "final_status": "minhquangdng/e1-w9-run23-airbirds-osd has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "46713766641",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": "e1-w9-run23-airbirds-osd.log",
+      "bytes": 25374,
+      "sha256": "bd1055068e01be8ad5cb6c99d645e9ca9efb94655c53b67fd9e555b32d132c78"
+    },
+    {
+      "path": "w10_airbirds_smoke/drone_dets.csv.gz",
+      "bytes": 380,
+      "sha256": "bb7975160fd918ac7fd23447d42cae1782594a8a083b1172f56a7e5389e09322"
+    },
+    {
+      "path": "w10_airbirds_smoke/inputs.json",
+      "bytes": 4479,
+      "sha256": "1ff2a996e8c5298f33b2f40996410dcedf04b92b4838a3ec1b242d2bedaf565e"
+    },
+    {
+      "path": "w10_airbirds_smoke/neg_summary.json",
+      "bytes": 3157,
+      "sha256": "74aaddbcdd23a04b3df2eb9478acc938c55eede745bbaba08821bf1084c11eed"
+    },
+    {
+      "path": "w10_airbirds_smoke/per_chain.csv",
+      "bytes": 421,
+      "sha256": "41317b6e7be5677d79c49a01ab7f683878c66ebd4a7faaf358e9a0b39ec06549"
+    },
+    {
+      "path": "w10_airbirds_smoke/stage_status.json",
+      "bytes": 438,
+      "sha256": "6dff5c0b64d7030a743373a751bef634cb7fe761ef235f8bb1e845e34a7257ee"
+    },
+    {
+      "path": "w10_airbirds_smoke_evidence.zip",
+      "bytes": 3449,
+      "sha256": "0731a6c6352aabb78586857a1923f895e184ee43731a50dba415af36df666bd0"
+    },
+    {
+      "path": "w10_neg_airbirds/drone_dets.csv.gz",
+      "bytes": 177277,
+      "sha256": "15a11862eb4927d595b2a5ab6a1b4190470824080abca117590f0cd1bc18d528"
+    },
+    {
+      "path": "w10_neg_airbirds/inputs.json",
+      "bytes": 4488,
+      "sha256": "444044b1dbeea39a5a201d0477189dcc9f706dfa8686a73ad8a861492f2ee772"
+    },
+    {
+      "path": "w10_neg_airbirds/neg_summary.json",
+      "bytes": 3283,
+      "sha256": "93641c26ff409b96e23e08a3db11f26d7b519bdf36821291a31ff3df3b0d1224"
+    },
+    {
+      "path": "w10_neg_airbirds/per_chain.csv",
+      "bytes": 99763,
+      "sha256": "58e606908144fe921368aacbadeb162d8b368806ca1197c602ca4248b402095c"
+    },
+    {
+      "path": "w10_neg_airbirds/stage_status.json",
+      "bytes": 692,
+      "sha256": "8cae09a6575d3046f51a24a01f6837004576b7ec86cae44408326ead4f1f14c1"
+    },
+    {
+      "path": "w10_neg_airbirds_evidence.zip",
+      "bytes": 196230,
+      "sha256": "773bbc5e14fdc5faf48e58e9808b84c1655ffb0acc44e471926664a6ebbc162d"
+    }
+  ]
+}

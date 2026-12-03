@@ -7,6 +7,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import shutil
+
 import numpy as np
 import pytest
 
@@ -103,12 +105,20 @@ def test_job_end_to_end(tmp_path, monkeypatch):
     s = json.loads((ev / "neg_summary.json").read_text())["models"]["v1"]
     assert s["main_ge10"]["chains"] == 1 and s["main_ge10"]["frames"] == 12 and s["sens_part0_ge3"]["frames"] == 16 and s["sens_part0_ge10"]["frames"] == 12
     assert s["main_ge10"]["bird_boxes_in_crop"] == 12 and s["main_ge10"]["bird_boxes_called_drone_iou03"] == 12
+    assert s["main_ge10"]["exploratory"]["drone_boxes_with_bird_center"] == 12 and (ev / "drone_dets.csv.gz").is_file()
     assert s["main_ge10"]["R1"]["false_alerts"] >= 1 and s["main_ge10"]["R1"]["closed_at_eof"] >= 1
     # khong co anh trong dau ra; anh doc qua CDN sau lan dau
     assert not [p for p in out.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".mp4")]
     assert sum(u.startswith("https://cdn.example/") for u, _ in log) > sum(u.startswith("https://huggingface.co/") for u, _ in log)
     with pytest.raises(SystemExit):
         nb.main(["--tools", str(tools), "--model", f"v1={wt}:{sha}", "--parts", "0", "--out", str(out)])
+    # chan doan run 23b: chi toa do hop, khong anh
+    import w10_airbirds_diag as dg
+    shutil.copy(ROOT / "scripts/kaggle/w10_airbirds_diag.py", tools / "scripts/kaggle/w10_airbirds_diag.py")
+    assert dg.main(["--tools", str(tools), "--weights", str(wt), "--weights-sha", sha, "--chains", "2", "--out", str(tmp_path / "d")]) == 0
+    rows = list(csv.DictReader((tmp_path / "d/w10_airbirds_diag/detections.csv").open()))
+    assert rows and rows[0]["cls"] == "2" and 285 <= int(rows[0]["orig_x1"]) <= 1635
+    assert not [p for p in (tmp_path / "d").rglob("*") if p.suffix in (".png", ".jpg")]
 
 
 def test_crc_mismatch_raises():
@@ -121,3 +131,13 @@ def test_crc_mismatch_raises():
     assert rz.entry(e) == b"x" * 100
     with pytest.raises(ValueError):
         rz.entry({**e, "crc32": "00000000"})
+
+
+def test_mask_osd_and_bird_center():
+    im = np.zeros((1080, 1920, 3), np.uint8); im[80:, :] = 200; im[10:40, 100:500] = 255     # chu OSD trang tren nen toi
+    out = nb.mask_osd(im, (0, 0, 620, 80))
+    assert (out[0:80, 0:620] == 200).all() and (im[10:40, 100:500] == 255).all()              # khong sua anh goc
+    assert nb.mask_osd(im, None) is im
+    birds = [(100.0, 100.0, 4.0, 4.0)]
+    assert nb.drones_with_bird_center(birds, [(90.0, 90.0, 30.0, 30.0), (300.0, 300.0, 20.0, 20.0)]) == 1
+    assert nb.birds_called_drone(birds, [(90.0, 90.0, 30.0, 30.0)]) == 0                       # IoU < 0,3 du cung con chim

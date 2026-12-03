@@ -37,7 +37,11 @@ JOBS = {
                                                                f"{USER}/e1-commons-neg"], "gpu": True,
                  "kernels": [f"{USER}/e1-w3-run03b"]},
     "run23_airbirds": {"notebook": "w10_run23_airbirds.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
+    "run23b_airbirds_diag": {"notebook": "w10_run23b_airbirds_diag.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},
     "run24_test": {"notebook": "w10_run24_test.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run25_robust": {"notebook": "w11_run25_robust.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run26_bench": {"notebook": "w11_run26_bench.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run27_ood": {"notebook": "w11_run27_ood.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},   # du lieu OOD tai trong notebook (#188)
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
@@ -132,7 +136,7 @@ def main() -> int:
             raise SystemExit(f"fetch can --config <job>, mot trong {sorted(JOBS)}")
         a.out.mkdir(parents=True, exist_ok=True)
         slug = f"{USER}/e1-w9-{a.config.replace('_', '-')}" + (f"-{a.tag}" if a.tag else "")
-        return wait_and_fetch(slug, a)
+        return wait_and_fetch(slug, a, cancel_grace_min=a.timeout_min)   # fetch: ban chay tay co the van bao CANCEL toi khi xong
     if a.job == "run20_stability" and a.config not in ("C0", "C1", "C2"):
         raise SystemExit("run20_stability can --config C0/C1/C2")
     build = a.out / "_build"
@@ -170,6 +174,10 @@ def main() -> int:
         if a.config not in ("v1", "v1+v2", "v2"):
             raise SystemExit("run21_neg_commons can --config v1 / v1+v2 / v2")
         vals["MANIFESTS"] = a.config
+    if a.job == "run27_ood" and a.config:                   # run 27b (W11_PLAN G3): chi nguon da chon, vd. "antiuav300"
+        if not set(a.config.split()) <= {"uavdb", "antiuav300"}:
+            raise SystemExit("run27_ood --config: uavdb / antiuav300 (cach nhau bang dau cach)")
+        vals["SOURCES"] = a.config
     if a.job == "run18_bench" and a.config:                 # run 18b: chi chay mot cau hinh (vd. C2), khong CPU
         if a.config not in ("C0", "C1", "C2"):
             raise SystemExit("run18_bench --config chi nhan C0/C1/C2 (de trong = ca ke hoach)")
@@ -208,7 +216,7 @@ def main() -> int:
     return wait_and_fetch(slug, a, build)
 
 
-def wait_and_fetch(slug: str, a, build: Path | None = None) -> int:
+def wait_and_fetch(slug: str, a, build: Path | None = None, cancel_grace_min: float = 15) -> int:
     """Cho notebook xong roi tai Output. Neu ban do Actions day len bi huy (Quang huy ban QUEUED va chay tay ban moi tren
     Kaggle), tiep tuc theo doi toi 15 phut xem co ban moi chay khong; trang thai la cua ban moi nhat cua notebook."""
     t0 = time.time(); state = ""; cancel_at = None
@@ -219,7 +227,7 @@ def wait_and_fetch(slug: str, a, build: Path | None = None) -> int:
             break
         if "cancel" in state:
             cancel_at = cancel_at or time.time()
-            if time.time() - cancel_at > 15 * 60:
+            if time.time() - cancel_at > cancel_grace_min * 60:
                 break
         else:
             cancel_at = None

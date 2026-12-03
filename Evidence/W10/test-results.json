@@ -1,0 +1,1290 @@
+{
+  "week": "W10",
+  "generated_by": "scripts/reporting/build_evidence.py",
+  "repo_commit": "7c289d853ba10afdc4092b12cfbfb3392684559b",
+  "summary": {
+    "total": 213,
+    "passed": 213,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "check": "run24_all_stages_ok",
+      "status": "PASS",
+      "detail": "{\"inputs\": \"OK\", \"pass_a\": \"OK\", \"detect\": \"OK\", \"dump\": \"OK\", \"pass_b\": \"OK\", \"metrics\": \"OK\"}",
+      "source": "results/W10/kaggle_run_24/w10_test/stage_status.json"
+    },
+    {
+      "check": "run24_offline_reproduction_pass",
+      "status": "PASS",
+      "detail": "0 khac biet, tol 1e-06",
+      "source": "results/W10/kaggle_run_24/reproduce_offline/reproduce_check.json"
+    },
+    {
+      "check": "test_point_metrics_recomputed_now",
+      "status": "PASS",
+      "detail": "0 khac biet (bootstrap khong chay lai)",
+      "source": "results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json"
+    },
+    {
+      "check": "test_videos_match_manifest",
+      "status": "PASS",
+      "detail": "32/43 video giu; run 24: 32",
+      "source": "data/manifests/test_manifest_v1.csv"
+    },
+    {
+      "check": "test_model_is_val_choice",
+      "status": "PASS",
+      "detail": "e1-yolo-v1 yolo11n_640_s20261030 weights a3de1e0195e4",
+      "source": "data/manifests/test_model_choice.json"
+    },
+    {
+      "check": "hn_decision_reproduced",
+      "status": "PASS",
+      "detail": "chon -hn: False; dieu kien that bai: ['2_drone_recall_drop_le_0.02']",
+      "source": "results/W10/hn/hn_decision.json"
+    },
+    {
+      "check": "neg_eval_summary_reproduced",
+      "status": "PASS",
+      "detail": "137.21 phut (co AirBirds)",
+      "source": "results/W10/neg_eval/neg_eval_summary.json"
+    },
+    {
+      "check": "neg_eval_ge_120_min_with_airbirds",
+      "status": "PASS",
+      "detail": "co AirBirds 137.21 phut; khong AirBirds 45.24 phut",
+      "source": "results/W10/neg_eval/neg_eval_summary.json"
+    },
+    {
+      "check": "run21_no_dataset_frames_in_repo",
+      "status": "PASS",
+      "detail": "0 anh/video du lieu; 0 bieu do Ultralytics/phan tich (khong phai anh du lieu)",
+      "source": "results/W10/kaggle_run_21/"
+    },
+    {
+      "check": "run22_no_dataset_frames_in_repo",
+      "status": "PASS",
+      "detail": "0 anh/video du lieu; 45 bieu do Ultralytics/phan tich (khong phai anh du lieu)",
+      "source": "results/W10/kaggle_run_22/"
+    },
+    {
+      "check": "run23_no_dataset_frames_in_repo",
+      "status": "PASS",
+      "detail": "0 anh/video du lieu; 0 bieu do Ultralytics/phan tich (khong phai anh du lieu)",
+      "source": "results/W10/kaggle_run_23/"
+    },
+    {
+      "check": "run23b_no_dataset_frames_in_repo",
+      "status": "PASS",
+      "detail": "0 anh/video du lieu; 0 bieu do Ultralytics/phan tich (khong phai anh du lieu)",
+      "source": "results/W10/kaggle_run_23b/"
+    },
+    {
+      "check": "run23c_no_dataset_frames_in_repo",
+      "status": "PASS",
+      "detail": "0 anh/video du lieu; 0 bieu do Ultralytics/phan tich (khong phai anh du lieu)",
+      "source": "results/W10/kaggle_run_23c/"
+    },
+    {
+      "check": "run24_no_dataset_frames_in_repo",
+      "status": "PASS",
+      "detail": "0 anh/video du lieu; 0 bieu do Ultralytics/phan tich (khong phai anh du lieu)",
+      "source": "results/W10/kaggle_run_24/"
+    },
+    {
+      "check": "run23_stages_ok",
+      "status": "PASS",
+      "detail": "{\"inputs\": \"OK\", \"measure\": \"OK\", \"summary\": \"OK\"}",
+      "source": "results/W10/kaggle_run_23/w10_neg_airbirds/stage_status.json"
+    },
+    {
+      "check": "run23c_stages_ok",
+      "status": "PASS",
+      "detail": "{\"inputs\": \"OK\", \"measure\": \"OK\", \"summary\": \"OK\"}",
+      "source": "results/W10/kaggle_run_23c/w10_neg_airbirds/stage_status.json"
+    },
+    {
+      "check": "airbirds_screening_two_person",
+      "status": "PASS",
+      "detail": "1260 chuoi sang loc hai nguoi, giu 1235",
+      "source": "data/manifests/airbirds/"
+    },
+    {
+      "check": "commons_v1_two_person_keep",
+      "status": "PASS",
+      "detail": "22 clip; neg_train 6, neg_eval 16",
+      "source": "data/manifests/neg_commons_v1.csv"
+    },
+    {
+      "check": "commons_v2_two_person_keep",
+      "status": "PASS",
+      "detail": "14 clip; neg_train 9, neg_eval 5",
+      "source": "data/manifests/neg_commons_v2.csv"
+    },
+    {
+      "check": "adr-0017_accepted",
+      "status": "PASS",
+      "detail": "Accepted",
+      "source": "docs/decisions/ADR-0017-compressed-schedule.md"
+    },
+    {
+      "check": "adr-0018_accepted",
+      "status": "PASS",
+      "detail": "Accepted",
+      "source": "docs/decisions/ADR-0018-negative-sources-v2.md"
+    },
+    {
+      "check": "pytest::tests.test_airbirds_index::test_read_index_zip64_and_entries",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_airbirds_index::test_chain_rule_3b",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_airbirds_index::test_finalize_requires_both_keep",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_airbirds_index::test_index_and_screen_html_end_to_end",
+      "status": "PASS",
+      "detail": "0.012s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_airbirds_index::test_http_range_retries_then_rejects_200",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_airbirds_index::test_cmd_index_parts_must_start_at_zero",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_airbirds_index::test_zip64_end_record",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_polygon_geometry",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_gt_events_dwell_and_merge",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r0_detector_only",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_enter_roi_after_dwell",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_track_appears_inside_roi",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_needs_confirmation_and_drone_majority",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_class_tie_does_not_count_as_drone_majority",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_short_detection_gaps_restart_dwell",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_duplicate_tracks_and_id_change_one_event",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_short_loss_keeps_event_long_absence_splits",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_roi_boundary_center_vs_box_rules",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_r1_prewarning_from_trajectory",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_match_events_counts",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_evaluate_end_to_end",
+      "status": "PASS",
+      "detail": "0.022s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_evaluate_rejects_wrong_weights_and_missing_stage",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_evaluate_rejects_non_val_split_even_if_flag_says_not_test",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_decide_rules",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_alert_demo_job",
+      "status": "PASS",
+      "detail": "1.509s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_alert::test_match_events_one_to_one_is_maximum_matching",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_dataset_coverage::test_coverage_counts_only_modality_and_non_drone_minutes",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_dataset_coverage::test_confusion_counts_predicted_as_drone",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_dataset_coverage::test_val_negative_frames_causes",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_github_structure::test_issue_title_one_student_one_assignee",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_github_structure::test_pr_reviewer_must_be_other_member",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_github_structure::test_evidence_folder",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_github_structure::test_evidence_manifest_must_cover_files",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_github_structure::test_tag_weeks_follow_de_cuong",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_github_structure::test_api_via_gh_cli_pages_with_page_param",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_to_box_valid_and_absent[w3_export_yolo]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_to_box_valid_and_absent[w3_review_sheets]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_to_box_malformed_is_not_absent[w3_export_yolo-bad0]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_to_box_malformed_is_not_absent[w3_export_yolo-bad1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_to_box_malformed_is_not_absent[w3_review_sheets-bad0]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_to_box_malformed_is_not_absent[w3_review_sheets-bad1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_review_sheet_rejects_nonpositive_size",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_label_kind",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_iou_basic",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_valid",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_rejects[2 0.5 0.5 0.1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_rejects[7 0.5 0.5 0.1 0.1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_rejects[2 1.5 0.5 0.1 0.1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_rejects[2 0.5 0.5 0 0.1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_rejects[2.0 0.5 0.5 0.1 0.1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_rejects[x 0.5 0.5 0.1 0.1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_parse_label_line_rejects[2 nan 0.5 0.1 0.1]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_load_preds_detects_one_based",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_review_agreement_kappa",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_comparison_health_detects_nan_and_noise",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_label_utils::test_seed_rule_decisions",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_negframes_export::test_export_end_to_end",
+      "status": "PASS",
+      "detail": "0.127s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_negframes_export::test_export_rejects_nonempty_label",
+      "status": "PASS",
+      "detail": "0.010s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_negframes_export::test_parse_boxes_mismatch",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_offset_methods::test_sign_test_p",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_offset_methods::test_offset_check_end_to_end[1-offset1]",
+      "status": "PASS",
+      "detail": "0.010s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_offset_methods::test_offset_check_end_to_end[0-offset0]",
+      "status": "PASS",
+      "detail": "0.008s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_offset_methods::test_score_cvat_gold_detects_offset1",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_offset_methods::test_score_cvat_gold_center_metric_ignores_tight_boxes",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_id_switch_fragment_and_coverage",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_switch_back_counts_twice_and_missing_gt_frames",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_iou_threshold_and_class_consistency",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_summarize_pools_counts",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_job_end_to_end",
+      "status": "PASS",
+      "detail": "34.839s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_job_rejects_wrong_weights",
+      "status": "PASS",
+      "detail": "0.028s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_comparison_tie_rule",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_gap_bins",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_dup_frames",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_dup_median_even_count",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_job_w6_dumps",
+      "status": "PASS",
+      "detail": "0.039s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_tracking::test_track_job_refuses_to_overwrite_evidence",
+      "status": "PASS",
+      "detail": "0.011s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_hn_build::test_build_adds_stride10_empty_labels_keeps_val",
+      "status": "PASS",
+      "detail": "1.634s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_hn_build::test_build_refuses_test_split_and_overlap",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_hn_build::test_derive_config_changes_only_names",
+      "status": "PASS",
+      "detail": "0.005s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_hn_select::test_all_conditions_pass",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_hn_select::test_each_condition_can_fail",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_hn_select::test_v1_map_mean_from_seed_comparison",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_airbirds::test_geometry_and_bird_match",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_airbirds::test_job_end_to_end",
+      "status": "PASS",
+      "detail": "1.412s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_airbirds::test_crc_mismatch_raises",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_airbirds::test_mask_osd_and_bird_center",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_public::test_read_manifest_filters_split_sorts_and_rejects_duplicates",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_public::test_download_retries_on_503",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_public::test_prepare_checks_sha1_and_normalizes",
+      "status": "PASS",
+      "detail": "1.770s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_public::test_prepare_uses_local_copy_and_keeps_it",
+      "status": "PASS",
+      "detail": "0.939s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_public::test_download_429_waits_retry_after",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_neg_public::test_commons_download_writes_index_and_skips_existing",
+      "status": "PASS",
+      "detail": "0.005s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_error_analysis::test_unmatched_drone_error_retains_maximum_gt_iou[gt0-dets0-no_gt_box_in_frame-None-None-False]",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_error_analysis::test_unmatched_drone_error_retains_maximum_gt_iou[gt1-dets1-drone_localization_iou_0.39_to_0.48-0.4-Drone-False]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_error_analysis::test_unmatched_drone_error_retains_maximum_gt_iou[gt2-dets2-drone_localization_iou_below_0.3-0.1765-Drone-False]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_error_analysis::test_unmatched_drone_error_retains_maximum_gt_iou[gt3-dets3-duplicate_over_matched_airplane-1.0-Airplane-True]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_manifest::test_label_kind",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_manifest::test_val_reproduces_run03b",
+      "status": "PASS",
+      "detail": "0.086s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_manifest::test_test_manifest_matches_committed",
+      "status": "PASS",
+      "detail": "0.022s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_compute_ap_matches_ultralytics_reference",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_perfect_predictions",
+      "status": "PASS",
+      "detail": "0.091s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_false_positive_lowers_ap_and_precision",
+      "status": "PASS",
+      "detail": "0.022s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_size_slice_ignores_preds_matched_outside",
+      "status": "PASS",
+      "detail": "0.016s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_bootstrap_weights_stratified",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_compare_and_cli_check",
+      "status": "PASS",
+      "detail": "0.081s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_rejects_ap_preds_off_stride",
+      "status": "PASS",
+      "detail": "0.006s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_ap_matches_ultralytics_ap_per_class",
+      "status": "PASS",
+      "detail": "0.014s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w10_test_metrics::test_kaggle_job_end_to_end_fake_model",
+      "status": "PASS",
+      "detail": "1.389s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_confusion_analysis::test_fp_iou_boundaries[0.099-background]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_confusion_analysis::test_fp_iou_boundaries[0.1-mislocalized]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_confusion_analysis::test_fp_iou_boundaries[0.499-mislocalized]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_confusion_analysis::test_fp_iou_boundaries[0.5-other_high_overlap_unmatched]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_confusion_analysis::test_duplicate_has_priority_over_gt_overlap",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_postproc::test_nms_agnostic_vs_class_aware",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_postproc::test_offline_tracker_keeps_one_id_for_moving_box",
+      "status": "PASS",
+      "detail": "0.027s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_postproc::test_decide_rule_adr0012",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_postproc::test_variants_gated_by_adr",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w7_postproc::test_explore_sign_counts_and_drop_top",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_dup_diagnostic::test_dup_count_same_class_only_and_conf_filter",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_dup_diagnostic::test_match_rate_tolerance",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_dup_diagnostic::test_summarize_matches_w7_explore_on_saved_run14",
+      "status": "PASS",
+      "detail": "0.164s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_dup_diagnostic::test_main_end_to_end_with_fake_model",
+      "status": "PASS",
+      "detail": "0.018s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_dup_diagnostic::test_run17_notebook_uses_real_dataset_card_keys",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_store_append_only_and_derived_status",
+      "status": "PASS",
+      "detail": "0.038s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_bundle_events_frames_and_manifest",
+      "status": "PASS",
+      "detail": "0.050s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_overwrite_refuses_paths_outside_bundle",
+      "status": "PASS",
+      "detail": "0.128s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_append_run_writes_config_audit",
+      "status": "PASS",
+      "detail": "0.088s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_bundle_from_run14_matches_w6_alert_log",
+      "status": "PASS",
+      "detail": "0.559s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_api_rest_review_media_and_stream",
+      "status": "PASS",
+      "detail": "0.770s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_openapi_lists_contract",
+      "status": "PASS",
+      "detail": "0.057s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_dashboard_replay_and_review",
+      "status": "PASS",
+      "detail": "2.733s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_dashboard_renders_bundle_text_without_html_injection",
+      "status": "PASS",
+      "detail": "1.169s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_dashboard_pauses_video_when_stream_stalls",
+      "status": "PASS",
+      "detail": "3.261s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_pipeline::test_e2e_fixture_cases_pass",
+      "status": "PASS",
+      "detail": "32.498s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_transcode::test_transcode_media_keeps_frames_fps_size",
+      "status": "PASS",
+      "detail": "0.213s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_transcode::test_ffmpeg_cmd_old_version_uses_vsync",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_v2_verify::test_rule_b_passes_and_each_condition_can_fail",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_v2_verify::test_rule_c_branches",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w8_v2_verify::test_saved_result_matches_rerun_and_kaggle",
+      "status": "PASS",
+      "detail": "0.918s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_bench_select::test_gate_b_and_accuracy_on_saved_run17",
+      "status": "PASS",
+      "detail": "5.120s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_bench_select::test_rule_c_branches",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_manifest_filters_and_writes_two_separate_screen_files",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_time_lapse_category_is_refused",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key[<a href='//commons.wikimedia.org/wiki/User:Ai_B' title='User:Ai B'>Ai</a>-user:ai b-ok]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key[<a href='https://commons.wikimedia.org/w/index.php?title=User:Foo&action=edit'>F</a>-user:foo-ok]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key[  John   SMITH. -name:john smith-ok]",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key[Own work--needs_review]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key[--needs_review]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key[Unknown author--needs_review]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key[<a href='/wiki/User:A'>A</a> and <a href='/wiki/User:B'>B</a>--needs_review]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_alias_via_shared_uploader_stays_in_one_split",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_split_targets_quarter_of_duration_and_is_deterministic",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_finalize_double_keep_two_splits_and_stats",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_finalize_refuses_incomplete_mismatched_or_one_split",
+      "status": "PASS",
+      "detail": "0.006s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_author_key_ignores_title_attribute_of_red_link",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_expand_categories_depth_one_filters_aerial_and_edited",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_v2_excludes_v1_titles_and_caps_deterministically",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_cap_is_strict_and_skips_files_that_overflow",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_v2_requires_exclude",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_get_retries_on_429_with_retry_after",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_get_raises_other_http_errors",
+      "status": "PASS",
+      "detail": "0.000s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_get_retries_network_reset_and_caches",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_commons_manifest::test_v2_finalize_keeps_prior_author_split",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_e1pipe::test_synthetic_drone_enters_roi",
+      "status": "PASS",
+      "detail": "0.080s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_e1pipe::test_finalized_event_written_before_end_and_not_changed",
+      "status": "PASS",
+      "detail": "0.005s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_e1pipe::test_saved_run17_dets_reproduce_run17_tracks[V_DRONE_060]",
+      "status": "PASS",
+      "detail": "0.171s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_e1pipe::test_saved_run17_dets_reproduce_run17_tracks[V_HELICOPTER_012]",
+      "status": "PASS",
+      "detail": "0.175s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_e1pipe::test_saved_run17_dets_reproduce_run17_tracks[V_AIRPLANE_037]",
+      "status": "PASS",
+      "detail": "0.178s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_e1pipe::test_match_tracks_tolerance",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_e1pipe::test_close_transitions_in_last_frame_and_eos",
+      "status": "PASS",
+      "detail": "0.140s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_bench_main_cpu_with_fake_detector",
+      "status": "PASS",
+      "detail": "0.624s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_bench_c2_exports_from_writable_copy",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_neg_main_normalizes_and_counts",
+      "status": "PASS",
+      "detail": "1.356s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_neg_main_stops_on_ffmpeg_timeout_and_logs_progress",
+      "status": "PASS",
+      "detail": "0.332s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_run19_notebook_relays_log_and_smoke_runs_first",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_w9_notebooks_parse_and_read_real_keys",
+      "status": "PASS",
+      "detail": "0.007s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_runner_fills_notebook_and_metadata",
+      "status": "PASS",
+      "detail": "0.006s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_writes_private_credentials[KGAT_abc123---access_token]",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_writes_private_credentials[{\"username\": \"u\", \"key\": \"k1\"}---kaggle.json]",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_writes_private_credentials[-u-k2-kaggle.json]",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_refuses_missing_or_bad_secret",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_extracts_token_from_pasted_forms[KGAT_abc123]",
+      "status": "PASS",
+      "detail": "0.001s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_extracts_token_from_pasted_forms[ KGAT_abc123\\n]",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_extracts_token_from_pasted_forms[KAGGLE_API_TOKEN=\"KGAT_abc123\"]",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_auth_extracts_token_from_pasted_forms[export KAGGLE_API_TOKEN=KGAT_abc123\\n]",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_log_tail_parses_kaggle_json_log",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_remote_tools_commit_reads_manifest_direct_or_in_zip",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_poisson_upper_no_overflow_for_large_k",
+      "status": "PASS",
+      "detail": "0.102s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_run18_notebook_only_config_for_rerun_c2",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_kaggle_jobs::test_actions_wait_and_fetch_follows_manual_rerun_after_cancel",
+      "status": "PASS",
+      "detail": "0.002s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_rss_growth_check::test_estimate_grows_with_rows_and_reports_share",
+      "status": "PASS",
+      "detail": "0.050s",
+      "source": "tests/"
+    },
+    {
+      "check": "pytest::tests.test_w9_rss_growth_check::test_refuses_row_count_mismatch",
+      "status": "PASS",
+      "detail": "0.003s",
+      "source": "tests/"
+    }
+  ]
+}
