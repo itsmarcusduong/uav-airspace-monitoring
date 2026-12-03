@@ -1,0 +1,94 @@
+[{"stream_name":"stderr","time":5.809389571,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.809426103,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.579957366,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.579984269,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.57998967,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.579993873,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.137043833,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.13707033,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.137075118,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.137078778,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.836013345,"data":"TOOLS /kaggle/input/datasets/minhquangdng/e1-w9-tools | commit 11f14008efd2 | mo hinh e1-yolo-v1 yolo11n_640_s20261030 a3de1e0195e4\n"}
+,{"stream_name":"stdout","time":15.836048296,"data":"freeze_w11: PASS\n"}
+,{"stream_name":"stdout","time":15.836057075,"data":"\n"}
+,{"stream_name":"stdout","time":25.989207685,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":25.989233998,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":25.989239132,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.\n"}
+,{"stream_name":"stdout","time":26.245920918,"data":"ultralytics 8.4.183 | cuda True\n"}
+,{"stream_name":"stdout","time":28.505217227,"data":"WEIGHTS /kaggle/input/notebooks/minhquangdng/e1-w5-run13/runs/yolo11n_640_s20261030/weights/best.pt\n"}
+,{"stream_name":"stdout","time":28.505248022,"data":"dia trong /tmp: 2513 GB\n"}
+,{"stream_name":"stderr","time":2008.695638438,"data":"ERROR uavdb FAILED: khong thay cap images/test/*.jpg + labels/test/*.txt (xem inventory)\n"}
+,{"stream_name":"stderr","time":2008.899934879,"data":"ERROR uavdb FAILED: khong thay cap images/test/*.jpg + labels/test/*.txt (xem inventory)\n"}
+,{"stream_name":"stderr","time":2008.899958278,"data":"\n"}
+,{"stream_name":"stderr","time":2008.899963114,"data":"ERROR uavdb FAILED: khong thay cap images/test/*.jpg + labels/test/*.txt (xem inventory)\n"}
+,{"stream_name":"stderr","time":2009.237134074,"data":"/usr/local/lib/python3.13/dist-packages/gdown/__main__.py:139: FutureWarning: Option `--id` was deprecated in version 4.3.1 and will be removed in 5.0. You don't need to pass it anymore to use a file ID.\n"}
+,{"stream_name":"stderr","time":2009.237162332,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":2009.439261153,"data":"/usr/local/lib/python3.13/dist-packages/gdown/__main__.py:139: FutureWarning: Option `--id` was deprecated in version 4.3.1 and will be removed in 5.0. You don't need to pass it anymore to use a file ID.\n"}
+,{"stream_name":"stderr","time":2009.439307015,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":2009.43931204,"data":"\n"}
+,{"stream_name":"stderr","time":2009.439317353,"data":"/usr/local/lib/python3.13/dist-packages/gdown/__main__.py:139: FutureWarning: Option `--id` was deprecated in version 4.3.1 and will be removed in 5.0. You don't need to pass it anymore to use a file ID.\n"}
+,{"stream_name":"stderr","time":2009.439324899,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":2009.955383911,"data":"Failed to retrieve file url:\n"}
+,{"stream_name":"stderr","time":2009.955402574,"data":"\n"}
+,{"stream_name":"stderr","time":2009.955406896,"data":"\tToo many users have viewed or downloaded this file recently. Please\n"}
+,{"stream_name":"stderr","time":2009.955410638,"data":"\ttry accessing the file again later. If the file you are trying to\n"}
+,{"stream_name":"stderr","time":2009.955414091,"data":"\taccess is particularly large or is shared with many people, it may\n"}
+,{"stream_name":"stderr","time":2009.955417313,"data":"\ttake up to 24 hours to be able to view or download the file. If you\n"}
+,{"stream_name":"stderr","time":2009.955420482,"data":"\tstill can't access a file after 24 hours, contact your domain\n"}
+,{"stream_name":"stderr","time":2009.955423664,"data":"\tadministrator.\n"}
+,{"stream_name":"stderr","time":2009.955426743,"data":"\n"}
+,{"stream_name":"stderr","time":2009.955429622,"data":"You may still be able to access the file from the browser:\n"}
+,{"stream_name":"stderr","time":2009.955433267,"data":"\n"}
+,{"stream_name":"stderr","time":2009.955436251,"data":"\thttps://drive.google.com/uc?id=1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr\n"}
+,{"stream_name":"stderr","time":2009.955439613,"data":"\n"}
+,{"stream_name":"stderr","time":2009.955442925,"data":"but Gdown can't. Please check connections and permissions.\n"}
+,{"stream_name":"stderr","time":2010.021674229,"data":"ERROR antiuav300 FAILED: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2010.023100607,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (0.0 MB)\n"}
+,{"stream_name":"stderr","time":2010.157943217,"data":"Failed to retrieve file url:\n"}
+,{"stream_name":"stderr","time":2010.15797786,"data":"\n"}
+,{"stream_name":"stderr","time":2010.157982134,"data":"\tToo many users have viewed or downloaded this file recently. Please\n"}
+,{"stream_name":"stderr","time":2010.157985903,"data":"\ttry accessing the file again later. If the file you are trying to\n"}
+,{"stream_name":"stderr","time":2010.157989067,"data":"\taccess is particularly large or is shared with many people, it may\n"}
+,{"stream_name":"stderr","time":2010.157992744,"data":"\ttake up to 24 hours to be able to view or download the file. If you\n"}
+,{"stream_name":"stderr","time":2010.157995953,"data":"\tstill can't access a file after 24 hours, contact your domain\n"}
+,{"stream_name":"stderr","time":2010.157999403,"data":"\tadministrator.\n"}
+,{"stream_name":"stderr","time":2010.158002898,"data":"\n"}
+,{"stream_name":"stderr","time":2010.158006396,"data":"You may still be able to access the file from the browser:\n"}
+,{"stream_name":"stderr","time":2010.158010495,"data":"\n"}
+,{"stream_name":"stderr","time":2010.158013637,"data":"\thttps://drive.google.com/uc?id=1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr\n"}
+,{"stream_name":"stderr","time":2010.15801683,"data":"\n"}
+,{"stream_name":"stderr","time":2010.158019895,"data":"but Gdown can't. Please check connections and permissions.\n"}
+,{"stream_name":"stderr","time":2010.158040052,"data":"ERROR antiuav300 FAILED: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2010.158042961,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (0.0 MB)\n"}
+,{"stream_name":"stderr","time":2010.158045211,"data":"\n"}
+,{"stream_name":"stderr","time":2010.158047329,"data":"Failed to retrieve file url:\n"}
+,{"stream_name":"stderr","time":2010.158049515,"data":"\n"}
+,{"stream_name":"stderr","time":2010.158051717,"data":"\tToo many users have viewed or downloaded this file recently. Please\n"}
+,{"stream_name":"stderr","time":2010.158054004,"data":"\ttry accessing the file again later. If the file you are trying to\n"}
+,{"stream_name":"stderr","time":2010.158056246,"data":"\taccess is particularly large or is shared with many people, it may\n"}
+,{"stream_name":"stderr","time":2010.158058491,"data":"\ttake up to 24 hours to be able to view or download the file. If you\n"}
+,{"stream_name":"stderr","time":2010.15806084,"data":"\tstill can't access a file after 24 hours, contact your domain\n"}
+,{"stream_name":"stderr","time":2010.158063074,"data":"\tadministrator.\n"}
+,{"stream_name":"stderr","time":2010.158065269,"data":"\n"}
+,{"stream_name":"stderr","time":2010.158067333,"data":"You may still be able to access the file from the browser:\n"}
+,{"stream_name":"stderr","time":2010.158069646,"data":"\n"}
+,{"stream_name":"stderr","time":2010.158071706,"data":"\thttps://drive.google.com/uc?id=1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr\n"}
+,{"stream_name":"stderr","time":2010.158074008,"data":"\n"}
+,{"stream_name":"stderr","time":2010.15807607,"data":"but Gdown can't. Please check connections and permissions.\n"}
+,{"stream_name":"stderr","time":2010.158078401,"data":"ERROR antiuav300 FAILED: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":2010.15808086,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (0.0 MB)\n"}
+,{"stream_name":"stdout","time":2012.294694258,"data":"freeze      OK  {}\n"}
+,{"stream_name":"stdout","time":2012.294723817,"data":"inputs      OK  {}\n"}
+,{"stream_name":"stdout","time":2012.294729034,"data":"uavdb       FAILED  {\"error\": \"ValueError: khong thay cap images/test/*.jpg + labels/test/*.txt (xem inventory)\"}\n"}
+,{"stream_name":"stdout","time":2012.29473397,"data":"antiuav300  FAILED  {\"error\": \"CalledProcessError: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\"}\n"}
+,{"stream_name":"stdout","time":2012.29474002,"data":"FAIL — gui stage_status.json va */inventory.json cho Claude\n"}
+,{"stream_name":"stdout","time":2012.305027577,"data":"     0.0 MB  sha256=1288352474737338  /kaggle/working/w11_ood_evidence.zip\n"}
+,{"stream_name":"stderr","time":2015.067657081,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2015.067686757,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2015.200746275,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2015.200784271,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2015.926330218,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2015.999550503,"data":"[NbConvertApp] Writing 13815 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2018.416638331,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2018.91044936,"data":"[NbConvertApp] Writing 302609 bytes to __results__.html\n"}
+]

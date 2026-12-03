@@ -193,3 +193,15 @@ def test_plan_uavdb_flat_layout():
         items = ood.plan_uavdb(z)
     assert [(i["image"], i["label"], i["group"]) for i in items] == [
         ("datasets/test/d4c6_107.jpg", "datasets/test/d4c6_107.txt", "d4c6"), ("datasets/test/d5c0_3.jpg", "datasets/test/d5c0_3.txt", "d5c0")]
+
+
+def test_ood_explore_center_hit(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts/experiments"))
+    import w11_ood_explore as ox
+    d = tmp_path / "s"
+    wr(d / "images.csv", ["image_id", "source", "group", "frame", "width", "height", "exist"], [["0", "a", "g1", 0, 1920, 1080, 1], ["1", "a", "g2", 0, 1920, 1080, 1]])
+    wr(d / "gt.csv.gz", ["image_id", "x", "y", "w", "h"], [["0", 100, 100, 20, 20], ["1", 500, 500, 20, 20]], gz=True)
+    wr(d / "preds.csv.gz", ["image_id", "cls", "conf", "x", "y", "w", "h"], [["0", 3, 0.6, 80, 80, 60, 60], ["1", 2, 0.1, 500, 500, 20, 20]], gz=True)
+    r = ox.explore(d)
+    assert r["center_hit_at_0.25"] == {"count": 1, "frac": 0.5, "top_class": {"Helicopter": 1}}
+    assert r["size_ratio_pred_over_gt"]["median"] == 3.0 and r["best_iou_any_conf"]["frac_ge_0.5"] == 0.5

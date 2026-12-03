@@ -1,0 +1,12 @@
+{
+  "freeze": {
+    "status": "OK"
+  },
+  "inputs": {
+    "status": "OK"
+  },
+  "antiuav300": {
+    "status": "FAILED",
+    "error": "CalledProcessError: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1."
+  }
+}

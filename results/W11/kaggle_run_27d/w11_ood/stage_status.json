@@ -1,0 +1,24 @@
+{
+  "freeze": {
+    "status": "OK"
+  },
+  "inputs": {
+    "status": "OK"
+  },
+  "uavdb": {
+    "status": "OK",
+    "seconds": 4019.4,
+    "items": 4578,
+    "images": 4578,
+    "zip": "uavdb_datasets.zip",
+    "bytes": 6475234561,
+    "sha256": "b6b5f52c8d38599036ccbb5ca50e6160912dd3aa7c5cccf30934e978fbca744d",
+    "md5": "bfffc3a80cc43ff0d88c7cb28c75e978",
+    "AP50_Drone": 0.000313,
+    "Drone_R_at_0.25": 0.003495,
+    "any_class_R_at_0.25": 0.011796,
+    "exist0_frames": 0,
+    "exist0_frames_with_drone_ge_0.25": 0,
+    "exist0_frac_with_drone": null
+  }
+}
