@@ -50,8 +50,14 @@ def test_parsers():
     assert ood.parse_yolo("0 0.5 0.5 0.1 0.2\n", 1000, 500) == [(450.0, 200.0, 100.0, 100.0)]
     with pytest.raises(ValueError):
         ood.parse_yolo("0 50 50 10 10", 1000, 500)
-    lab = ood.parse_antiuav({"exist": [1, 0, 1], "gt_rect": [[1, 2, 3, 4], [], [0, 0, 0, 0]]})
+    lab = ood.parse_antiuav({"exist": [1, 0, 0], "gt_rect": [[1, 2, 3, 4], [], [5, 5, 5, 5]]})
     assert lab == [(1, (1.0, 2.0, 3.0, 4.0)), (0, None), (0, None)]
+    # An review #193: exist = 1 ma hop rong / w,h = 0 / thieu so -> loi kem chuoi va frame, khong coi la frame am tinh
+    for bad in ([], [0, 0, 0, 0], [1, 2, 3], None):
+        with pytest.raises(ValueError, match=r"seq_07.*frame \[1\]"):
+            ood.parse_antiuav({"exist": [1, 1], "gt_rect": [[1, 2, 3, 4], bad]}, "seq_07")
+    with pytest.raises(ValueError, match="exist"):
+        ood.parse_antiuav({"exist": [2], "gt_rect": [[1, 2, 3, 4]]}, "seq_08")
 
 
 class FakeBoxes:
