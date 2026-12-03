@@ -174,6 +174,10 @@ def main() -> int:
         if a.config not in ("v1", "v1+v2", "v2"):
             raise SystemExit("run21_neg_commons can --config v1 / v1+v2 / v2")
         vals["MANIFESTS"] = a.config
+    if a.job == "run27_ood" and a.config:                   # run 27b (W11_PLAN G3): chi nguon da chon, vd. "antiuav300"
+        if not set(a.config.split()) <= {"uavdb", "antiuav300"}:
+            raise SystemExit("run27_ood --config: uavdb / antiuav300 (cach nhau bang dau cach)")
+        vals["SOURCES"] = a.config
     if a.job == "run18_bench" and a.config:                 # run 18b: chi chay mot cau hinh (vd. C2), khong CPU
         if a.config not in ("C0", "C1", "C2"):
             raise SystemExit("run18_bench --config chi nhan C0/C1/C2 (de trong = ca ke hoach)")

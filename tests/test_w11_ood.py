@@ -128,3 +128,12 @@ def test_job_end_to_end(tmp_path, monkeypatch):
     assert st["antiuav300"]["Drone_R_at_0.25"] == 0.5         # frame 0: GT tam anh, trung; frame 20: hop [0,0,30,30], truot
     names = zipfile.ZipFile(out / "w11_ood_evidence.zip").namelist()
     assert not [n for n in names if n.endswith((".jpg", ".mp4"))] and "w11_ood/uavdb/inventory.json" in names
+
+
+def test_run27b_sources_filled():
+    """W11_PLAN G3: run 27b chi chay nguon antiuav300 (Actions --config)."""
+    import actions_kaggle_run as ak
+    nb = json.loads((ROOT / "scripts/kaggle/notebooks/w11_run27_ood.ipynb").read_text(encoding="utf-8"))
+    out = ak.fill_notebook(nb, {"COMMIT": "a" * 40, "RUNNER": "github-actions", "SOURCES": "antiuav300"})
+    src = "".join("".join(c["source"]) for c in out["cells"])
+    assert 'SOURCES = "antiuav300"' in src and "*SOURCES.split()" in src
