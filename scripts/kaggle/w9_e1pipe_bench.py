@@ -13,6 +13,11 @@ Cau hinh (moi cau hinh chi doi mot yeu to so voi C0):
         --config C0 --rep 1 --save-outputs --out /kaggle/working --commit <sha> --runner manual
 
 Kiem SHA-256 tung video theo media_manifest.json cua run 17 (src_sha256). Khong dung tap test.
+
+W11 (#186, docs/w11/W11_PLAN.md muc B) them hai tuy chon, mac dinh TAT (duong W9 giu nguyen):
+    --split test         32 video trong data/manifests/test_manifest_v1.csv, kiem SHA-256 theo checksum W2, kiem freeze_w11;
+                         chi do toc do (cong tai tao so voi run 24 lam ngoai Kaggle), khong tinh lai do chinh xac
+    --latency-to-disk    ghi do tre xuong latency.csv.gz sau moi video thay vi giu trong RAM (nguon tang RSS o W9)
 """
 from __future__ import annotations
 
@@ -108,6 +113,8 @@ def main() -> int:
     ap.add_argument("--runner", choices=["manual", "github-actions"], default="manual")
     ap.add_argument("--tag", default="")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--split", choices=["val", "test"], default="val", help="W11: test = 32 video test_manifest_v1 (chi do toc do)")
+    ap.add_argument("--latency-to-disk", action="store_true", help="W11: ghi do tre xuong dia sau moi video")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     tag = a.tag or (f"w9_{a.config}_rep{a.rep}" + ("_stab" if a.duration_min else ""))
@@ -131,17 +138,38 @@ def main() -> int:
     # ------------------------------------------------------------------ inputs
     if sha256(a.weights) != a.weights_sha:
         raise SystemExit("SHA-256 weights khac ky vong")
-    r17 = a.tools / "results/W08/kaggle_run_17"
-    meta = list(csv.DictReader((r17 / "w8_run17/meta.csv").open(encoding="utf-8")))
-    meta.sort(key=lambda m: m["video_id"])
-    if a.max_videos:
-        meta = meta[: a.max_videos]
-    src_sha = {f["video_id"]: f["src_sha256"] for f in json.loads((r17 / "media_manifest.json").read_text(encoding="utf-8"))["files"]}
     vdir = find_video_dir(a.data_root) / "Video_V"
-    for m in meta:
-        p = vdir / f"{m['video_id']}.mp4"
-        if sha256(p) != src_sha[m["video_id"]]:
-            raise SystemExit(f"{p.name}: SHA-256 khac media_manifest run 17")
+    if a.split == "test":
+        sys.path.insert(0, str(a.tools / "scripts/experiments"))
+        import w11_freeze  # noqa: E402
+        from w5_track_videos import video_meta  # noqa: E402
+        diff = w11_freeze.check(a.tools)
+        if diff:
+            raise SystemExit(f"freeze_w11 lech: {diff[:3]}")
+        if a.max_videos:
+            raise SystemExit("--max-videos khong dung voi --split test")
+        rd = lambda q: list(csv.DictReader(q.open(encoding="utf-8-sig")))  # noqa: E731
+        expect = {r["relative_path"]: r["expected"] for r in rd(a.tools / "results/W02/kaggle_run_01/checksum_verification.csv")}
+        audit = {r["video_id"]: r for r in rd(a.tools / "results/W02/kaggle_run_01/annotation_audit.csv")}
+        meta = []
+        for r in sorted((r for r in rd(a.tools / "data/manifests/test_manifest_v1.csv") if r["include"] == "True"), key=lambda r: r["video_id"]):
+            p = vdir / f"{r['video_id']}.mp4"
+            if sha256(p) != expect.get(f"Data/Video_V/{p.name}"):
+                raise SystemExit(f"{p.name}: SHA-256 khac checksum W2")
+            vm = video_meta(p)
+            meta.append({"video_id": r["video_id"], "class_name": r["class_name"], "frames": audit[r["video_id"]]["frames_decoded"],
+                         "fps": vm["fps"], "width": vm["width"], "height": vm["height"]})
+    else:
+        r17 = a.tools / "results/W08/kaggle_run_17"
+        meta = list(csv.DictReader((r17 / "w8_run17/meta.csv").open(encoding="utf-8")))
+        meta.sort(key=lambda m: m["video_id"])
+        if a.max_videos:
+            meta = meta[: a.max_videos]
+        src_sha = {f["video_id"]: f["src_sha256"] for f in json.loads((r17 / "media_manifest.json").read_text(encoding="utf-8"))["files"]}
+        for m in meta:
+            p = vdir / f"{m['video_id']}.mp4"
+            if sha256(p) != src_sha[m["video_id"]]:
+                raise SystemExit(f"{p.name}: SHA-256 khac media_manifest run 17")
     cfg_tr = yaml.safe_load((a.tools / "configs/tracker_bytetrack_e1.yaml").read_text(encoding="utf-8"))
     rois = yaml.safe_load((a.tools / "configs/roi_w6.yaml").read_text(encoding="utf-8"))
     poly = next(r["polygon"] for r in rois["rois"] if r["name"] == rois["primary"])
@@ -149,7 +177,7 @@ def main() -> int:
     C = CONFIGS[a.config]
     detector_cfg = {"conf": 0.1, "nms_iou": 0.5, "imgsz": 640, "batch": 1, "device": C["device"], "quantize": C["quantize"],
                     "runtime": "tensorrt" if C["engine"] else "pytorch"}
-    inputs = {"split": "val", "test_used": False, "videos": len(meta), "frames_expected": sum(int(m["frames"]) for m in meta),
+    inputs = {"split": a.split, "test_used": a.split == "test", "latency_to_disk": a.latency_to_disk, "videos": len(meta), "frames_expected": sum(int(m["frames"]) for m in meta),
               "weights_sha256": a.weights_sha, "detector": detector_cfg, "config": a.config, "rep": a.rep,
               "trackers": {"tracker_bytetrack_e1": {"cfg": cfg_tr}}, "roi": rois["primary"], "alert": acfg.get("version"),
               "duration_min": a.duration_min, "commit": a.commit, "runner": a.runner,
@@ -204,6 +232,11 @@ def main() -> int:
                        C["device"], f"w9 bench {tag}", save_csv=a.save_outputs)
     lat: list[tuple] = []
     per_video, mem = [], []
+    n_lat = 0                                                  # so dong do tre (ca khi da ghi xuong dia)
+    lat_fh = None
+    if a.latency_to_disk:
+        lat_fh = gzip.open(ev / "latency.csv.gz", "wt", encoding="utf-8", newline="")
+        lat_w = csv.writer(lat_fh); lat_w.writerow(["source_id", "frame", *e1pipe.STAGES, "total"])
     t_start = time.perf_counter(); last_mem = -1e9; loop = 0
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
@@ -211,14 +244,18 @@ def main() -> int:
         while True:
             for m in meta:
                 vid = m["video_id"]; sid = vid if not a.duration_min else f"{vid}#{loop}"
-                n0 = len(lat)
+                n0 = n_lat
                 s = e1pipe.run_source(e1pipe.read_frames(vdir / f"{vid}.mp4"), sid, m["class_name"], float(m["fps"]), int(m["width"]),
                                       int(m["height"]), int(m["frames"]), det, e1pipe.make_tracker(trcfg), sink, poly, acfg,
                                       rois["primary"], a.weights_sha, latency_out=lat)
+                if lat_fh is not None:                         # ghi xuong dia, giai phong RAM
+                    lat_w.writerows(lat); n_lat += len(lat); lat.clear(); lat_fh.flush()
+                else:
+                    n_lat = len(lat)
                 if not a.duration_min and s["frames"] != int(m["frames"]):
                     raise RuntimeError(f"{vid}: doc {s['frames']} frame, ky vong {m['frames']}")
                 per_video.append({"video_id": sid, "frames": s["frames"], "events": s["events"], "seconds": s["seconds"],
-                                  "fps": round(s["frames"] / s["seconds"], 2) if s["seconds"] else None, "lat_rows": len(lat) - n0})
+                                  "fps": round(s["frames"] / s["seconds"], 2) if s["seconds"] else None, "lat_rows": n_lat - n0})
                 el = time.perf_counter() - t_start
                 if el - last_mem >= 60 or not a.duration_min:
                     mem.append({"minute": round(el / 60, 2), "rss_mb": rss_mb(),
@@ -229,11 +266,18 @@ def main() -> int:
             loop += 1
             if not a.duration_min or (time.perf_counter() - t_start) >= a.duration_min * 60:
                 break
-        status["run"] = {"status": "OK", "videos": len(per_video), "frames": len(lat)}
+        status["run"] = {"status": "OK", "videos": len(per_video), "frames": n_lat}
     except Exception as ex:  # noqa: BLE001 - che do on dinh phai ghi lai loi
-        status["run"] = {"status": "FAILED", "error": f"{type(ex).__name__}: {str(ex)[:800]}", "frames_done": len(lat)}
+        status["run"] = {"status": "FAILED", "error": f"{type(ex).__name__}: {str(ex)[:800]}", "frames_done": n_lat}
     wall = time.perf_counter() - t_start
     sink.close()
+    if lat_fh is not None:                                     # doc lai sau khi da do xong bo nho
+        if lat:
+            lat_w.writerows(lat)
+        lat_fh.close()
+        with gzip.open(ev / "latency.csv.gz", "rt", encoding="utf-8") as fh:
+            rd_ = csv.reader(fh); next(rd_)
+            lat = [(r[0], int(r[1]), *map(float, r[2:])) for r in rd_]
 
     # ------------------------------------------------------------------ tong hop
     stages = e1pipe.STAGES
@@ -250,8 +294,9 @@ def main() -> int:
                              "rss_ratio": round(mlast["rss_mb"] / m10["rss_mb"], 4) if m10["rss_mb"] > 0 else None,
                              "errors": status["run"].get("error")}
     (ev / "summary.json").write_text(json.dumps(summ, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    with gzip.open(ev / "latency.csv.gz", "wt", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh); w.writerow(["source_id", "frame", *stages, "total"]); w.writerows(lat)
+    if lat_fh is None:
+        with gzip.open(ev / "latency.csv.gz", "wt", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["source_id", "frame", *stages, "total"]); w.writerows(lat)
     if a.save_outputs:
         with (ev / "meta.csv").open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(meta[0])); w.writeheader(); w.writerows(meta)

@@ -28,7 +28,10 @@ INCLUDE = ["scripts/pipeline/*.py", "scripts/alert/*.py", "scripts/kaggle/*.py",
            "results/W02/kaggle_run_01/checksum_verification.csv", "results/W02/kaggle_run_01/annotation_audit.csv",
            "scripts/experiments/w10_test_metrics.py", "scripts/experiments/w7_postproc.py",
            # W10 run 23 (AirBirds): chi muc ten tep/vi tri trong zip va chuoi da sang loc (khong co anh)
-           "data/manifests/airbirds/airbirds_*_v[0-9].*"]
+           "data/manifests/airbirds/airbirds_*_v[0-9].*",
+           # W11 run 25, 26: tep khoa feature freeze va moi tep no khoa (job kiem truoc khi chay)
+           "data/manifests/freeze_w11.json", "scripts/experiments/w11_freeze.py", "scripts/pipeline/static/*",
+           "data/splits/video_split_v1.csv"]
 
 
 def sha256(p: Path) -> str:
