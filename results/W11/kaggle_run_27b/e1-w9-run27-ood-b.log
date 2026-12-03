@@ -1,0 +1,80 @@
+[{"stream_name":"stderr","time":8.273233531,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.273272678,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.232894434,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.232916665,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.232919863,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.23292256,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.835400445,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.835432714,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.835449269,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.835453501,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":33.002578284,"data":"TOOLS /kaggle/input/datasets/minhquangdng/e1-w9-tools | commit 396e30d4d223 | mo hinh e1-yolo-v1 yolo11n_640_s20261030 a3de1e0195e4\n"}
+,{"stream_name":"stdout","time":33.002616116,"data":"freeze_w11: PASS\n"}
+,{"stream_name":"stdout","time":33.002619764,"data":"\n"}
+,{"stream_name":"stdout","time":45.787276891,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":45.787309223,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":45.787315967,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.\n"}
+,{"stream_name":"stdout","time":46.043221369,"data":"ultralytics 8.4.183 | cuda True\n"}
+,{"stream_name":"stdout","time":52.146638643,"data":"WEIGHTS /kaggle/input/notebooks/minhquangdng/e1-w5-run13/runs/yolo11n_640_s20261030/weights/best.pt\n"}
+,{"stream_name":"stdout","time":52.146674911,"data":"dia trong /tmp: 2513 GB\n"}
+,{"stream_name":"stderr","time":61.489650687,"data":"/usr/local/lib/python3.13/dist-packages/gdown/__main__.py:139: FutureWarning: Option `--id` was deprecated in version 4.3.1 and will be removed in 5.0. You don't need to pass it anymore to use a file ID.\n"}
+,{"stream_name":"stderr","time":61.489683163,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":61.692880409,"data":"/usr/local/lib/python3.13/dist-packages/gdown/__main__.py:139: FutureWarning: Option `--id` was deprecated in version 4.3.1 and will be removed in 5.0. You don't need to pass it anymore to use a file ID.\n"}
+,{"stream_name":"stderr","time":61.692907131,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":61.692913424,"data":"\n"}
+,{"stream_name":"stderr","time":61.69295559,"data":"/usr/local/lib/python3.13/dist-packages/gdown/__main__.py:139: FutureWarning: Option `--id` was deprecated in version 4.3.1 and will be removed in 5.0. You don't need to pass it anymore to use a file ID.\n"}
+,{"stream_name":"stderr","time":61.692966658,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":64.851734824,"data":"Failed to retrieve file url:\n"}
+,{"stream_name":"stderr","time":64.852991498,"data":"\n"}
+,{"stream_name":"stderr","time":64.853005626,"data":"\tCannot retrieve the public link of the file. You may need to change\n"}
+,{"stream_name":"stderr","time":64.853010318,"data":"\tthe permission to 'Anyone with the link', or have had many accesses.\n"}
+,{"stream_name":"stderr","time":64.853014118,"data":"\tCheck FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.\n"}
+,{"stream_name":"stderr","time":64.853017906,"data":"\n"}
+,{"stream_name":"stderr","time":64.853021457,"data":"You may still be able to access the file from the browser:\n"}
+,{"stream_name":"stderr","time":64.853025141,"data":"\n"}
+,{"stream_name":"stderr","time":64.853028326,"data":"\thttps://drive.google.com/uc?id=1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr\n"}
+,{"stream_name":"stderr","time":64.853031911,"data":"\n"}
+,{"stream_name":"stderr","time":64.853035183,"data":"but Gdown can't. Please check connections and permissions.\n"}
+,{"stream_name":"stderr","time":64.920354432,"data":"ERROR antiuav300 FAILED: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":64.921868796,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (0.0 MB)\n"}
+,{"stream_name":"stderr","time":65.054543741,"data":"Failed to retrieve file url:\n"}
+,{"stream_name":"stderr","time":65.054576894,"data":"\n"}
+,{"stream_name":"stderr","time":65.054594121,"data":"\tCannot retrieve the public link of the file. You may need to change\n"}
+,{"stream_name":"stderr","time":65.054598691,"data":"\tthe permission to 'Anyone with the link', or have had many accesses.\n"}
+,{"stream_name":"stderr","time":65.054602701,"data":"\tCheck FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.\n"}
+,{"stream_name":"stderr","time":65.054606939,"data":"\n"}
+,{"stream_name":"stderr","time":65.054610551,"data":"You may still be able to access the file from the browser:\n"}
+,{"stream_name":"stderr","time":65.054614321,"data":"\n"}
+,{"stream_name":"stderr","time":65.054617362,"data":"\thttps://drive.google.com/uc?id=1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr\n"}
+,{"stream_name":"stderr","time":65.054620803,"data":"\n"}
+,{"stream_name":"stderr","time":65.054623876,"data":"but Gdown can't. Please check connections and permissions.\n"}
+,{"stream_name":"stderr","time":65.054627344,"data":"ERROR antiuav300 FAILED: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":65.054630941,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (0.0 MB)\n"}
+,{"stream_name":"stderr","time":65.054634152,"data":"\n"}
+,{"stream_name":"stderr","time":65.054638862,"data":"Failed to retrieve file url:\n"}
+,{"stream_name":"stderr","time":65.054645746,"data":"\n"}
+,{"stream_name":"stderr","time":65.054648065,"data":"\tCannot retrieve the public link of the file. You may need to change\n"}
+,{"stream_name":"stderr","time":65.054650379,"data":"\tthe permission to 'Anyone with the link', or have had many accesses.\n"}
+,{"stream_name":"stderr","time":65.054652639,"data":"\tCheck FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.\n"}
+,{"stream_name":"stderr","time":65.054654976,"data":"\n"}
+,{"stream_name":"stderr","time":65.054657101,"data":"You may still be able to access the file from the browser:\n"}
+,{"stream_name":"stderr","time":65.054674057,"data":"\n"}
+,{"stream_name":"stderr","time":65.054676952,"data":"\thttps://drive.google.com/uc?id=1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr\n"}
+,{"stream_name":"stderr","time":65.054692701,"data":"\n"}
+,{"stream_name":"stderr","time":65.054696418,"data":"but Gdown can't. Please check connections and permissions.\n"}
+,{"stream_name":"stderr","time":65.054700446,"data":"ERROR antiuav300 FAILED: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":65.054704529,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (0.0 MB)\n"}
+,{"stream_name":"stdout","time":67.999246166,"data":"freeze      OK  {}\n"}
+,{"stream_name":"stdout","time":67.999285834,"data":"inputs      OK  {}\n"}
+,{"stream_name":"stdout","time":67.999291658,"data":"antiuav300  FAILED  {\"error\": \"CalledProcessError: Command '['/usr/bin/python3', '-m', 'gdown', '--id', '1NPYaop35ocVTYWHOYQQHn8YHsM9jmLGr', '-O', '/tmp/e1_ood/anti_uav300.zip']' returned non-zero exit status 1.\"}\n"}
+,{"stream_name":"stdout","time":67.999318668,"data":"FAIL — gui stage_status.json va */inventory.json cho Claude\n"}
+,{"stream_name":"stdout","time":68.00954383,"data":"     0.0 MB  sha256=9a0330f96af66ae7  /kaggle/working/w11_ood_evidence.zip\n"}
+,{"stream_name":"stderr","time":70.868396096,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":70.868426304,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":71.029055386,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":71.02909234,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":71.841938469,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":71.922659505,"data":"[NbConvertApp] Writing 13489 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":74.485319797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":75.019529558,"data":"[NbConvertApp] Writing 302631 bytes to __results__.html\n"}
+]

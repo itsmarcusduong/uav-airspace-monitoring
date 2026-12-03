@@ -1,0 +1,31 @@
+{
+  "job": "run27_ood",
+  "commit": "396e30d4d223796b47d7a7c9002d2d4c003126ae",
+  "tag": "b",
+  "kernel": "minhquangdng/e1-w9-run27-ood-b",
+  "final_status": "minhquangdng/e1-w9-run27-ood-b has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "47135205812",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": "e1-w9-run27-ood-b.log",
+      "bytes": 9835,
+      "sha256": "989c3996736f641445720116feafefd02ad7b2556070c253ec9b4dda07f5b46e"
+    },
+    {
+      "path": "w11_ood/inputs.json",
+      "bytes": 1113,
+      "sha256": "87bfc86d2199d3626e06fe13957002c8dfe1e7138e65d4999474e0976f4ad657"
+    },
+    {
+      "path": "w11_ood/stage_status.json",
+      "bytes": 322,
+      "sha256": "b6158139bd7efa2cff40865d7a0359b0b1543a69d486134e74eb421b1d868f4e"
+    },
+    {
+      "path": "w11_ood_evidence.zip",
+      "bytes": 1084,
+      "sha256": "9a0330f96af66ae7fd0eedec9e1d66b9a749b78ca92f3918b122f568c13653bd"
+    }
+  ]
+}
