@@ -45,7 +45,7 @@ def decide(run: Path, run24: Path = RUN24) -> dict:
         inp = json.loads((p / "inputs.json").read_text(encoding="utf-8"))
         if st.get("run", {}).get("status") != "OK" or inp.get("split") != "test" or inp.get("config") != "C0":
             raise SystemExit(f"rep {k}: run khong OK hoac khong phai C0 tren test")
-    gate = bs.gate_b(reps[1], run17=run24)
+    gate = {k.replace("run17", "run24"): v for k, v in bs.gate_b(reps[1], run17=run24).items()}   # gate_b cua W9 dat ten moc la run17
     tm = bs.timing(reps)
     nfr1 = tm["fps_median"] >= 15 and tm["p95_total_median"] <= 500
     stab_dir = next((p for p in run.glob("w11_C0_rep*_stab") if p.is_dir()), None)

@@ -1,0 +1,6 @@
+gt,pred,count
+Airplane,Airplane,14
+Airplane,Bird,1
+Airplane,bo_sot,48
+nen,Airplane,7
+nen,Helicopter,2

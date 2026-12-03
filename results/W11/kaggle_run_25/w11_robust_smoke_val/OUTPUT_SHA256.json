@@ -1,0 +1,166 @@
+[
+ {
+  "path": "clean/ap_preds.csv.gz",
+  "sha256": "824a8825a96d77faa92cd6a2cb67eacd9fa106ffad50e05801b31abf9747e72b"
+ },
+ {
+  "path": "clean/dets/V_AIRPLANE_005.csv",
+  "sha256": "e3c71ad8567df08bc3f3ff8ef8d77311e6cb254b25e4f8ab1d247ce9a02ab745"
+ },
+ {
+  "path": "clean/dets/V_AIRPLANE_007.csv",
+  "sha256": "4a1812ed6f7bb478d56ac3aac5af17cf7645a54bf2241b1744bcbd52b6442be9"
+ },
+ {
+  "path": "clean/events.sqlite",
+  "sha256": "c66d8cc2e62ef0967e09108771a546c9f98437a502ff7c3e1c567487bdb3cc88"
+ },
+ {
+  "path": "clean/gt/V_AIRPLANE_005.csv",
+  "sha256": "e23c1e1d3e8355b219cd8c788674bcb95b6c6b73ac2ab875f8251ea9b2f8c511"
+ },
+ {
+  "path": "clean/gt/V_AIRPLANE_007.csv",
+  "sha256": "01803c12400524e4572f108f4e9018fd61d550eb0c827b5e7eaf8421f9332e53"
+ },
+ {
+  "path": "clean/meta.csv",
+  "sha256": "db0ab48df47d8991a0d8581a50e050dfc4df5cf5e892a736395f04262af313fc"
+ },
+ {
+  "path": "clean/metrics/test_confusion.csv",
+  "sha256": "6bf018f32fc7477ba2a1c5ba445e1ac2b1f5a00baf6a44769fcd3cbd7e4c3b1c"
+ },
+ {
+  "path": "clean/metrics/test_metrics.json",
+  "sha256": "c2c5861027467f096cec0b87e33ec88958d9a894748de7f1c31413259df17d4f"
+ },
+ {
+  "path": "clean/metrics/test_per_video.csv",
+  "sha256": "3bd72e6a273f6b4aa9786b5598961c4638cc49a65b3e778dbabf05c7efb1a6da"
+ },
+ {
+  "path": "clean/metrics_log.txt",
+  "sha256": "b4e9f9a1fefbcdfc76d410eacfe18358112ed6fa87baa60beb829550ffe38e9b"
+ },
+ {
+  "path": "clean/tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+  "sha256": "727d82a685a0ceadac6351207d0387f0962359b757f4ac252469090f615e343b"
+ },
+ {
+  "path": "clean/tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+  "sha256": "aeb353df5a09cc27847b69b9af5429716952024751de29c288ccd390ad421b41"
+ },
+ {
+  "path": "inputs.json",
+  "sha256": "80e317423d5e6fbe52025e246afef3b0cf7b2d31ac7247200b172657f2c73fee"
+ },
+ {
+  "path": "jpeg_q20/ap_preds.csv.gz",
+  "sha256": "abf3d3888ae938164cffd6acf95caf571755dd813ea9d57a42b51dc8c7ae441c"
+ },
+ {
+  "path": "jpeg_q20/dets/V_AIRPLANE_005.csv",
+  "sha256": "080736fed676037262b3a9a6ccb247648d919ad1ddec9d37926a31f5aef4132f"
+ },
+ {
+  "path": "jpeg_q20/dets/V_AIRPLANE_007.csv",
+  "sha256": "67b9a8c98cdcd17e5fcddd1a2508d7960dd4e101b4f2879bb48b806ba5b58b8e"
+ },
+ {
+  "path": "jpeg_q20/events.sqlite",
+  "sha256": "debfa1fd5710bc7d5426fc363c379d1df8b91e9b415b987f200cfc181e7c2b2b"
+ },
+ {
+  "path": "jpeg_q20/gt/V_AIRPLANE_005.csv",
+  "sha256": "e23c1e1d3e8355b219cd8c788674bcb95b6c6b73ac2ab875f8251ea9b2f8c511"
+ },
+ {
+  "path": "jpeg_q20/gt/V_AIRPLANE_007.csv",
+  "sha256": "01803c12400524e4572f108f4e9018fd61d550eb0c827b5e7eaf8421f9332e53"
+ },
+ {
+  "path": "jpeg_q20/meta.csv",
+  "sha256": "db0ab48df47d8991a0d8581a50e050dfc4df5cf5e892a736395f04262af313fc"
+ },
+ {
+  "path": "jpeg_q20/metrics/test_confusion.csv",
+  "sha256": "b0e407ab03a5397998dccb140e8b85133b96e4e5dc53add4e48807ceb11ab50a"
+ },
+ {
+  "path": "jpeg_q20/metrics/test_metrics.json",
+  "sha256": "dec471546bfd8b8cff05dd51337440e23de467690bfe88b8c05147b8ee882918"
+ },
+ {
+  "path": "jpeg_q20/metrics/test_per_video.csv",
+  "sha256": "61479bd0e6ccc752c3205bfbdb4ccf060424a39d52193797e95d02081451d62d"
+ },
+ {
+  "path": "jpeg_q20/metrics_log.txt",
+  "sha256": "eff47da9f66ab18eb4450b5f64d0c73f3bec212821e964bfb138233379c1f7e4"
+ },
+ {
+  "path": "jpeg_q20/tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+  "sha256": "a2d2515e9b8954c004b991fb22c18e06dbed26d9d5294eca1b95b72690da3996"
+ },
+ {
+  "path": "jpeg_q20/tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+  "sha256": "0ae547318e1e156d2408f90b73ad7e980e20dab92867650fe4e920da58b921d8"
+ },
+ {
+  "path": "noise_s15/ap_preds.csv.gz",
+  "sha256": "b764cbb93c0d6dd0215a47bf677d69ffaefed6ca0382519b812cd172fa1a9cab"
+ },
+ {
+  "path": "noise_s15/dets/V_AIRPLANE_005.csv",
+  "sha256": "6191471209745d07d5af12a392e8471cefad518d8e66028a49581e8e32e3aea3"
+ },
+ {
+  "path": "noise_s15/dets/V_AIRPLANE_007.csv",
+  "sha256": "790f39bbb9e92fedca420143732e76e7e60d6569baf9bcef6366816268281011"
+ },
+ {
+  "path": "noise_s15/events.sqlite",
+  "sha256": "71e748316a7536083b87b2d70908a8fb376319762d4dcc8f2157f6fe41f39386"
+ },
+ {
+  "path": "noise_s15/gt/V_AIRPLANE_005.csv",
+  "sha256": "e23c1e1d3e8355b219cd8c788674bcb95b6c6b73ac2ab875f8251ea9b2f8c511"
+ },
+ {
+  "path": "noise_s15/gt/V_AIRPLANE_007.csv",
+  "sha256": "01803c12400524e4572f108f4e9018fd61d550eb0c827b5e7eaf8421f9332e53"
+ },
+ {
+  "path": "noise_s15/meta.csv",
+  "sha256": "db0ab48df47d8991a0d8581a50e050dfc4df5cf5e892a736395f04262af313fc"
+ },
+ {
+  "path": "noise_s15/metrics/test_confusion.csv",
+  "sha256": "bf9366568c7c50911972b6276cf54f44b05bdb3832d573cccfa23c11ae54959c"
+ },
+ {
+  "path": "noise_s15/metrics/test_metrics.json",
+  "sha256": "f297612981d0c32d11fc3f59c221a3fc3cef88f2fffb7a8d01875eacef11ff89"
+ },
+ {
+  "path": "noise_s15/metrics/test_per_video.csv",
+  "sha256": "1692e1ec61752462c93e03ac39607650c08cc05c4fd45a9c3f14355e53992389"
+ },
+ {
+  "path": "noise_s15/metrics_log.txt",
+  "sha256": "098ce9c7e4d7b3bb773618f870bbfca802480d99133ffc97da3440bbfe33a10e"
+ },
+ {
+  "path": "noise_s15/tracks/tracker_bytetrack_e1/V_AIRPLANE_005.csv",
+  "sha256": "cf33dcaf4399ee27e011400b271861db6a8d3c45237f748cce6fc4955be035ea"
+ },
+ {
+  "path": "noise_s15/tracks/tracker_bytetrack_e1/V_AIRPLANE_007.csv",
+  "sha256": "15c1714d02ababa90a546c93b0e1641240e424e13e3a18608289d9ce946b419c"
+ },
+ {
+  "path": "stage_status.json",
+  "sha256": "25d01a558656d147c47cb9f6c07f3b7a27c86f6f1d401f88270e292df16ce5ac"
+ }
+]
