@@ -122,4 +122,5 @@ Câu hỏi 3 của Thuyết minh, phần "mức nén video" và chất lượng 
 | 05/12 | Báo cáo W11, v0.11, Evidence/W11, README, tag `w11` |
 
 ## G. Sai lệch so với kế hoạch
-(chưa có)
+- **G1 (03/12, trước run 27, chỉ là đính chính nguồn, không đổi luật):** mục D ghi UAVDB "CC BY 4.0" theo bản ghi Zenodo. An kiểm ở #188: dữ liệu nguồn của UAVDB (drone-tracking-datasets) là CC BY-NC-SA 4.0, nên điều kiện áp dụng là CC BY-NC-SA 4.0. Anti-UAV300: MIT chỉ cho mã, dữ liệu không ghi license. Cả hai giữ `needs_review`, An (02/12) và Quang (03/12) cùng ghi nhận đủ cho đánh giá nghiên cứu nội bộ không thương mại (ADR-0011 mục 6) → điều kiện chạy mục D đạt trước hạn 04/12 12:00. Ghi ở `license_matrix.csv`.
+- **G2 (03/12, trước run 27):** cách tìm dữ liệu trong zip viết trước khi thấy cấu trúc thật (không tải được từ máy Quang và container): UAVDB tìm cặp `images/test` ↔ `labels/test` nhãn YOLO; Anti-UAV300 tìm thư mục test có một video và một json tên chứa `visible`/`rgb` với khóa `exist`, `gt_rect`. Không khớp thì job ghi FAILED kèm `inventory.json`, không đoán; nếu phải sửa cách đọc thì ghi là G3, chỉ sửa phần đọc, không đổi chỉ số hay ngưỡng.
