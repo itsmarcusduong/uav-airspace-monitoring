@@ -123,15 +123,29 @@ def plan_antiuav(z: zipfile.ZipFile) -> list[dict]:
     return items
 
 
-def parse_antiuav(js: dict) -> list[tuple[int, tuple | None]]:
+def parse_antiuav(js: dict, seq: str = "") -> list[tuple[int, tuple | None]]:
+    """(exist, hop) tung frame. exist = 1 ma gt_rect rong/khong hop le (khong du 4 so, w hoac h <= 0) la LOI, khong am tham coi
+    la khong co muc tieu (An review #193): bao so frame loi va vai frame dau kem ten chuoi."""
     ex, rects = js.get("exist"), js.get("gt_rect")
     if ex is None or rects is None or len(ex) != len(rects):
-        raise ValueError("json khong co exist/gt_rect cung do dai")
-    out = []
-    for e, r in zip(ex, rects):
-        e = int(e)
-        b = tuple(float(x) for x in r) if (e and r and len(r) == 4 and float(r[2]) > 0 and float(r[3]) > 0) else None
-        out.append((1 if b else 0, b))
+        raise ValueError(f"{seq}: json khong co exist/gt_rect cung do dai")
+    out, bad = [], []
+    for f, (e, r) in enumerate(zip(ex, rects)):
+        if int(e) not in (0, 1):
+            raise ValueError(f"{seq} frame {f}: exist = {e!r} khong thuoc 0/1")
+        if not int(e):
+            out.append((0, None))
+            continue
+        try:
+            ok = r is not None and len(r) == 4 and float(r[2]) > 0 and float(r[3]) > 0
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            bad.append(f)
+            continue
+        out.append((1, tuple(float(x) for x in r)))
+    if bad:
+        raise ValueError(f"{seq}: {len(bad)} frame exist=1 nhung gt_rect rong/khong hop le, vd. frame {bad[:5]}")
     return out
 
 
@@ -208,7 +222,7 @@ def run_source(src: str, a, model, root: Path, work: Path, max_items: int) -> di
             else:
                 tmp = work / "_vid"
                 for k, it in enumerate(items):
-                    lab = parse_antiuav(json.loads(z.read(it["label"]).decode("utf-8")))
+                    lab = parse_antiuav(json.loads(z.read(it["label"]).decode("utf-8")), it["label"])
                     tmp.mkdir(exist_ok=True); vp = tmp / PurePosixPath(it["video"]).name
                     with z.open(it["video"]) as s, vp.open("wb") as t:
                         shutil.copyfileobj(s, t)
