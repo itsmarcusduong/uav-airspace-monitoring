@@ -137,3 +137,45 @@ def test_run27b_sources_filled():
     out = ak.fill_notebook(nb, {"COMMIT": "a" * 40, "RUNNER": "github-actions", "SOURCES": "antiuav300"})
     src = "".join("".join(c["source"]) for c in out["cells"])
     assert 'SOURCES = "antiuav300"' in src and "*SOURCES.split()" in src
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="can ffmpeg")
+def test_antiuav_subset_and_dir_input(tmp_path, monkeypatch):
+    """G4: tach ban con test RGB tu zip tai tay -> manifest SHA-256 -> job doc thu muc (Kaggle tu giai nen) va kiem manifest."""
+    import cv2  # noqa: F401
+    import ultralytics
+    sys.path.insert(0, str(ROOT / "scripts/dataset"))
+    import antiuav_subset as sub
+    vid = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=320x240:rate=25", "-frames:v", "12",
+                    "-pix_fmt", "yuv420p", str(vid)], check=True)
+    lab = {"exist": [1] * 12, "gt_rect": [[144, 108, 32, 24]] * 12}
+    az = tmp_path / "Anti-UAV300.zip"
+    with zipfile.ZipFile(az, "w") as z:
+        for split, seq in (("test", "s01"), ("test", "s02"), ("train", "s09")):
+            z.write(vid, f"Anti-UAV-RGBT/{split}/{seq}/visible.mp4"); z.writestr(f"Anti-UAV-RGBT/{split}/{seq}/visible.json", json.dumps(lab))
+            z.write(vid, f"Anti-UAV-RGBT/{split}/{seq}/infrared.mp4"); z.writestr(f"Anti-UAV-RGBT/{split}/{seq}/infrared.json", json.dumps(lab))
+    out = tmp_path / "subset"
+    man = sub.build(az, out)
+    assert len(man["sequences"]) == 2 and len(man["files"]) == 4 and man["source"]["sha256"] == ood.digest(az)
+    assert not list(out.rglob("infrared*")) and not list(out.rglob("train"))
+    # job doc thu muc
+    tools = tmp_path / "tools"
+    subprocess.run([sys.executable, str(ROOT / "scripts/kaggle/make_tools_bundle.py"), "--out", str(tools)], capture_output=True)
+    w = tmp_path / "best.pt"; w.write_bytes(b"w")
+    choice = json.loads((tools / "data/manifests/test_model_choice.json").read_text(encoding="utf-8"))
+    real = ood.digest
+    monkeypatch.setattr(ood, "digest", lambda p, algo="sha256": choice["weights_sha256"] if Path(p).name == "best.pt" else real(p, algo))
+    monkeypatch.setattr(ultralytics, "YOLO", FakeYOLO)
+    monkeypatch.setattr(sys, "argv", ["w11_ood.py", "--tools", str(tools), "--weights", str(w), "--out", str(tmp_path / "o"), "--work", str(tmp_path / "wk"),
+                                      "--sources", "antiuav300", "--antiuav-dir", str(tmp_path), "--device", "cpu"])
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    assert ood.main() == 0
+    st = json.loads((tmp_path / "o/w11_ood/stage_status.json").read_text(encoding="utf-8"))["antiuav300"]
+    assert st["status"] == "OK" and st["images"] == 4 and st["Drone_R_at_0.25"] == 1.0 and st["subset_files"] == 4
+    # sua mot tep -> lech SHA -> nguon FAILED
+    (out / man["files"][1]["path"]).write_text("{}")
+    with pytest.raises(ValueError, match="SHA-256 lech"):
+        ood.verify_subset(out)
+    with pytest.raises(SystemExit):                       # thu muc dich da co tep
+        sub.build(az, out)
