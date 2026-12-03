@@ -1,0 +1,1605 @@
+{
+  "plan": "docs/w11/W11_PLAN.md muc C",
+  "videos": 32,
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261129,
+    "paired": true
+  },
+  "gate_clean_vs_run24": {
+    "differences": [],
+    "pass": true
+  },
+  "codes": {
+    "clean": {
+      "point": {
+        "mAP50": 0.8430282706196444,
+        "mAP50_95": 0.3626033221886031,
+        "AP50_Airplane": 0.821659832497801,
+        "AP50_Bird": 0.7380091643207407,
+        "AP50_Drone": 0.8665531489650804,
+        "AP50_Helicopter": 0.945890936694955,
+        "Drone_P": 0.832,
+        "Drone_R": 0.9230769230769231,
+        "Drone_F1": 0.8751753155680224,
+        "track_recall_pooled": 0.9081735620585267,
+        "idsw_per_1000_gt_frames": 5.045408678102926,
+        "R0_event_recall": 1.0,
+        "R1_event_recall": 1.0,
+        "R0_fa_per_hour_nondrone": 49.12812736921911,
+        "R1_fa_per_hour_nondrone": 49.12812736921911,
+        "fa_reduction_R1_vs_R0": 0.0
+      }
+    },
+    "res_050": {
+      "point": {
+        "mAP50": 0.6793369195635091,
+        "mAP50_95": 0.2683372210859015,
+        "AP50_Airplane": 0.6387059625516907,
+        "AP50_Bird": 0.5015398339072771,
+        "AP50_Drone": 0.6989277598200607,
+        "AP50_Helicopter": 0.8781741219750075,
+        "Drone_P": 0.7430939226519337,
+        "Drone_R": 0.7958579881656804,
+        "Drone_F1": 0.7685714285714286,
+        "track_recall_pooled": 0.8861755802219979,
+        "idsw_per_1000_gt_frames": 8.577194752774975,
+        "R0_event_recall": 1.0,
+        "R1_event_recall": 0.9090909090909091,
+        "R0_fa_per_hour_nondrone": 114.63229719484458,
+        "R1_fa_per_hour_nondrone": 65.50416982562547,
+        "fa_reduction_R1_vs_R0": 0.42857142857142855
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.2268296305646253,
+            -0.08326463992430386
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.13409349659884448,
+            -0.05011812062593077
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.3324696997318792,
+            -0.05031974338885525
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.35686603544766676,
+            -0.03223770759924926
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.2661871879262562,
+            -0.06055416176142705
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.1549391828741671,
+            -0.001499981650887053
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.1918215551123382,
+            0.00025884854868696717
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.23809523809523803,
+            -0.029673590504451064
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.20016081007242983,
+            -0.026521550574937047
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.05432916762731421,
+            0.01131886571534008
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            0.30308694320192,
+            7.276725092197388
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.2727272727272727,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            16.133790964141866,
+            132.33317641653076
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -32.936870997255255,
+            65.97434331093464
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "res_025": {
+      "point": {
+        "mAP50": 0.3853941218400494,
+        "mAP50_95": 0.14285825570341273,
+        "AP50_Airplane": 0.4019382725166655,
+        "AP50_Bird": 0.15568308043385454,
+        "AP50_Drone": 0.2141122264053906,
+        "AP50_Helicopter": 0.769842908004287,
+        "Drone_P": 0.4824120603015075,
+        "Drone_R": 0.28402366863905326,
+        "Drone_F1": 0.35754189944134074,
+        "track_recall_pooled": 0.6899091826437942,
+        "idsw_per_1000_gt_frames": 6.962663975782038,
+        "R0_event_recall": 0.8181818181818182,
+        "R1_event_recall": 0.45454545454545453,
+        "R0_fa_per_hour_nondrone": 163.7604245640637,
+        "R1_fa_per_hour_nondrone": 81.88021228203185,
+        "fa_reduction_R1_vs_R0": 0.5
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.5455344812164045,
+            -0.3478732531337981
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.28539168722901403,
+            -0.16251670720041456
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.6506631990209133,
+            -0.2075124696753103
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.7474948480357866,
+            -0.38029005407973143
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.7868258509664288,
+            -0.44185944902484514
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.3174168510653062,
+            -0.0674417739817587
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.5938455406590119,
+            -0.12479779225451615
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.8192419825072886,
+            -0.45371846905821783
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.7281006388201687,
+            -0.3368933899448172
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.30400141910737294,
+            -0.13886072865886226
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -3.5639645741199626,
+            8.337538279015545
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            -0.4545454545454546,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.8181818181818181,
+            -0.2727272727272727
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            0.0,
+            230.69880988709184
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -32.62839879154078,
+            97.73792515950413
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "dark_050": {
+      "point": {
+        "mAP50": 0.702624705264944,
+        "mAP50_95": 0.29092753166785834,
+        "AP50_Airplane": 0.8137086970086101,
+        "AP50_Bird": 0.6586948995840496,
+        "AP50_Drone": 0.47220299400605625,
+        "AP50_Helicopter": 0.8658922304610601,
+        "Drone_P": 0.8406593406593407,
+        "Drone_R": 0.4526627218934911,
+        "Drone_F1": 0.5884615384615385,
+        "track_recall_pooled": 0.9031281533804238,
+        "idsw_per_1000_gt_frames": 7.870837537840565,
+        "R0_event_recall": 0.8181818181818182,
+        "R1_event_recall": 0.7272727272727273,
+        "R0_fa_per_hour_nondrone": 32.752084912812734,
+        "R1_fa_per_hour_nondrone": 16.376042456406367,
+        "fa_reduction_R1_vs_R0": 0.5
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.2318317074277539,
+            -0.039798889876938214
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.1288281542153014,
+            -0.02344196433270807
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.08263852840555025,
+            0.04934427923333051
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.25265433099512363,
+            0.11749382117123545
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.6010542145878397,
+            -0.1715577610592111
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.21255727409856037,
+            -0.003806000088891018
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.14713971275431478,
+            0.11898010184079184
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.6880513634025038,
+            -0.2425880242206774
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.5333547583488899,
+            -0.09605672819994997
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.02189839206593487,
+            0.011276029549790149
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -1.7392419175027867,
+            7.654160956279974
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            -0.4545454545454546,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.5454545454545454,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -49.390243902439025,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -81.44796380090497,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "dark_025": {
+      "point": {
+        "mAP50": 0.5031160830632248,
+        "mAP50_95": 0.1775990270349324,
+        "AP50_Airplane": 0.6087424849608951,
+        "AP50_Bird": 0.5643226026319734,
+        "AP50_Drone": 0.12099065812184459,
+        "AP50_Helicopter": 0.718408586538186,
+        "Drone_P": 0.9,
+        "Drone_R": 0.026627218934911243,
+        "Drone_F1": 0.05172413793103448,
+        "track_recall_pooled": 0.7719475277497477,
+        "idsw_per_1000_gt_frames": 5.953582240161453,
+        "R0_event_recall": 0.18181818181818182,
+        "R1_event_recall": 0.09090909090909091,
+        "R0_fa_per_hour_nondrone": 0.0,
+        "R1_fa_per_hour_nondrone": 0.0,
+        "fa_reduction_R1_vs_R0": null
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.4201288360949816,
+            -0.25205917099487346
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.23706392850042313,
+            -0.14163614869160504
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.39429346962705225,
+            -0.01827730621736274
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.3018163188183366,
+            -0.020700038133406172
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.8544695823135879,
+            -0.6176642133806881
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.4324252167700864,
+            -0.056581296988300264
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.01477272727272727,
+            0.14418014065035756
+          ],
+          "significant_degradation": false,
+          "reps_defined": 6622,
+          "reps_undefined": 3378
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.9610778443113772,
+            -0.8224770127831353
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.8733125869412246,
+            -0.7049238476285423
+          ],
+          "significant_degradation": true,
+          "reps_defined": 6622,
+          "reps_undefined": 3378
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.2113355692700736,
+            -0.07101036071338836
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -3.9821098692895553,
+            6.296902600208582
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            -1.0,
+            -0.5454545454545454
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -1.0,
+            -0.7272727272727273
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -98.40584062419562,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -115.68521691843664,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "blur_s1": {
+      "point": {
+        "mAP50": 0.6703310064832753,
+        "mAP50_95": 0.2633853008931857,
+        "AP50_Airplane": 0.6444835416159265,
+        "AP50_Bird": 0.4731620580269861,
+        "AP50_Drone": 0.6856693735395647,
+        "AP50_Helicopter": 0.8780090527506235,
+        "Drone_P": 0.7282913165266106,
+        "Drone_R": 0.7692307692307693,
+        "Drone_F1": 0.7482014388489209,
+        "track_recall_pooled": 0.8833501513622604,
+        "idsw_per_1000_gt_frames": 9.384460141271443,
+        "R0_event_recall": 1.0,
+        "R1_event_recall": 0.9090909090909091,
+        "R0_fa_per_hour_nondrone": 98.25625473843822,
+        "R1_fa_per_hour_nondrone": 49.12812736921911,
+        "fa_reduction_R1_vs_R0": 0.5
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.2351591892806831,
+            -0.0851604035336188
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.14323408020632147,
+            -0.05207255704738771
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.3171408335121999,
+            -0.051468038134208645
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.3763110738812695,
+            -0.025647149239297
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.2915873754318163,
+            -0.06893065685041876
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.153766992929003,
+            -0.00378993049046753
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.20953107364398832,
+            -0.011447735293834757
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.27380952380952384,
+            -0.044117647058823595
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.22531018977645156,
+            -0.03989777054030625
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.0592488038857028,
+            0.010009288977488621
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            0.19821212965269372,
+            9.475398996382967
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.2727272727272727,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            16.12632308136742,
+            98.63051234836936
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -65.36565809994956,
+            65.65349544072947
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "blur_s2": {
+      "point": {
+        "mAP50": 0.42647293088218174,
+        "mAP50_95": 0.15240342317554473,
+        "AP50_Airplane": 0.39627812576806976,
+        "AP50_Bird": 0.2524491309936092,
+        "AP50_Drone": 0.27601858569229076,
+        "AP50_Helicopter": 0.7811458810747571,
+        "Drone_P": 0.4774436090225564,
+        "Drone_R": 0.3757396449704142,
+        "Drone_F1": 0.4205298013245033,
+        "track_recall_pooled": 0.7024217961654894,
+        "idsw_per_1000_gt_frames": 6.256306760847629,
+        "R0_event_recall": 0.8181818181818182,
+        "R1_event_recall": 0.7272727272727273,
+        "R0_fa_per_hour_nondrone": 114.63229719484458,
+        "R1_fa_per_hour_nondrone": 114.63229719484458,
+        "fa_reduction_R1_vs_R0": 0.0
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.5030648856145811,
+            -0.29886815851147497
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.2737386644188897,
+            -0.1510245672755329
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.6705058499251221,
+            -0.2103680368090576
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.629697257492094,
+            -0.23940947136744148
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.7180971314878979,
+            -0.39000141432308394
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.31316052324599286,
+            -0.054332570116375094
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.5402709791968144,
+            -0.15691887060848894
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.7113095238095238,
+            -0.37348607257016414
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.6193959828068211,
+            -0.29386914367725975
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.29303362292127927,
+            -0.12619326470197167
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -3.834243442766147,
+            7.133437585290755
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            -0.4545454545454546,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.5454545454545454,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            0.0,
+            131.0282074613285
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -16.301886792452834,
+            147.563382419918
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "noise_s5": {
+      "point": {
+        "mAP50": 0.7185532470286317,
+        "mAP50_95": 0.29035111102463995,
+        "AP50_Airplane": 0.6881135918107808,
+        "AP50_Bird": 0.6248400358029575,
+        "AP50_Drone": 0.6810840303352304,
+        "AP50_Helicopter": 0.8801753301655578,
+        "Drone_P": 0.889344262295082,
+        "Drone_R": 0.6420118343195266,
+        "Drone_F1": 0.7457044673539519,
+        "track_recall_pooled": 0.8478304742684157,
+        "idsw_per_1000_gt_frames": 3.9354187689202824,
+        "R0_event_recall": 1.0,
+        "R1_event_recall": 0.8181818181818182,
+        "R0_fa_per_hour_nondrone": 32.752084912812734,
+        "R1_fa_per_hour_nondrone": 0.0,
+        "fa_reduction_R1_vs_R0": 1.0
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.17990530838508717,
+            -0.05913557446895338
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.11176343234518235,
+            -0.03863695451053426
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.2304381750379555,
+            -0.01317773932400037
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.2281328274136984,
+            0.025411435118302652
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.2913374653595269,
+            -0.08165244993513782
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.16147899421219747,
+            0.0008417677547564508
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.014287596616132601,
+            0.1362900889791975
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.43148839893100094,
+            -0.13528419872347777
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.2530169607464453,
+            -0.028448091801266773
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.09068119028276382,
+            -0.03309467022878881
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -4.274810687350361,
+            1.790563791409562
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.4545454545454546,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -49.390243902439025,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -115.68521691843664,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "noise_s15": {
+      "point": {
+        "mAP50": 0.16861434939897968,
+        "mAP50_95": 0.05720810691565907,
+        "AP50_Airplane": 0.1653967940383199,
+        "AP50_Bird": 0.0001968503937007874,
+        "AP50_Drone": 0.21167251872311893,
+        "AP50_Helicopter": 0.2971912344407791,
+        "Drone_P": 0.3910891089108911,
+        "Drone_R": 0.23372781065088757,
+        "Drone_F1": 0.2925925925925926,
+        "track_recall_pooled": 0.2355196770938446,
+        "idsw_per_1000_gt_frames": 0.9081735620585267,
+        "R0_event_recall": 0.9090909090909091,
+        "R1_event_recall": 0.6363636363636364,
+        "R0_fa_per_hour_nondrone": 376.6489764973465,
+        "R1_fa_per_hour_nondrone": 65.50416982562547,
+        "fa_reduction_R1_vs_R0": 0.8260869565217391
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.7650560578864773,
+            -0.581472583832405
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.37709740714061907,
+            -0.2478655039236201
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.8714094491731851,
+            -0.3881065312114071
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.9253992584737579,
+            -0.6159438190396932
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.7745806754057366,
+            -0.5164587558836302
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.8190602817595224,
+            -0.47500783848313155
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.5991087620054155,
+            -0.28515393435737446
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.8035714285714286,
+            -0.565597667638484
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.7116334746405123,
+            -0.46203548052048143
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.7766306480235006,
+            -0.5608853063828242
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -8.088168459159688,
+            -0.7131904582333524
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            -0.2727272727272727,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.6363636363636364,
+            -0.09090909090909094
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            195.8295557570263,
+            460.6964532483779
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -49.2479804117778,
+            82.59406546344447
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "jpeg_q50": {
+      "point": {
+        "mAP50": 0.7821217980901483,
+        "mAP50_95": 0.31368428673592064,
+        "AP50_Airplane": 0.7174978983933014,
+        "AP50_Bird": 0.6902332827264555,
+        "AP50_Drone": 0.8088850253090136,
+        "AP50_Helicopter": 0.9118709859318229,
+        "Drone_P": 0.803763440860215,
+        "Drone_R": 0.8846153846153846,
+        "Drone_F1": 0.8422535211267606,
+        "track_recall_pooled": 0.8963673057517659,
+        "idsw_per_1000_gt_frames": 8.072653884964682,
+        "R0_event_recall": 1.0,
+        "R1_event_recall": 1.0,
+        "R0_fa_per_hour_nondrone": 65.50416982562547,
+        "R1_fa_per_hour_nondrone": 16.376042456406367,
+        "fa_reduction_R1_vs_R0": 0.75
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.10008184100082082,
+            -0.02587872626181342
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.0719202714275739,
+            -0.026837033454247608
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.16354001853070582,
+            -0.04432636208268282
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.18259193368054777,
+            0.026884063368606652
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.10989392416222994,
+            -0.0040495360334668945
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.08022441541290616,
+            -0.0016240304790541592
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.06693526501497807,
+            0.01349032567155767
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.07624633431085048,
+            -0.005899705014749235
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.0670370106634063,
+            -0.0005583662566073324
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.027257010379492515,
+            0.0034416787431721823
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -0.40699581246125166,
+            7.518910125147354
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            0.0,
+            49.25546723983728
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -114.85870556061988,
+            32.90688951774127
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    },
+    "jpeg_q20": {
+      "point": {
+        "mAP50": 0.6186309905070475,
+        "mAP50_95": 0.24226389261160383,
+        "AP50_Airplane": 0.5740119089598295,
+        "AP50_Bird": 0.472017977230152,
+        "AP50_Drone": 0.5756445647376187,
+        "AP50_Helicopter": 0.8528495111005896,
+        "Drone_P": 0.776,
+        "Drone_R": 0.5739644970414202,
+        "Drone_F1": 0.6598639455782314,
+        "track_recall_pooled": 0.8312815338042382,
+        "idsw_per_1000_gt_frames": 7.568113017154389,
+        "R0_event_recall": 1.0,
+        "R1_event_recall": 0.8181818181818182,
+        "R0_fa_per_hour_nondrone": 32.752084912812734,
+        "R1_fa_per_hour_nondrone": 32.752084912812734,
+        "fa_reduction_R1_vs_R0": 0.0
+      },
+      "paired": {
+        "mAP50": {
+          "delta_ci95": [
+            -0.30316933877558894,
+            -0.12546223740819212
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "mAP50_95": {
+          "delta_ci95": [
+            -0.1701792928008221,
+            -0.07466857716774271
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Airplane": {
+          "delta_ci95": [
+            -0.3602059920104042,
+            -0.12531723443512177
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Bird": {
+          "delta_ci95": [
+            -0.4629873040340402,
+            -0.021288460008041733
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Drone": {
+          "delta_ci95": [
+            -0.41617045275673953,
+            -0.1406644034855616
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "AP50_Helicopter": {
+          "delta_ci95": [
+            -0.18329953573574775,
+            -0.022135779876322082
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_P": {
+          "delta_ci95": [
+            -0.1607338334384677,
+            0.06484980940153454
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_R": {
+          "delta_ci95": [
+            -0.5074183976261126,
+            -0.180473372781065
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "Drone_F1": {
+          "delta_ci95": [
+            -0.35005080228337115,
+            -0.09972113705210635
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "track_recall_pooled": {
+          "delta_ci95": [
+            -0.12632931154275473,
+            -0.03426075387487891
+          ],
+          "significant_degradation": true,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "idsw_per_1000_gt_frames": {
+          "delta_ci95": [
+            -1.321373512055667,
+            6.009631127766028
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_event_recall": {
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_event_recall": {
+          "delta_ci95": [
+            -0.4545454545454546,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R0_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -49.46564885496183,
+            0.0
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        },
+        "R1_fa_per_hour_nondrone": {
+          "delta_ci95": [
+            -114.44141689373296,
+            81.80609687237471
+          ],
+          "significant_degradation": false,
+          "reps_defined": 10000,
+          "reps_undefined": 0
+        }
+      }
+    }
+  }
+}

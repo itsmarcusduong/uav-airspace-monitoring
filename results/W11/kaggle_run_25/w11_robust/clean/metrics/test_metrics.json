@@ -1,0 +1,368 @@
+{
+  "protocol": "docs/w10/test_eval_protocol.md",
+  "split": "test",
+  "modality": "V",
+  "videos": 32,
+  "videos_by_class": {
+    "Airplane": 9,
+    "Bird": 4,
+    "Drone": 11,
+    "Helicopter": 8
+  },
+  "frames": 10027,
+  "images_stride10": 1018,
+  "gt_boxes_images": 993,
+  "ap_predictions": 7019,
+  "op_detections_conf_ge_0.25": 10487,
+  "detection": {
+    "ap": {
+      "mAP50": 0.8430282706196444,
+      "mAP50_95": 0.3626033221886031,
+      "per_class": {
+        "Airplane": {
+          "AP50": 0.821659832497801,
+          "AP50_95": 0.41934094912925673
+        },
+        "Bird": {
+          "AP50": 0.7380091643207407,
+          "AP50_95": 0.3140890947775065
+        },
+        "Drone": {
+          "AP50": 0.8665531489650804,
+          "AP50_95": 0.31745860496625083
+        },
+        "Helicopter": {
+          "AP50": 0.945890936694955,
+          "AP50_95": 0.39952463988139836
+        }
+      }
+    },
+    "ap_by_size": {
+      "small": {
+        "mAP50": 0.6854146235068288,
+        "mAP50_95": 0.2551113861538621,
+        "per_class": {
+          "Airplane": {
+            "AP50": 0.6898557741796575,
+            "AP50_95": 0.32330253896431105
+          },
+          "Bird": {
+            "AP50": 0.7663684730230683,
+            "AP50_95": 0.3198326632028114
+          },
+          "Drone": {
+            "AP50": 0.772063578728841,
+            "AP50_95": 0.26470369678141953
+          },
+          "Helicopter": {
+            "AP50": 0.5133706680957484,
+            "AP50_95": 0.11260664566690634
+          }
+        }
+      },
+      "medium": {
+        "mAP50": 0.7223836570994233,
+        "mAP50_95": 0.2804962168456746,
+        "per_class": {
+          "Airplane": {
+            "AP50": 0.7444619453996314,
+            "AP50_95": 0.35254851097337225
+          },
+          "Bird": {
+            "AP50": 0.42880713733055914,
+            "AP50_95": 0.18404412663416556
+          },
+          "Drone": {
+            "AP50": 0.8221087323078742,
+            "AP50_95": 0.24533552609054232
+          },
+          "Helicopter": {
+            "AP50": 0.8941568133596286,
+            "AP50_95": 0.34005670368461816
+          }
+        }
+      },
+      "large": {
+        "mAP50": 0.8901468586593865,
+        "mAP50_95": 0.46928804237989435,
+        "per_class": {
+          "Airplane": {
+            "AP50": 0.8144482619006305,
+            "AP50_95": 0.532519815364312
+          },
+          "Bird": null,
+          "Drone": null,
+          "Helicopter": {
+            "AP50": 0.9658454554181425,
+            "AP50_95": 0.4060562693954767
+          }
+        }
+      }
+    },
+    "op_conf": 0.25,
+    "op": {
+      "Airplane": {
+        "all": {
+          "tp": 230,
+          "fp": 50,
+          "gt": 287,
+          "P": 0.8214285714285714,
+          "R": 0.8013937282229965,
+          "F1": 0.8112874779541446
+        },
+        "small": {
+          "tp": 93,
+          "fp": 50,
+          "gt": 106,
+          "P": 0.6503496503496503,
+          "R": 0.8773584905660378,
+          "F1": 0.7469879518072289
+        },
+        "medium": {
+          "tp": 123,
+          "fp": 50,
+          "gt": 166,
+          "P": 0.7109826589595376,
+          "R": 0.7409638554216867,
+          "F1": 0.7256637168141593
+        },
+        "large": {
+          "tp": 14,
+          "fp": 50,
+          "gt": 15,
+          "P": 0.21875,
+          "R": 0.9333333333333333,
+          "F1": 0.35443037974683544
+        }
+      },
+      "Bird": {
+        "all": {
+          "tp": 99,
+          "fp": 72,
+          "gt": 112,
+          "P": 0.5789473684210527,
+          "R": 0.8839285714285714,
+          "F1": 0.6996466431095406
+        },
+        "small": {
+          "tp": 85,
+          "fp": 72,
+          "gt": 88,
+          "P": 0.5414012738853503,
+          "R": 0.9659090909090909,
+          "F1": 0.6938775510204082
+        },
+        "medium": {
+          "tp": 14,
+          "fp": 72,
+          "gt": 24,
+          "P": 0.16279069767441862,
+          "R": 0.5833333333333334,
+          "F1": 0.2545454545454546
+        },
+        "large": {
+          "tp": 0,
+          "fp": 72,
+          "gt": 0,
+          "P": 0.0,
+          "R": null,
+          "F1": null
+        }
+      },
+      "Drone": {
+        "all": {
+          "tp": 312,
+          "fp": 63,
+          "gt": 338,
+          "P": 0.832,
+          "R": 0.9230769230769231,
+          "F1": 0.8751753155680224
+        },
+        "small": {
+          "tp": 170,
+          "fp": 63,
+          "gt": 190,
+          "P": 0.7296137339055794,
+          "R": 0.8947368421052632,
+          "F1": 0.8037825059101655
+        },
+        "medium": {
+          "tp": 142,
+          "fp": 63,
+          "gt": 148,
+          "P": 0.6926829268292682,
+          "R": 0.9594594594594594,
+          "F1": 0.8045325779036826
+        },
+        "large": {
+          "tp": 0,
+          "fp": 63,
+          "gt": 0,
+          "P": 0.0,
+          "R": null,
+          "F1": null
+        }
+      },
+      "Helicopter": {
+        "all": {
+          "tp": 216,
+          "fp": 17,
+          "gt": 256,
+          "P": 0.927038626609442,
+          "R": 0.84375,
+          "F1": 0.8834355828220858
+        },
+        "small": {
+          "tp": 8,
+          "fp": 17,
+          "gt": 12,
+          "P": 0.32,
+          "R": 0.6666666666666666,
+          "F1": 0.43243243243243246
+        },
+        "medium": {
+          "tp": 98,
+          "fp": 17,
+          "gt": 129,
+          "P": 0.8521739130434782,
+          "R": 0.7596899224806202,
+          "F1": 0.8032786885245902
+        },
+        "large": {
+          "tp": 110,
+          "fp": 17,
+          "gt": 115,
+          "P": 0.8661417322834646,
+          "R": 0.9565217391304348,
+          "F1": 0.9090909090909091
+        }
+      }
+    },
+    "gt_by_size": {
+      "small": 396,
+      "medium": 467,
+      "large": 130
+    },
+    "confusion_w7": {
+      "Airplane->Airplane": 220,
+      "Airplane->Bird": 8,
+      "Airplane->Drone": 22,
+      "Airplane->Helicopter": 3,
+      "Airplane->bo_sot": 34,
+      "Bird->Airplane": 4,
+      "Bird->Bird": 98,
+      "Bird->Helicopter": 8,
+      "Bird->bo_sot": 2,
+      "Drone->Airplane": 1,
+      "Drone->Bird": 2,
+      "Drone->Drone": 312,
+      "Drone->bo_sot": 23,
+      "Helicopter->Airplane": 6,
+      "Helicopter->Helicopter": 213,
+      "Helicopter->bo_sot": 37,
+      "nen->Airplane": 49,
+      "nen->Bird": 63,
+      "nen->Drone": 41,
+      "nen->Helicopter": 9
+    }
+  },
+  "tracking": {
+    "all": {
+      "gt_frames": 9910,
+      "matched_frames": 9000,
+      "track_recall_pooled": 0.9081735620585267,
+      "id_switches": 50,
+      "idsw_per_1000_gt_frames": 5.045408678102926,
+      "fragments": 130
+    },
+    "Airplane": {
+      "gt_frames": 2833,
+      "matched_frames": 2539,
+      "track_recall_pooled": 0.8962230850688316,
+      "id_switches": 25,
+      "idsw_per_1000_gt_frames": 8.824567596187787,
+      "fragments": 33
+    },
+    "Bird": {
+      "gt_frames": 1136,
+      "matched_frames": 1105,
+      "track_recall_pooled": 0.9727112676056338,
+      "id_switches": 11,
+      "idsw_per_1000_gt_frames": 9.683098591549296,
+      "fragments": 16
+    },
+    "Drone": {
+      "gt_frames": 3421,
+      "matched_frames": 3191,
+      "track_recall_pooled": 0.9327681964337913,
+      "id_switches": 0,
+      "idsw_per_1000_gt_frames": 0.0,
+      "fragments": 65
+    },
+    "Helicopter": {
+      "gt_frames": 2520,
+      "matched_frames": 2165,
+      "track_recall_pooled": 0.8591269841269841,
+      "id_switches": 14,
+      "idsw_per_1000_gt_frames": 5.555555555555555,
+      "fragments": 16
+    }
+  },
+  "alerts": {
+    "roi": "center_hex",
+    "point": "center",
+    "events": 11,
+    "hours_nondrone": 0.061064814814814815,
+    "R0": {
+      "detected": 11,
+      "event_recall": 1.0,
+      "alerts": 14,
+      "matched_alerts": 11,
+      "false_alerts_drone_videos": 0,
+      "false_alerts_nondrone": 3,
+      "false_alerts_per_hour_nondrone": 49.12812736921911,
+      "latency_median_s": -0.03333333333333333,
+      "latency_events": 11
+    },
+    "R1": {
+      "detected": 11,
+      "event_recall": 1.0,
+      "alerts": 14,
+      "matched_alerts": 11,
+      "false_alerts_drone_videos": 0,
+      "false_alerts_nondrone": 3,
+      "false_alerts_per_hour_nondrone": 49.12812736921911,
+      "latency_median_s": 0.23333333333333334,
+      "latency_events": 11
+    },
+    "fa_reduction_R1_vs_R0": 0.0,
+    "hours_all": 0.09284259259259259,
+    "neg_eval_source": "svanstrom_test"
+  },
+  "adr0005": {
+    "drone_ap50_ge_0.80": true,
+    "drone_precision_ge_0.85": false,
+    "drone_recall_ge_0.85": true,
+    "fa_reduction_R1_vs_R0_ge_0.30": false,
+    "R1_event_recall_drop_le_0.05": true
+  },
+  "point": {
+    "mAP50": 0.8430282706196444,
+    "mAP50_95": 0.3626033221886031,
+    "AP50_Airplane": 0.821659832497801,
+    "AP50_Bird": 0.7380091643207407,
+    "AP50_Drone": 0.8665531489650804,
+    "AP50_Helicopter": 0.945890936694955,
+    "Drone_P": 0.832,
+    "Drone_R": 0.9230769230769231,
+    "Drone_F1": 0.8751753155680224,
+    "track_recall_pooled": 0.9081735620585267,
+    "idsw_per_1000_gt_frames": 5.045408678102926,
+    "R0_event_recall": 1.0,
+    "R1_event_recall": 1.0,
+    "R0_fa_per_hour_nondrone": 49.12812736921911,
+    "R1_fa_per_hour_nondrone": 49.12812736921911,
+    "fa_reduction_R1_vs_R0": 0.0
+  },
+  "bootstrap": null
+}

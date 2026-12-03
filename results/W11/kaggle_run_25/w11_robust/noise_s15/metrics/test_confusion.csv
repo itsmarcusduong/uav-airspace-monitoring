@@ -1,0 +1,14 @@
+gt,pred,count
+Airplane,Airplane,22
+Airplane,Drone,81
+Airplane,bo_sot,184
+Bird,bo_sot,112
+Drone,Airplane,4
+Drone,Drone,79
+Drone,bo_sot,255
+Helicopter,Drone,2
+Helicopter,Helicopter,36
+Helicopter,bo_sot,218
+nen,Airplane,3
+nen,Drone,40
+nen,Helicopter,2

@@ -1,0 +1,59 @@
+{
+  "plan": "docs/w11/W11_PLAN.md muc B",
+  "split": "test",
+  "config": "C0",
+  "gate": {
+    "track_rows_run24": 10469,
+    "matched": 10469,
+    "rate": 1.0,
+    "events_run24": 14,
+    "events_e1pipe": 14,
+    "events_identical": true,
+    "pass": true
+  },
+  "timing": {
+    "reps": [
+      1,
+      2,
+      3
+    ],
+    "fps_median": 90.763,
+    "fps_min": 89.288,
+    "fps_max": 91.689,
+    "p95_total_median": 12.018,
+    "p95_total_min": 11.811,
+    "p95_total_max": 12.171,
+    "p50_total_median": 10.821,
+    "stage_p50_median_ms": {
+      "decode": 0.389,
+      "detect": 9.735,
+      "track": 0.547,
+      "alert": 0.031,
+      "persist": 0.055,
+      "total": 10.821
+    },
+    "gpu_peak_mb_max": 69.5
+  },
+  "nfr1": {
+    "fps_ge_15": true,
+    "p95_le_500ms": true,
+    "pass": true
+  },
+  "stability": {
+    "tag": "w11_C0_rep1_stab",
+    "minutes": 60.04,
+    "rss_min10": 1457.5,
+    "rss_last": 1461.4,
+    "rss_ratio": 1.0027,
+    "errors": null,
+    "pass": true,
+    "rss_slope_mb_per_min": 0.0866,
+    "latency_to_disk": true
+  },
+  "w9_val_reference": {
+    "fps_median": 89.3,
+    "p95_total_median": 12.1,
+    "rss_slope_mb_per_min": 1.76,
+    "source": "results/W09/benchmark/benchmark_summary.json, rss_growth_check.json"
+  }
+}

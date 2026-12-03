@@ -1,0 +1,59 @@
+[{"stream_name":"stderr","time":5.795201242,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.795237604,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.550369077,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.550398676,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.550408946,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.550411658,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.10665238,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.106701025,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.106707204,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.106711732,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.229651624,"data":"TOOLS /kaggle/input/datasets/minhquangdng/e1-w9-tools | commit 0dab67762683 | mo hinh e1-yolo-v1 yolo11n_640_s20261030 a3de1e0195e4\n"}
+,{"stream_name":"stdout","time":16.229687854,"data":"freeze_w11: PASS\n"}
+,{"stream_name":"stdout","time":16.229691095,"data":"\n"}
+,{"stream_name":"stdout","time":26.635156198,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":26.635182989,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":26.635188036,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.\n"}
+,{"stream_name":"stdout","time":26.889133604,"data":"ultralytics 8.4.183 | cuda True\n"}
+,{"stream_name":"stdout","time":31.352191312,"data":"DATA_ROOT /kaggle/input | WEIGHTS /kaggle/input/notebooks/minhquangdng/e1-w5-run13/runs/yolo11n_640_s20261030/weights/best.pt\n"}
+,{"stream_name":"stderr","time":161.659412706,"data":"INFO w11_C0_rep1: 10027 frame, FPS 90.763, p95 total 12.018 ms\n"}
+,{"stream_name":"stderr","time":161.863401065,"data":"INFO w11_C0_rep1: 10027 frame, FPS 90.763, p95 total 12.018 ms\n"}
+,{"stream_name":"stderr","time":161.863427452,"data":"\n"}
+,{"stream_name":"stderr","time":161.863432674,"data":"INFO w11_C0_rep1: 10027 frame, FPS 90.763, p95 total 12.018 ms\n"}
+,{"stream_name":"stdout","time":165.770274282,"data":"rep 1: ma 0, 10027 frame, FPS 90.763, p95 total 12.018 ms\n"}
+,{"stream_name":"stderr","time":282.712932592,"data":"INFO w11_C0_rep2: 10027 frame, FPS 89.288, p95 total 12.171 ms\n"}
+,{"stream_name":"stderr","time":282.917289146,"data":"INFO w11_C0_rep2: 10027 frame, FPS 89.288, p95 total 12.171 ms\n"}
+,{"stream_name":"stderr","time":282.917317675,"data":"\n"}
+,{"stream_name":"stderr","time":282.917322508,"data":"INFO w11_C0_rep2: 10027 frame, FPS 89.288, p95 total 12.171 ms\n"}
+,{"stream_name":"stdout","time":283.819482878,"data":"rep 2: ma 0, 10027 frame, FPS 89.288, p95 total 12.171 ms\n"}
+,{"stream_name":"stderr","time":397.798841186,"data":"INFO w11_C0_rep3: 10027 frame, FPS 91.689, p95 total 11.811 ms\n"}
+,{"stream_name":"stderr","time":398.003183111,"data":"INFO w11_C0_rep3: 10027 frame, FPS 91.689, p95 total 11.811 ms\n"}
+,{"stream_name":"stderr","time":398.003214876,"data":"\n"}
+,{"stream_name":"stderr","time":398.003219735,"data":"INFO w11_C0_rep3: 10027 frame, FPS 91.689, p95 total 11.811 ms\n"}
+,{"stream_name":"stdout","time":398.639221182,"data":"rep 3: ma 0, 10027 frame, FPS 91.689, p95 total 11.811 ms\n"}
+,{"stream_name":"stderr","time":4005.745738358,"data":"INFO w11_C0_rep1_stab: 328675 frame, FPS 91.289, p95 total 11.882 ms\n"}
+,{"stream_name":"stderr","time":4005.951665999,"data":"INFO w11_C0_rep1_stab: 328675 frame, FPS 91.289, p95 total 11.882 ms\n"}
+,{"stream_name":"stderr","time":4005.951700233,"data":"\n"}
+,{"stream_name":"stderr","time":4005.951705486,"data":"INFO w11_C0_rep1_stab: 328675 frame, FPS 91.289, p95 total 11.882 ms\n"}
+,{"stream_name":"stdout","time":4006.645195771,"data":"{\n"}
+,{"stream_name":"stdout","time":4006.645239253,"data":" \"minutes\": 60.04,\n"}
+,{"stream_name":"stdout","time":4006.645244021,"data":" \"rss_min10\": 1457.5,\n"}
+,{"stream_name":"stdout","time":4006.645247198,"data":" \"rss_last\": 1461.4,\n"}
+,{"stream_name":"stdout","time":4006.645250247,"data":" \"rss_ratio\": 1.0027,\n"}
+,{"stream_name":"stdout","time":4006.645253108,"data":" \"errors\": null\n"}
+,{"stream_name":"stdout","time":4006.645256029,"data":"}\n"}
+,{"stream_name":"stdout","time":4006.645273145,"data":"[{'minute': 57.74, 'rss_mb': 1461.3, 'gpu_alloc_mb': 42.0}, {'minute': 58.77, 'rss_mb': 1461.3, 'gpu_alloc_mb': 42.0}, {'minute': 59.8, 'rss_mb': 1461.4, 'gpu_alloc_mb': 42.0}]\n"}
+,{"stream_name":"stdout","time":4006.645278625,"data":"PASS w11 bench: 3 lan + on dinh 60 phut, commit 0dab67762683\n"}
+,{"stream_name":"stdout","time":4006.671437269,"data":"     0.9 MB  sha256=47d9c9834da374de  /kaggle/working/w11_C0_rep1_evidence.zip\n"}
+,{"stream_name":"stdout","time":4006.67146634,"data":"     4.2 MB  sha256=06a8faba9b5a6a26  /kaggle/working/w11_C0_rep1_stab_evidence.zip\n"}
+,{"stream_name":"stdout","time":4006.671472085,"data":"     0.1 MB  sha256=1a3d28b5f68b5421  /kaggle/working/w11_C0_rep2_evidence.zip\n"}
+,{"stream_name":"stdout","time":4006.671476354,"data":"     0.1 MB  sha256=90c35aebf7b0a418  /kaggle/working/w11_C0_rep3_evidence.zip\n"}
+,{"stream_name":"stderr","time":4009.644979331,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4009.645008987,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4009.776129493,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4009.776172514,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4010.512764817,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4010.59104585,"data":"[NbConvertApp] Writing 14971 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4013.153072988,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4013.673610855,"data":"[NbConvertApp] Writing 307903 bytes to __results__.html\n"}
+]
