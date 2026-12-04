@@ -1,0 +1,28 @@
+{
+  "freeze": {
+    "status": "OK"
+  },
+  "inputs": {
+    "status": "OK"
+  },
+  "antiuav300": {
+    "status": "OK",
+    "seconds": 374.3,
+    "items": 91,
+    "images": 8545,
+    "subset_dir": "e1-antiuav300-test",
+    "subset_files": 182,
+    "source_zip": "Anti-UAV-RGBT.zip",
+    "source_bytes": 6037566331,
+    "source_sha256": "ed7d80bbd8ca8e01ea784c64eb0782eae8b3a1572177535c0fada9beb53fdca8",
+    "subset_manifest_sha256": "b1076e8cae91e4a5203309d7f3785ad7e2caba98b596674ebda7ec8ec31e5771",
+    "excluded_invalid_frames_listed": 25,
+    "excluded_invalid_frames_sampled": 2,
+    "AP50_Drone": 0.00517,
+    "Drone_R_at_0.25": 0.006136,
+    "any_class_R_at_0.25": 0.217881,
+    "exist0_frames": 559,
+    "exist0_frames_with_drone_ge_0.25": 445,
+    "exist0_frac_with_drone": 0.796064
+  }
+}

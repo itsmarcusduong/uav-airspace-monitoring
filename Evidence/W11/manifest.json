@@ -1,0 +1,142 @@
+{
+  "week": "W11",
+  "milestone": "Tuan11",
+  "repo_commit": "3016a7d8b809be4cd86a6787a32ea1832fd1c731",
+  "generated_at": "2026-12-04T08:04:44+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b13ccdc44cf797e09d21020e1d2786557d4c777c5000ce48e76d55dae61e5ded",
+      "bytes": 2492
+    },
+    {
+      "path": "figures/fig_w11_bench.png",
+      "sha256": "da9665619b01e4ac6171bca0d46bda4de36fa293eaaa60ecd5982726503bcb89",
+      "bytes": 82521
+    },
+    {
+      "path": "figures/fig_w11_ood.png",
+      "sha256": "e3dad8ce300a49ebbb508cf1fb02619d32ebfd0a530be54d6e9ff5afb3f54edb",
+      "bytes": 104186
+    },
+    {
+      "path": "figures/fig_w11_robust.png",
+      "sha256": "5e001b19b4534cc7b877b6118323d293ea623b3856576e229f3e9d7a4b82d267",
+      "bytes": 102159
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "a2866e24267ea68c81e13e9df4b99ea9096575d42117a83900e8e20bfcdb14cc",
+      "bytes": 16605
+    },
+    {
+      "path": "test-results.json",
+      "sha256": "9279fe4d193fe095a298beb5a38e71324c245b6d4e581ddb8716359b1569d8a0",
+      "bytes": 49025
+    },
+    {
+      "path": "test-results.xml",
+      "sha256": "581e55df75e8aafd5cea87f238edd8c3b9c3ebe213f7a991bd1e0bcc4858f97c",
+      "bytes": 25477
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/manifests/freeze_w11.json",
+      "sha256": "b77f8857b16c7c62791d1d87988e2166eb875de57140cdfc91cb4e44f3c3791c"
+    },
+    {
+      "path": "data/manifests/license_matrix.csv",
+      "sha256": "f51f7001a47026cb66648f854dce330b70657fad99a24bc4fa9bb942464ef294"
+    },
+    {
+      "path": "results/W11/benchmark/benchmark_summary.json",
+      "sha256": "e78ed1e2ac2189eb444da8a76023323b0516e6c986a287a193a91a8e35a3ab1f"
+    },
+    {
+      "path": "results/W11/fig_w11_bench.png",
+      "sha256": "da9665619b01e4ac6171bca0d46bda4de36fa293eaaa60ecd5982726503bcb89"
+    },
+    {
+      "path": "results/W11/fig_w11_ood.png",
+      "sha256": "e3dad8ce300a49ebbb508cf1fb02619d32ebfd0a530be54d6e9ff5afb3f54edb"
+    },
+    {
+      "path": "results/W11/fig_w11_robust.png",
+      "sha256": "5e001b19b4534cc7b877b6118323d293ea623b3856576e229f3e9d7a4b82d267"
+    },
+    {
+      "path": "results/W11/kaggle_run_25/w11_robust/stage_status.json",
+      "sha256": "b61b5ba06bf934453cf442017171fabf2054a5019a6c68e9987b44259a01fb09"
+    },
+    {
+      "path": "results/W11/kaggle_run_26/w11_C0_rep1/inputs.json",
+      "sha256": "11d1fc45ddc411ce3a6516db25605d451d622a8724b6d15e0d4fdc02f439986d"
+    },
+    {
+      "path": "results/W11/kaggle_run_26/w11_C0_rep1_stab/inputs.json",
+      "sha256": "5aee17cd0a795e83c64208bf4e2bab3c98615f6205fca993aed37d41b2c8b727"
+    },
+    {
+      "path": "results/W11/kaggle_run_26/w11_C0_rep2/inputs.json",
+      "sha256": "1e37adadc4a195f283adc3a996e60f873db13caed3c0c9e73bac45aa7a96952a"
+    },
+    {
+      "path": "results/W11/kaggle_run_26/w11_C0_rep3/inputs.json",
+      "sha256": "ec6b28d28f5b159d3ff81915fee761a7ac7f81b7253afb2f8475f2f9bcd9cdc4"
+    },
+    {
+      "path": "results/W11/kaggle_run_27/w11_ood/stage_status.json",
+      "sha256": "8bbc8726859e5a80c2d019573abbe2f016d60972513f1afb52d4ceeb5b44713c"
+    },
+    {
+      "path": "results/W11/kaggle_run_27b/w11_ood/stage_status.json",
+      "sha256": "b6158139bd7efa2cff40865d7a0359b0b1543a69d486134e74eb421b1d868f4e"
+    },
+    {
+      "path": "results/W11/kaggle_run_27c/ACTIONS_OUTPUT_MANIFEST.json",
+      "sha256": "63b8cb908d789e9419bec019f060f3393708f3c94401bf36a85e1e35e25b23ca"
+    },
+    {
+      "path": "results/W11/kaggle_run_27c/w11_ood/antiuav300/ood_metrics.json",
+      "sha256": "42c557f124f34327e1898d740ef868cf568b3b9030df5d3e4de55124ebdfa448"
+    },
+    {
+      "path": "results/W11/kaggle_run_27c/w11_ood/inputs.json",
+      "sha256": "1c89060b35f57f05423d68a0c01d6dba766e1bcd0c41c2fb2aa1ab1c20a35807"
+    },
+    {
+      "path": "results/W11/kaggle_run_27c/w11_ood/stage_status.json",
+      "sha256": "1c4f84d00288fdbb1fca85bd217c73cafbcee5ec9368b33bf3c64575f30a53ca"
+    },
+    {
+      "path": "results/W11/kaggle_run_27d/ACTIONS_OUTPUT_MANIFEST.json",
+      "sha256": "db042eb4dc6b4758b1d8ef5f664b755493d14c7b8eabd703634f8c379e8d9530"
+    },
+    {
+      "path": "results/W11/kaggle_run_27d/w11_ood/inputs.json",
+      "sha256": "3438e38cf1151f9a2451d8f8b5b98815b69cc86929e4a56c57d0ac9d4f30056a"
+    },
+    {
+      "path": "results/W11/kaggle_run_27d/w11_ood/stage_status.json",
+      "sha256": "eb2050d6064b35f6dce8524558581d1c50046303a58b8056207a951459f56d36"
+    },
+    {
+      "path": "results/W11/kaggle_run_27d/w11_ood/uavdb/ood_metrics.json",
+      "sha256": "be9f088558cd5a707747b73ca7bcc822dcec6cc6469957e860927cfaa2404663"
+    },
+    {
+      "path": "results/W11/ood/ood_explore_antiuav300.json",
+      "sha256": "f41045fc4d4f5130d6c25c4b665f267d4ae2c463192930563d8312d7a48c39cd"
+    },
+    {
+      "path": "results/W11/ood/ood_explore_uavdb.json",
+      "sha256": "b12217494aed0507dae7ff5d0c9cfc3dc7cde9efa698abf3a979e8d3c1506359"
+    },
+    {
+      "path": "results/W11/robustness/robustness_summary.json",
+      "sha256": "095c87de6bff43231dd86ce6cee665ca7195bde01aec82d21205cb3a75b369a0"
+    }
+  ],
+  "external_artifacts": []
+}
