@@ -1,0 +1,81 @@
+[{"stream_name":"stderr","time":5.863253258,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.863303523,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.604360024,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.604390252,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.604395162,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.60440335,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.140748268,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.140772145,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.1407754820000005,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.1407779399999995,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.375115831,"data":"TOOLS /kaggle/input/datasets/minhquangdng/e1-w9-tools | commit 656c22bb1829 | mo hinh e1-yolo-v1 yolo11n_640_s20261030 a3de1e0195e4\n"}
+,{"stream_name":"stdout","time":12.375154,"data":"freeze_w11: PASS\n"}
+,{"stream_name":"stdout","time":12.375158716,"data":"\n"}
+,{"stream_name":"stdout","time":23.139763611,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":23.139787103,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":23.139795494,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.\n"}
+,{"stream_name":"stdout","time":23.393247776,"data":"ultralytics 8.4.183 | cuda True\n"}
+,{"stream_name":"stdout","time":25.057423669,"data":"WEIGHTS /kaggle/input/notebooks/minhquangdng/e1-w5-run13/runs/yolo11n_640_s20261030/weights/best.pt\n"}
+,{"stream_name":"stdout","time":25.057452952,"data":"dia trong /tmp: 2513 GB\n"}
+,{"stream_name":"stdout","time":26.190023784,"data":"Anti-UAV300: tai tu Google Drive (gdown)\n"}
+,{"stream_name":"stderr","time":3941.12925155,"data":"INFO [uavdb] 0/4578 anh\n"}
+,{"stream_name":"stderr","time":3941.335318617,"data":"INFO [uavdb] 0/4578 anh\n"}
+,{"stream_name":"stderr","time":3941.335351693,"data":"\n"}
+,{"stream_name":"stderr","time":3941.335355828,"data":"INFO [uavdb] 0/4578 anh\n"}
+,{"stream_name":"stderr","time":3952.464740802,"data":"INFO [uavdb] 500/4578 anh\n"}
+,{"stream_name":"stderr","time":3952.667437246,"data":"INFO [uavdb] 500/4578 anh\n"}
+,{"stream_name":"stderr","time":3952.667471568,"data":"\n"}
+,{"stream_name":"stderr","time":3952.667477127,"data":"INFO [uavdb] 500/4578 anh\n"}
+,{"stream_name":"stderr","time":3963.981647934,"data":"INFO [uavdb] 1000/4578 anh\n"}
+,{"stream_name":"stderr","time":3964.184344813,"data":"INFO [uavdb] 1000/4578 anh\n"}
+,{"stream_name":"stderr","time":3964.18437768,"data":"\n"}
+,{"stream_name":"stderr","time":3964.184384153,"data":"INFO [uavdb] 1000/4578 anh\n"}
+,{"stream_name":"stderr","time":3975.442960055,"data":"INFO [uavdb] 1500/4578 anh\n"}
+,{"stream_name":"stderr","time":3975.646529178,"data":"INFO [uavdb] 1500/4578 anh\n"}
+,{"stream_name":"stderr","time":3975.646563443,"data":"\n"}
+,{"stream_name":"stderr","time":3975.646569314,"data":"INFO [uavdb] 1500/4578 anh\n"}
+,{"stream_name":"stderr","time":3987.074200656,"data":"INFO [uavdb] 2000/4578 anh\n"}
+,{"stream_name":"stderr","time":3987.276478181,"data":"INFO [uavdb] 2000/4578 anh\n"}
+,{"stream_name":"stderr","time":3987.276508566,"data":"\n"}
+,{"stream_name":"stderr","time":3987.276513595,"data":"INFO [uavdb] 2000/4578 anh\n"}
+,{"stream_name":"stderr","time":3999.25482143,"data":"INFO [uavdb] 2500/4578 anh\n"}
+,{"stream_name":"stderr","time":3999.456908069,"data":"INFO [uavdb] 2500/4578 anh\n"}
+,{"stream_name":"stderr","time":3999.456939427,"data":"\n"}
+,{"stream_name":"stderr","time":3999.456954844,"data":"INFO [uavdb] 2500/4578 anh\n"}
+,{"stream_name":"stderr","time":4011.360938309,"data":"INFO [uavdb] 3000/4578 anh\n"}
+,{"stream_name":"stderr","time":4011.56457054,"data":"INFO [uavdb] 3000/4578 anh\n"}
+,{"stream_name":"stderr","time":4011.56459842,"data":"\n"}
+,{"stream_name":"stderr","time":4011.564603592,"data":"INFO [uavdb] 3000/4578 anh\n"}
+,{"stream_name":"stderr","time":4023.483819438,"data":"INFO [uavdb] 3500/4578 anh\n"}
+,{"stream_name":"stderr","time":4023.686053435,"data":"INFO [uavdb] 3500/4578 anh\n"}
+,{"stream_name":"stderr","time":4023.686088791,"data":"\n"}
+,{"stream_name":"stderr","time":4023.686092868,"data":"INFO [uavdb] 3500/4578 anh\n"}
+,{"stream_name":"stderr","time":4035.619152994,"data":"INFO [uavdb] 4000/4578 anh\n"}
+,{"stream_name":"stderr","time":4035.821283543,"data":"INFO [uavdb] 4000/4578 anh\n"}
+,{"stream_name":"stderr","time":4035.82131544,"data":"\n"}
+,{"stream_name":"stderr","time":4035.821320505,"data":"INFO [uavdb] 4000/4578 anh\n"}
+,{"stream_name":"stderr","time":4046.074329091,"data":"INFO [uavdb] 4500/4578 anh\n"}
+,{"stream_name":"stderr","time":4046.279787258,"data":"INFO [uavdb] 4500/4578 anh\n"}
+,{"stream_name":"stderr","time":4046.27981498,"data":"\n"}
+,{"stream_name":"stderr","time":4046.279821671,"data":"INFO [uavdb] 4500/4578 anh\n"}
+,{"stream_name":"stderr","time":4048.005549552,"data":"INFO uavdb: {\"status\": \"OK\", \"seconds\": 4019.4, \"items\": 4578, \"images\": 4578, \"zip\": \"uavdb_datasets.zip\", \"bytes\": 6475234561, \"sha256\": \"b6b5f52c8d38599036ccbb5ca50e6160912dd3aa7c5cccf30934e978fbca744d\", \"md5\": \"bfffc3a80cc43ff0d88c7cb28c75e978\", \"AP50_Drone\": 0.000313, \"Drone_R_at_0.25\": 0.003495, \"any_class_R_at_0.25\": 0.011796, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with\n"}
+,{"stream_name":"stderr","time":4048.04882935,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (1.1 MB)\n"}
+,{"stream_name":"stderr","time":4048.208334987,"data":"INFO uavdb: {\"status\": \"OK\", \"seconds\": 4019.4, \"items\": 4578, \"images\": 4578, \"zip\": \"uavdb_datasets.zip\", \"bytes\": 6475234561, \"sha256\": \"b6b5f52c8d38599036ccbb5ca50e6160912dd3aa7c5cccf30934e978fbca744d\", \"md5\": \"bfffc3a80cc43ff0d88c7cb28c75e978\", \"AP50_Drone\": 0.000313, \"Drone_R_at_0.25\": 0.003495, \"any_class_R_at_0.25\": 0.011796, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with\n"}
+,{"stream_name":"stderr","time":4048.208371675,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (1.1 MB)\n"}
+,{"stream_name":"stderr","time":4048.208375656,"data":"\n"}
+,{"stream_name":"stderr","time":4048.20837877,"data":"INFO uavdb: {\"status\": \"OK\", \"seconds\": 4019.4, \"items\": 4578, \"images\": 4578, \"zip\": \"uavdb_datasets.zip\", \"bytes\": 6475234561, \"sha256\": \"b6b5f52c8d38599036ccbb5ca50e6160912dd3aa7c5cccf30934e978fbca744d\", \"md5\": \"bfffc3a80cc43ff0d88c7cb28c75e978\", \"AP50_Drone\": 0.000313, \"Drone_R_at_0.25\": 0.003495, \"any_class_R_at_0.25\": 0.011796, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with\n"}
+,{"stream_name":"stderr","time":4048.208412387,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (1.1 MB)\n"}
+,{"stream_name":"stdout","time":4051.616247361,"data":"freeze      OK  {}\n"}
+,{"stream_name":"stdout","time":4051.616282475,"data":"inputs      OK  {}\n"}
+,{"stream_name":"stdout","time":4051.616287906,"data":"uavdb       OK  {\"images\": 4578, \"AP50_Drone\": 0.000313, \"Drone_R_at_0.25\": 0.003495, \"any_class_R_at_0.25\": 0.011796}\n"}
+,{"stream_name":"stdout","time":4051.616292712,"data":"PASS w11 ood: 1/1 nguon OK (uavdb), commit 656c22bb1829\n"}
+,{"stream_name":"stdout","time":4051.631135239,"data":"     1.1 MB  sha256=fdd7b72cfaa06461  /kaggle/working/w11_ood_evidence.zip\n"}
+,{"stream_name":"stderr","time":4054.595728961,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4054.595755472,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4054.732088676,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4054.732114305,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4055.458152508,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4055.532569493,"data":"[NbConvertApp] Writing 13660 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4058.013659432,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4058.516008068,"data":"[NbConvertApp] Writing 303854 bytes to __results__.html\n"}
+]

@@ -305,3 +305,14 @@ def test_actions_wait_and_fetch_follows_manual_rerun_after_cancel(tmp_path, monk
     assert ak.wait_and_fetch("u/e1-w9-run24-test", a) == 0
     man = json.loads((tmp_path / "ACTIONS_OUTPUT_MANIFEST.json").read_text())
     assert "complete" in man["final_status"] and man["files"][0]["path"] == "w10_test_evidence.zip"
+
+
+def test_actions_fetch_fails_when_stage_failed(tmp_path):
+    """An review #195: notebook COMPLETE nhung stage_status co nguon FAILED -> Actions phai do (exit 1)."""
+    import actions_kaggle_run as ak
+    res = tmp_path / "kernel_output"
+    (res / "w11_ood").mkdir(parents=True)
+    (res / "w11_ood/stage_status.json").write_text(json.dumps({"freeze": {"status": "OK"}, "antiuav300": {"status": "FAILED", "error": "gdown"}}))
+    assert ak.failed_stages(res) == ["w11_ood/stage_status.json:antiuav300: gdown"]
+    (res / "w11_ood/stage_status.json").write_text(json.dumps({"freeze": {"status": "OK"}, "uavdb": {"status": "OK"}}))
+    assert ak.failed_stages(res) == []
