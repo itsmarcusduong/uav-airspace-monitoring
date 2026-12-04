@@ -1,0 +1,56 @@
+{
+  "job": "run27_ood_local",
+  "commit": "616c2ca228b6ed33406cfb15d17cb4a14603eebc",
+  "tag": "c",
+  "kernel": "minhquangdng/e1-w9-run27-ood-local-c",
+  "final_status": "minhquangdng/e1-w9-run27-ood-local-c has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "47238898542",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": "e1-w9-run27-ood-local-c.log",
+      "bytes": 38998,
+      "sha256": "bdd4c61e55e50acfa031ee77b39fedd7d39452c68e4c1a1f03091a17e481f91b"
+    },
+    {
+      "path": "w11_ood/antiuav300/gt.csv.gz",
+      "bytes": 72784,
+      "sha256": "01aff9e7a1e590b525f22af5aeddf0559f12b365566da86848bbe8077d946929"
+    },
+    {
+      "path": "w11_ood/antiuav300/images.csv",
+      "bytes": 691296,
+      "sha256": "1a69bdb465aec42771a49aad8bf9a45f85d372559ff9e43193417c00e785fab2"
+    },
+    {
+      "path": "w11_ood/antiuav300/inventory.json",
+      "bytes": 4807,
+      "sha256": "9dc678ef2604bfec40a77eb115ae8945ea002b67764066549420bf7f8d21602d"
+    },
+    {
+      "path": "w11_ood/antiuav300/ood_metrics.json",
+      "bytes": 8067,
+      "sha256": "42c557f124f34327e1898d740ef868cf568b3b9030df5d3e4de55124ebdfa448"
+    },
+    {
+      "path": "w11_ood/antiuav300/preds.csv.gz",
+      "bytes": 4730567,
+      "sha256": "4bbfe8793200ff4a87c220ecad1a20528df1fba22777d7bf30ed6507e91a2f46"
+    },
+    {
+      "path": "w11_ood/inputs.json",
+      "bytes": 1113,
+      "sha256": "1c89060b35f57f05423d68a0c01d6dba766e1bcd0c41c2fb2aa1ab1c20a35807"
+    },
+    {
+      "path": "w11_ood/stage_status.json",
+      "bytes": 795,
+      "sha256": "1c4f84d00288fdbb1fca85bd217c73cafbcee5ec9368b33bf3c64575f30a53ca"
+    },
+    {
+      "path": "w11_ood_evidence.zip",
+      "bytes": 4857054,
+      "sha256": "414045064463cc11e1508ed7417670bb1a94d96a1aa9217437fcf96c8bcf8443"
+    }
+  ]
+}
