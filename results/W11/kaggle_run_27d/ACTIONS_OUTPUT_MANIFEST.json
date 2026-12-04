@@ -1,0 +1,56 @@
+{
+  "job": "run27_ood",
+  "commit": "656c22bb182966eb1fe860d3bf96be21eddbad68",
+  "tag": "d",
+  "kernel": "minhquangdng/e1-w9-run27-ood-d",
+  "final_status": "minhquangdng/e1-w9-run27-ood-d has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "47143368653",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": "e1-w9-run27-ood-d.log",
+      "bytes": 9595,
+      "sha256": "5010711db32be720e85ed91d2e7dba2d9068512be12449514a9d4ceb5b52a8ed"
+    },
+    {
+      "path": "w11_ood/inputs.json",
+      "bytes": 1108,
+      "sha256": "3438e38cf1151f9a2451d8f8b5b98815b69cc86929e4a56c57d0ac9d4f30056a"
+    },
+    {
+      "path": "w11_ood/stage_status.json",
+      "bytes": 566,
+      "sha256": "eb2050d6064b35f6dce8524558581d1c50046303a58b8056207a951459f56d36"
+    },
+    {
+      "path": "w11_ood/uavdb/gt.csv.gz",
+      "bytes": 31780,
+      "sha256": "d3193ee41b0362a151313c3a35be45a89ab21ecb666d903cb6beba64217a8da4"
+    },
+    {
+      "path": "w11_ood/uavdb/images.csv",
+      "bytes": 248318,
+      "sha256": "2154048ddfabbe46115bbafa04a93f86dee620a5e00a4f933f0e3d905a8a2270"
+    },
+    {
+      "path": "w11_ood/uavdb/inventory.json",
+      "bytes": 1473,
+      "sha256": "89d380d92589944cc0171c76aaaceb6b879971f4220ef5008216546f5c8dff14"
+    },
+    {
+      "path": "w11_ood/uavdb/ood_metrics.json",
+      "bytes": 963,
+      "sha256": "be9f088558cd5a707747b73ca7bcc822dcec6cc6469957e860927cfaa2404663"
+    },
+    {
+      "path": "w11_ood/uavdb/preds.csv.gz",
+      "bytes": 1118864,
+      "sha256": "1fcd4273ee77114f513550b89b2564bb9690246d655ef8eca20b7ebfcba58f76"
+    },
+    {
+      "path": "w11_ood_evidence.zip",
+      "bytes": 1177635,
+      "sha256": "fdd7b72cfaa064613225c51adf0efc4a042642b3f74e851e306a3b3e869565d1"
+    }
+  ]
+}
