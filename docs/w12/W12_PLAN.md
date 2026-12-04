@@ -88,7 +88,7 @@ Lỗi chính ở W11 là nhầm lớp, không phải vật thể nhỏ (cạnh G
 - cần tách thêm bản con từ split val;
 - không đủ thời gian trong hai ngày.
 
-Ghi là giới hạn. Hướng phát triển: NMS không xét lớp cho cặp Drone–Airplane, hoặc tinh chỉnh với dữ liệu UAV góc gần đã kiểm license, chọn trên val Anti-UAV.
+Ghi là giới hạn. Hướng phát triển: NMS không xét lớp cho cặp Drone–Airplane, hoặc tinh chỉnh với dữ liệu UAV góc gần đã kiểm license. Nếu làm sau W12, phải đăng ký trước phạm vi tham số và luật chọn, chỉ chọn trên val Anti-UAV, và không dùng test hay bất kỳ kết quả OOD nào để điều chỉnh (An, 05/12).
 
 ## D. Đầu ra và bằng chứng
 - `results/W12/kaggle_run_28/`, `kaggle_run_29a/` (và `29b/` nếu có): chỉ CSV/JSON, không ảnh hay video.
