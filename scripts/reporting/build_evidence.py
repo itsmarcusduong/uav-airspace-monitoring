@@ -793,6 +793,111 @@ def w10(w: Week):
         w.fig(f, cap)
 
 
+def w11(w: Week):
+    """W11 (dot 03-05/12, ADR-0017): feature freeze, benchmark co dinh tren test (run 26), do ben duoi bien doi tong hop
+    (run 25, so sanh ghep cap), OOD UAVDB (run 27d) va Anti-UAV300 RGB (run 27c). Chi bao cao, khong chon lai gi."""
+    import sys
+    import tempfile
+    for sub in ("scripts/experiments", "scripts/alert", "scripts/pipeline", "scripts/tracking", "scripts/kaggle"):
+        sys.path.insert(0, str(ROOT / sub))
+    import w11_freeze as fz  # noqa: E402
+    import w11_bench_select as bsel  # noqa: E402
+    import w11_ood_metrics as om  # noqa: E402
+    import w11_ood_explore as ox  # noqa: E402
+    import w11_robust_metrics as rm  # noqa: E402
+    import w10_test_metrics as tm  # noqa: E402
+    FZ = "data/manifests/freeze_w11.json"
+    diff = fz.check(ROOT)
+    w.check("freeze_w11_check", not diff, f"{len(diff)} tep lech so voi tep khoa", FZ)
+    frz = rjson(FZ)
+    ch = rjson("data/manifests/test_model_choice.json")
+    w.check("freeze_weights_is_test_model", frz["model"]["weights_sha256"] == ch["weights_sha256"], frz["model"]["weights_sha256"][:12], FZ)
+    # ---- B: benchmark (run 26)
+    BS = "results/W11/benchmark/benchmark_summary.json"
+    bs = rjson(BS)
+    w.check("benchmark_summary_recomputed_now", bsel.decide(ROOT / "results/W11/kaggle_run_26") == bs, "w11_bench_select.decide == benchmark_summary.json", BS)
+    w.check("benchmark_gate_run24", bs["gate"]["pass"] and bs["gate"]["rate"] >= 0.99 and bs["gate"]["events_identical"],
+            f"{bs['gate']['matched']}/{bs['gate']['track_rows_run24']} dong; su kien {bs['gate']['events_e1pipe']}/{bs['gate']['events_run24']}", BS)
+    w.check("benchmark_nfr1_pass", bs["nfr1"]["pass"], f"FPS {bs['timing']['fps_median']}, p95 {bs['timing']['p95_total_median']} ms", BS)
+    w.check("benchmark_stability_pass", bs["stability"]["pass"] and bs["stability"]["latency_to_disk"],
+            f"{bs['stability']['minutes']} phut, RSS ratio {bs['stability']['rss_ratio']}", BS)
+    for d_ in sorted((ROOT / "results/W11/kaggle_run_26").glob("w11_C0_rep*")):
+        inp = json.loads((d_ / "inputs.json").read_text(encoding="utf-8"))
+        w.check(f"run26_{d_.name}_weights_frozen", inp.get("weights_sha256") == frz["model"]["weights_sha256"], inp.get("weights_sha256", "")[:12], f"results/W11/kaggle_run_26/{d_.name}/inputs.json")
+    for k in ("fps_median", "fps_min", "fps_max", "p95_total_median", "p50_total_median", "gpu_peak_mb_max"):
+        w.m(f"bench_test_C0_{k}", bs["timing"][k], "FPS" if k.startswith("fps") else "MB" if k.startswith("gpu") else "ms", "test 32 video", "v1 C0", BS, "scripts/experiments/w11_bench_select.py")
+    for k, v in bs["timing"]["stage_p50_median_ms"].items():
+        w.m(f"bench_test_C0_p50_{k}", v, "ms", "test 32 video", "v1 C0", BS, "scripts/experiments/w11_bench_select.py")
+    for k in ("minutes", "rss_min10", "rss_last", "rss_ratio", "rss_slope_mb_per_min"):
+        w.m(f"stability_{k}", bs["stability"][k], "", "test, phat lap 60 phut", "v1 C0", BS, "scripts/experiments/w11_bench_select.py")
+    w.m("bench_gate_track_rows_matched", f"{bs['gate']['matched']}/{bs['gate']['track_rows_run24']}", "dong", "test", "v1 C0", BS, "scripts/experiments/w11_bench_select.py")
+    # ---- C: do ben (run 25)
+    RS = "results/W11/robustness/robustness_summary.json"
+    rs = rjson(RS)
+    R25 = ROOT / "results/W11/kaggle_run_25/w11_robust"
+    st25 = rjson("results/W11/kaggle_run_25/w11_robust/stage_status.json")
+    w.check("run25_all_stages_ok", all(v.get("status") == "OK" for v in st25.values()), f"{len(st25)} buoc", "results/W11/kaggle_run_25/w11_robust/stage_status.json")
+    w.check("robust_gate_clean_vs_run24", rs["gate_clean_vs_run24"]["pass"] and not rs["gate_clean_vs_run24"]["differences"], "clean khop point run 24 (1e-6)", RS)
+    vids, classes, clean = rm.prepare(R25 / "clean")
+    bad = []
+    for c in rm.ORDER:
+        if c not in rs["codes"]:
+            continue
+        objs = clean if c == "clean" else rm.prepare(R25 / c)[2]
+        if tm.compare(tm.point_metrics(*objs), rs["codes"][c]["point"]):
+            bad.append(c)
+    w.check("robust_point_metrics_recomputed_now", not bad and len(rs["codes"]) == 11, f"{len(rs['codes'])} ma; khac: {bad} (bootstrap khong chay lai)", RS)
+    sig = [c for c, x in rs["codes"].items() if c != "clean" and x["paired"]["AP50_Drone"]["significant_degradation"]]
+    w.check("robust_bootstrap_params", rs["bootstrap"] == {"n": 10000, "seed": 20261129, "paired": True} and rs["videos"] == 32, json.dumps(rs["bootstrap"]), RS)
+    w.m("robust_codes_significant_AP50_Drone", f"{len(sig)}/10", "bien doi", "test 32 video", "v1 C0", RS, "scripts/experiments/w11_robust_metrics.py")
+    for c, x in rs["codes"].items():
+        for k in ("AP50_Drone", "Drone_R", "mAP50", "track_recall_pooled", "R1_event_recall"):
+            ci = x.get("paired", {}).get(k, {}).get("delta_ci95")
+            w.m(f"robust_{c}_{k}", round(x["point"][k], 5), "", "test 32 video" + (f"; delta CI95 [{ci[0]:.4f}, {ci[1]:.4f}]" if ci else ""), "v1 C0", RS, "scripts/experiments/w11_robust_metrics.py")
+    # ---- D: OOD (run 27c, 27d)
+    for run, src in (("27d", "uavdb"), ("27c", "antiuav300")):
+        D = f"results/W11/kaggle_run_{run}/w11_ood"
+        st = rjson(f"{D}/stage_status.json")
+        w.check(f"run{run}_{src}_status_ok", st[src]["status"] == "OK" and st["freeze"]["status"] == "OK", st[src]["status"], f"{D}/stage_status.json")
+        am = rjson(f"results/W11/kaggle_run_{run}/ACTIONS_OUTPUT_MANIFEST.json")
+        ok = [sha256(ROOT / f"results/W11/kaggle_run_{run}" / f["path"]) == f["sha256"] for f in am["files"] if (ROOT / f"results/W11/kaggle_run_{run}" / f["path"]).is_file()]
+        w.check(f"run{run}_files_match_actions_manifest", all(ok) and len(ok) >= 8, f"{sum(ok)}/{len(ok)} tep khop", f"results/W11/kaggle_run_{run}/ACTIONS_OUTPUT_MANIFEST.json")
+        M = f"{D}/{src}/ood_metrics.json"
+        new = om.evaluate(ROOT / D / src)
+        w.check(f"ood_{src}_metrics_recomputed_now", new == rjson(M), "w11_ood_metrics.evaluate == ood_metrics.json", M)
+        X = f"results/W11/ood/ood_explore_{src}.json"
+        w.check(f"ood_{src}_explore_recomputed_now", ox.explore(ROOT / D / src) == rjson(X), "tham do, sau khi xem chi so", X)
+        inp = rjson(f"{D}/inputs.json")
+        w.check(f"run{run}_weights_frozen", inp["weights_sha256"] == frz["model"]["weights_sha256"], inp["commit"][:7], f"{D}/inputs.json")
+        r = rjson(M)
+        for k, v in r["registered"].items():
+            w.m(f"ood_{src}_{k}", v, "", f"{src} {r['images']} anh, {r['gt_boxes']} GT, {r['groups']} nhom", "v1 C0 (imgsz 640)", M, "scripts/experiments/w11_ood_metrics.py", inp["commit"][:7])
+        x = rjson(X)
+        for k, v in (("gt_side_median_px", x["gt_side_px"]["median"]), ("center_hit_frac", x["center_hit_at_0.25"]["frac"]),
+                     ("best_iou_median", x["best_iou_any_conf"]["median"]), ("best_iou_frac_ge_0.5", x["best_iou_any_conf"]["frac_ge_0.5"])):
+            w.m(f"ood_{src}_explore_{k}", v, "", f"{src} (tham do)", "v1 C0", X, "scripts/experiments/w11_ood_explore.py")
+    s27c = rjson("results/W11/kaggle_run_27c/w11_ood/stage_status.json")["antiuav300"]
+    w.check("g6_excluded_frames", s27c["excluded_invalid_frames_listed"] == 25 and s27c["excluded_invalid_frames_sampled"] == 2,
+            f"liet ke {s27c['excluded_invalid_frames_listed']}, roi vao mau {s27c['excluded_invalid_frames_sampled']}", "results/W11/kaggle_run_27c/w11_ood/stage_status.json")
+    for r_ in ("27", "27b"):
+        st = rjson(f"results/W11/kaggle_run_{r_}/w11_ood/stage_status.json")
+        failed = sorted(k for k, v in st.items() if v.get("status") == "FAILED")
+        w.check(f"run{r_}_failed_recorded", bool(failed), f"FAILED: {failed} (khong co so nao duoc dung)", f"results/W11/kaggle_run_{r_}/w11_ood/stage_status.json")
+    for d_ in sorted((ROOT / "results/W11").iterdir()):
+        if d_.is_dir():
+            media = [p for p in d_.rglob("*") if p.suffix.lower() in (".mp4", ".jpg", ".jpeg", ".webm", ".avi")]
+            pngs = [p for p in d_.rglob("*.png") if not p.name.startswith("fig_")]
+            w.check(f"{d_.name}_no_dataset_frames_in_repo", not media and not pngs, f"{len(media)} anh/video, {len(pngs)} png khong phai bieu do", f"results/W11/{d_.name}/")
+    lm = rcsv("data/manifests/license_matrix.csv")
+    for key in ("uavdb", "anti"):
+        row = [r for r in lm if key in (r.get("dataset_id", "") + r.get("dataset_name", "")).lower()]
+        w.check(f"license_matrix_{key}_present", bool(row), "; ".join(f"{r.get('dataset_id')}: {r.get('status')}" for r in row), "data/manifests/license_matrix.csv")
+    for f, cap in (("results/W11/fig_w11_robust.png", "Δ AP@0,5 Drone (CI 95% ghép cặp theo video) và recall Drone tại conf 0,25 theo biến đổi (run 25)"),
+                   ("results/W11/fig_w11_bench.png", "Độ trễ p50 từng bước của C0 trên test và RSS trong 60 phút, so với W9 (run 26)"),
+                   ("results/W11/fig_w11_ood.png", "Chỉ số OOD đăng ký trước (UAVDB, Anti-UAV300) và lớp của dự đoán phủ tâm GT (thăm dò)")):
+        w.fig(f, cap)
+
+
 def _find_count(obj, key):
     if isinstance(obj, dict):
         if key in obj and isinstance(obj[key], int):
@@ -847,6 +952,8 @@ INFO = {
             "Pipeline e1pipe chạy từng frame có độ trễ từng bước, qua cổng tái tạo so với run 17 (luật B). Benchmark C0/C1/C2/CPU trên 38 video val, chọn cấu hình vận hành theo luật C viết trước; chạy ổn định 60 phút (run 20). Tập âm tính: FBD-SV-2024 chuẩn hóa và đo cảnh báo sai/giờ (run 19b3), kích hoạt ADR-0011; danh sách ứng viên Wikimedia Commons lập từ API gốc, sàng lọc hai người chuyển W10."),
     "W10": ("Tuan10", "Đánh giá detection + tracking trên test",
             "Đợt rút gọn 30/11–02/12 (ADR-0017). Tập âm tính v2: sàng lọc hai người Commons v1/v2 và AirBirds, đo cảnh báo sai theo nguồn (run 21, 23, 23c), tổng neg_eval 137,2 phút. Thí nghiệm hard negative e1-yolo-v1-hn 3 seed (run 22), áp luật ADR-0011 mục 4: giữ v1. Mở test một lần (run 24) với mô hình chọn trên val, giao thức viết trước (An), tái lập ngoài Kaggle; phân tích lỗi hậu nghiệm (An)."),
+    "W11": ("Tuan11", "Robustness + feature freeze + benchmark cố định",
+            "Đợt 03–05/12 (ADR-0017). Feature freeze bằng tệp khóa SHA-256 và bộ kiểm (mục A). Benchmark cố định C0 trên 32 video test ×3 lần và chạy ổn định 60 phút ghi độ trễ xuống đĩa (run 26, mục B). Độ bền dưới 10 biến đổi tổng hợp của test, so sánh ghép cặp bootstrap theo video (run 25, mục C). Đánh giá ngoài phân phối trên UAVDB (run 27d) và Anti-UAV300 RGB (run 27c) với sai lệch G1–G6 ghi trước khi có số (mục D). Chỉ báo cáo, không chọn lại mô hình hay ngưỡng."),
     "W04": ("Tuan4", "Tuning + augmentation, so sánh baseline",
             "Kiểm chứng chiều lệch nhãn (run 06 và tập chuẩn CVAT, ADR-0006), train và so sánh 6 mô hình trên cùng dữ liệu (run 09), áp luật chọn đặt trước (ADR-0007)."),
 }
@@ -859,6 +966,7 @@ LINKS = {
     "W08": "Issue #113, #115–#119; PR #114, #120–#127 và PR chốt tuần. Báo cáo: reports/w8/ (báo cáo công việc, v0.8). Trạng thái: docs/status/W08_planned_done_evidence.md. Kế hoạch: docs/w8/W8_PLAN.md. ADR-0014, ADR-0015. Kết quả: docs/w8/v2_verify_results.md, results/W08/e2e/README.md.",
     "W09": "Issue #129–#134; PR #135–#155 và PR chốt tuần. Báo cáo: reports/w9/ (báo cáo công việc, v0.9). Trạng thái: docs/status/W09_planned_done_evidence.md. Kế hoạch: docs/w9/W9_PLAN.md. ADR-0016. Kết quả: results/W09/benchmark/, results/W09/kaggle_run_18/README.md, results/W09/kaggle_run_19/README.md, results/W09/kaggle_run_20/README.md. Giao thức sàng lọc: docs/w9/neg_screening_protocol.md.",
     "W10": "Issue #157–#162; PR #163–#183 và PR chốt đợt. Báo cáo: reports/w10/ (báo cáo công việc, v0.10). Trạng thái: docs/status/W10_planned_done_evidence.md. Kế hoạch: docs/w10/W10_W14_PLAN.md. ADR-0017, ADR-0018. Giao thức: docs/w10/test_eval_protocol.md, docs/w10/hn_experiment.md, docs/w10/neg_sources_v2_protocol.md. Kết quả: results/W10/ (kaggle_run_21–24, hn/, neg_eval/). Phân tích: docs/w10/test_error_analysis.md.",
+    "W11": "Issue #185–#190; PR #191–#203 và PR chốt tuần. Báo cáo: reports/w11/ (báo cáo công việc, v0.11). Trạng thái: docs/status/W11_planned_done_evidence.md. Kế hoạch và luật: docs/w11/W11_PLAN.md (mục A–D, sai lệch G1–G6). Phân tích: docs/w11/analysis_5.4.11_draft.md (Lê Ngọc An). Kết quả: results/W11/ (benchmark/, robustness/, ood/, kaggle_run_25–27d). Tag: w11.",
     "W07": "Issue #97–#101; PR #102–#109 và PR chốt tuần. Báo cáo: reports/w7/ (báo cáo công việc, v0.7). Trạng thái: docs/status/W07_planned_done_evidence.md. Kế hoạch: docs/w7/W7_PLAN.md. ADR-0012, ADR-0013. Phân tích: docs/w7/postproc_results.md, docs/w7/confusion_analysis.md.",
     "W04": "Issue #24, #36–#42, #48, #49; PR #43–#47, #50–#55. Báo cáo: reports/w4/ (báo cáo công việc, v0.4). Trạng thái: docs/status/W04_planned_done_evidence.md. Kế hoạch: docs/w4/W4_PLAN.md. ADR-0006, ADR-0007. Giao thức: docs/w4/training_protocol_w4.md.",
 }
@@ -935,7 +1043,7 @@ def main() -> int:
         if w.dir.exists():
             shutil.rmtree(w.dir)
         w.dir.mkdir(parents=True)
-        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09, "W10": w10}[wk](w)
+        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09, "W10": w10, "W11": w11}[wk](w)
         if a.pytest_xml and wk == a.weeks[-1]:
             shutil.copy2(a.pytest_xml, w.dir / "test-results.xml")
             junit_to_checks(w, a.pytest_xml)
