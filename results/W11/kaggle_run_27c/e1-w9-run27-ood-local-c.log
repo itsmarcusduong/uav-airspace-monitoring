@@ -1,0 +1,405 @@
+[{"stream_name":"stderr","time":6.600443152,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.600505118,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.485260286,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.48530377,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.485308919,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.485311587,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.075696243,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.075731521,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.075735381,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.075738119,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":24.537787016,"data":"TOOLS /kaggle/input/datasets/minhquangdng/e1-w9-tools | commit 616c2ca228b6 | mo hinh e1-yolo-v1 yolo11n_640_s20261030 a3de1e0195e4\n"}
+,{"stream_name":"stdout","time":24.537839822,"data":"freeze_w11: PASS\n"}
+,{"stream_name":"stdout","time":24.537844489,"data":"\n"}
+,{"stream_name":"stdout","time":35.651969958,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":35.652012893,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":35.652018468,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.\n"}
+,{"stream_name":"stdout","time":35.90577287,"data":"ultralytics 8.4.183 | cuda True\n"}
+,{"stream_name":"stdout","time":41.453772761,"data":"WEIGHTS /kaggle/input/notebooks/minhquangdng/e1-w5-run13/runs/yolo11n_640_s20261030/weights/best.pt\n"}
+,{"stream_name":"stdout","time":41.453844726,"data":"dia trong /tmp: 2513 GB\n"}
+,{"stream_name":"stdout","time":46.462955174,"data":"Anti-UAV300: ['--antiuav-dir', '/kaggle/input/datasets/minhquangdng/e1-antiuav300-test/e1-antiuav300-test']\n"}
+,{"stream_name":"stderr","time":95.72211389,"data":"INFO [antiuav300] 1/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":95.927642378,"data":"INFO [antiuav300] 1/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":95.927672331,"data":"\n"}
+,{"stream_name":"stderr","time":95.927690187,"data":"INFO [antiuav300] 1/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":97.046128861,"data":"INFO [antiuav300] 2/91 chuoi, 348 frame\n"}
+,{"stream_name":"stderr","time":97.24912146,"data":"INFO [antiuav300] 2/91 chuoi, 348 frame\n"}
+,{"stream_name":"stderr","time":97.249179115,"data":"\n"}
+,{"stream_name":"stderr","time":97.249185932,"data":"INFO [antiuav300] 2/91 chuoi, 348 frame\n"}
+,{"stream_name":"stderr","time":100.960155681,"data":"INFO [antiuav300] 3/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":101.162512909,"data":"INFO [antiuav300] 3/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":101.162718621,"data":"\n"}
+,{"stream_name":"stderr","time":101.162731086,"data":"INFO [antiuav300] 3/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":104.803571325,"data":"INFO [antiuav300] 4/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":105.007603156,"data":"INFO [antiuav300] 4/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":105.0076539,"data":"\n"}
+,{"stream_name":"stderr","time":105.007660309,"data":"INFO [antiuav300] 4/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":108.65004269,"data":"INFO [antiuav300] 5/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":108.852887435,"data":"INFO [antiuav300] 5/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":108.852925118,"data":"\n"}
+,{"stream_name":"stderr","time":108.852936335,"data":"INFO [antiuav300] 5/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":112.516831022,"data":"INFO [antiuav300] 6/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":112.721359399,"data":"INFO [antiuav300] 6/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":112.72140627,"data":"\n"}
+,{"stream_name":"stderr","time":112.721410356,"data":"INFO [antiuav300] 6/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":116.348126392,"data":"INFO [antiuav300] 7/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":116.551729273,"data":"INFO [antiuav300] 7/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":116.551762282,"data":"\n"}
+,{"stream_name":"stderr","time":116.551766436,"data":"INFO [antiuav300] 7/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":120.229837738,"data":"INFO [antiuav300] 8/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":120.433653789,"data":"INFO [antiuav300] 8/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":120.433693272,"data":"\n"}
+,{"stream_name":"stderr","time":120.433696902,"data":"INFO [antiuav300] 8/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":124.154469663,"data":"INFO [antiuav300] 9/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":124.35776712,"data":"INFO [antiuav300] 9/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":124.357812354,"data":"\n"}
+,{"stream_name":"stderr","time":124.357818357,"data":"INFO [antiuav300] 9/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":127.992225635,"data":"INFO [antiuav300] 10/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":128.198513347,"data":"INFO [antiuav300] 10/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":128.198540017,"data":"\n"}
+,{"stream_name":"stderr","time":128.198545572,"data":"INFO [antiuav300] 10/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":131.777479079,"data":"INFO [antiuav300] 11/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":131.981905318,"data":"INFO [antiuav300] 11/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":131.981942988,"data":"\n"}
+,{"stream_name":"stderr","time":131.981948253,"data":"INFO [antiuav300] 11/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":132.418746071,"data":"INFO [antiuav300] 12/91 chuoi, 164 frame\n"}
+,{"stream_name":"stderr","time":132.621363588,"data":"INFO [antiuav300] 12/91 chuoi, 164 frame\n"}
+,{"stream_name":"stderr","time":132.621409876,"data":"\n"}
+,{"stream_name":"stderr","time":132.62141863,"data":"INFO [antiuav300] 12/91 chuoi, 164 frame\n"}
+,{"stream_name":"stderr","time":136.112789622,"data":"INFO [antiuav300] 13/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":136.316911524,"data":"INFO [antiuav300] 13/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":136.31701266,"data":"\n"}
+,{"stream_name":"stderr","time":136.317020847,"data":"INFO [antiuav300] 13/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":139.899468521,"data":"INFO [antiuav300] 14/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":140.103631769,"data":"INFO [antiuav300] 14/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":140.103664907,"data":"\n"}
+,{"stream_name":"stderr","time":140.103669571,"data":"INFO [antiuav300] 14/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":143.698052953,"data":"INFO [antiuav300] 15/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":143.901375022,"data":"INFO [antiuav300] 15/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":143.901408625,"data":"\n"}
+,{"stream_name":"stderr","time":143.90168787,"data":"INFO [antiuav300] 15/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":147.531054745,"data":"INFO [antiuav300] 16/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":147.733539461,"data":"INFO [antiuav300] 16/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":147.733572877,"data":"\n"}
+,{"stream_name":"stderr","time":147.733577883,"data":"INFO [antiuav300] 16/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":151.266394779,"data":"INFO [antiuav300] 17/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":151.470156516,"data":"INFO [antiuav300] 17/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":151.470197865,"data":"\n"}
+,{"stream_name":"stderr","time":151.470202045,"data":"INFO [antiuav300] 17/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":154.960960654,"data":"INFO [antiuav300] 18/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":155.164021333,"data":"INFO [antiuav300] 18/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":155.164057331,"data":"\n"}
+,{"stream_name":"stderr","time":155.164061408,"data":"INFO [antiuav300] 18/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":158.881998872,"data":"INFO [antiuav300] 19/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":159.086898161,"data":"INFO [antiuav300] 19/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":159.086925586,"data":"\n"}
+,{"stream_name":"stderr","time":159.086931661,"data":"INFO [antiuav300] 19/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":162.763902708,"data":"INFO [antiuav300] 20/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":162.9667848,"data":"INFO [antiuav300] 20/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":162.966866484,"data":"\n"}
+,{"stream_name":"stderr","time":162.966871574,"data":"INFO [antiuav300] 20/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":166.550838737,"data":"INFO [antiuav300] 21/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":166.754013308,"data":"INFO [antiuav300] 21/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":166.754086737,"data":"\n"}
+,{"stream_name":"stderr","time":166.754093438,"data":"INFO [antiuav300] 21/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":170.420393633,"data":"INFO [antiuav300] 22/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":170.623005948,"data":"INFO [antiuav300] 22/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":170.623039018,"data":"\n"}
+,{"stream_name":"stderr","time":170.62304479,"data":"INFO [antiuav300] 22/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":174.256757661,"data":"INFO [antiuav300] 23/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":174.460767694,"data":"INFO [antiuav300] 23/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":174.460825867,"data":"\n"}
+,{"stream_name":"stderr","time":174.460831853,"data":"INFO [antiuav300] 23/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":177.980630242,"data":"INFO [antiuav300] 24/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":178.183410625,"data":"INFO [antiuav300] 24/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":178.183446883,"data":"\n"}
+,{"stream_name":"stderr","time":178.183451037,"data":"INFO [antiuav300] 24/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":181.797259891,"data":"INFO [antiuav300] 25/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":182.000796597,"data":"INFO [antiuav300] 25/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":182.000828829,"data":"\n"}
+,{"stream_name":"stderr","time":182.000833408,"data":"INFO [antiuav300] 25/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":185.459097323,"data":"INFO [antiuav300] 26/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":185.663331269,"data":"INFO [antiuav300] 26/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":185.66336713,"data":"\n"}
+,{"stream_name":"stderr","time":185.663371211,"data":"INFO [antiuav300] 26/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":189.224847687,"data":"INFO [antiuav300] 27/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":189.431454626,"data":"INFO [antiuav300] 27/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":189.43148026,"data":"\n"}
+,{"stream_name":"stderr","time":189.431485532,"data":"INFO [antiuav300] 27/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":192.808593968,"data":"INFO [antiuav300] 28/91 chuoi, 923 frame\n"}
+,{"stream_name":"stderr","time":193.011370119,"data":"INFO [antiuav300] 28/91 chuoi, 923 frame\n"}
+,{"stream_name":"stderr","time":193.011403711,"data":"\n"}
+,{"stream_name":"stderr","time":193.011409304,"data":"INFO [antiuav300] 28/91 chuoi, 923 frame\n"}
+,{"stream_name":"stderr","time":196.498391428,"data":"INFO [antiuav300] 29/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":196.701389058,"data":"INFO [antiuav300] 29/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":196.701425766,"data":"\n"}
+,{"stream_name":"stderr","time":196.701433414,"data":"INFO [antiuav300] 29/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":200.226459589,"data":"INFO [antiuav300] 30/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":200.431084221,"data":"INFO [antiuav300] 30/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":200.431128159,"data":"\n"}
+,{"stream_name":"stderr","time":200.431136107,"data":"INFO [antiuav300] 30/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":203.994317101,"data":"INFO [antiuav300] 31/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":204.197234223,"data":"INFO [antiuav300] 31/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":204.197268551,"data":"\n"}
+,{"stream_name":"stderr","time":204.197274071,"data":"INFO [antiuav300] 31/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":207.816287201,"data":"INFO [antiuav300] 32/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":208.019358819,"data":"INFO [antiuav300] 32/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":208.019392599,"data":"\n"}
+,{"stream_name":"stderr","time":208.019399686,"data":"INFO [antiuav300] 32/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":211.692922439,"data":"INFO [antiuav300] 33/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":211.897723967,"data":"INFO [antiuav300] 33/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":211.897764088,"data":"\n"}
+,{"stream_name":"stderr","time":211.89778702,"data":"INFO [antiuav300] 33/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":215.494736654,"data":"INFO [antiuav300] 34/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":215.698141546,"data":"INFO [antiuav300] 34/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":215.698175977,"data":"\n"}
+,{"stream_name":"stderr","time":215.698180467,"data":"INFO [antiuav300] 34/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":219.311554274,"data":"INFO [antiuav300] 35/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":219.517916729,"data":"INFO [antiuav300] 35/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":219.517943573,"data":"\n"}
+,{"stream_name":"stderr","time":219.518128147,"data":"INFO [antiuav300] 35/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":223.092700418,"data":"INFO [antiuav300] 36/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":223.296801836,"data":"INFO [antiuav300] 36/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":223.296836972,"data":"\n"}
+,{"stream_name":"stderr","time":223.296841655,"data":"INFO [antiuav300] 36/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":225.441133881,"data":"INFO [antiuav300] 37/91 chuoi, 619 frame\n"}
+,{"stream_name":"stderr","time":225.643914584,"data":"INFO [antiuav300] 37/91 chuoi, 619 frame\n"}
+,{"stream_name":"stderr","time":225.643951429,"data":"\n"}
+,{"stream_name":"stderr","time":225.643957383,"data":"INFO [antiuav300] 37/91 chuoi, 619 frame\n"}
+,{"stream_name":"stderr","time":229.103464027,"data":"INFO [antiuav300] 38/91 chuoi, 933 frame\n"}
+,{"stream_name":"stderr","time":229.306011151,"data":"INFO [antiuav300] 38/91 chuoi, 933 frame\n"}
+,{"stream_name":"stderr","time":229.306047715,"data":"\n"}
+,{"stream_name":"stderr","time":229.30605312,"data":"INFO [antiuav300] 38/91 chuoi, 933 frame\n"}
+,{"stream_name":"stderr","time":232.774766314,"data":"INFO [antiuav300] 39/91 chuoi, 932 frame\n"}
+,{"stream_name":"stderr","time":232.978404155,"data":"INFO [antiuav300] 39/91 chuoi, 932 frame\n"}
+,{"stream_name":"stderr","time":232.978438129,"data":"\n"}
+,{"stream_name":"stderr","time":232.978443884,"data":"INFO [antiuav300] 39/91 chuoi, 932 frame\n"}
+,{"stream_name":"stderr","time":236.517968721,"data":"INFO [antiuav300] 40/91 chuoi, 950 frame\n"}
+,{"stream_name":"stderr","time":236.721842039,"data":"INFO [antiuav300] 40/91 chuoi, 950 frame\n"}
+,{"stream_name":"stderr","time":236.721876788,"data":"\n"}
+,{"stream_name":"stderr","time":236.722155776,"data":"INFO [antiuav300] 40/91 chuoi, 950 frame\n"}
+,{"stream_name":"stderr","time":240.284582717,"data":"INFO [antiuav300] 41/91 chuoi, 943 frame\n"}
+,{"stream_name":"stderr","time":240.488270939,"data":"INFO [antiuav300] 41/91 chuoi, 943 frame\n"}
+,{"stream_name":"stderr","time":240.488305289,"data":"\n"}
+,{"stream_name":"stderr","time":240.488310881,"data":"INFO [antiuav300] 41/91 chuoi, 943 frame\n"}
+,{"stream_name":"stderr","time":244.157320218,"data":"INFO [antiuav300] 42/91 chuoi, 948 frame\n"}
+,{"stream_name":"stderr","time":244.360176778,"data":"INFO [antiuav300] 42/91 chuoi, 948 frame\n"}
+,{"stream_name":"stderr","time":244.360217387,"data":"\n"}
+,{"stream_name":"stderr","time":244.360222066,"data":"INFO [antiuav300] 42/91 chuoi, 948 frame\n"}
+,{"stream_name":"stderr","time":247.92538379,"data":"INFO [antiuav300] 43/91 chuoi, 923 frame\n"}
+,{"stream_name":"stderr","time":248.129689027,"data":"INFO [antiuav300] 43/91 chuoi, 923 frame\n"}
+,{"stream_name":"stderr","time":248.129733874,"data":"\n"}
+,{"stream_name":"stderr","time":248.130180481,"data":"INFO [antiuav300] 43/91 chuoi, 923 frame\n"}
+,{"stream_name":"stderr","time":251.663551084,"data":"INFO [antiuav300] 44/91 chuoi, 939 frame\n"}
+,{"stream_name":"stderr","time":251.87056598,"data":"INFO [antiuav300] 44/91 chuoi, 939 frame\n"}
+,{"stream_name":"stderr","time":251.87059884,"data":"\n"}
+,{"stream_name":"stderr","time":251.870602353,"data":"INFO [antiuav300] 44/91 chuoi, 939 frame\n"}
+,{"stream_name":"stderr","time":255.38329901,"data":"INFO [antiuav300] 45/91 chuoi, 921 frame\n"}
+,{"stream_name":"stderr","time":255.585915098,"data":"INFO [antiuav300] 45/91 chuoi, 921 frame\n"}
+,{"stream_name":"stderr","time":255.585947981,"data":"\n"}
+,{"stream_name":"stderr","time":255.585952597,"data":"INFO [antiuav300] 45/91 chuoi, 921 frame\n"}
+,{"stream_name":"stderr","time":259.105060589,"data":"INFO [antiuav300] 46/91 chuoi, 889 frame\n"}
+,{"stream_name":"stderr","time":259.307482532,"data":"INFO [antiuav300] 46/91 chuoi, 889 frame\n"}
+,{"stream_name":"stderr","time":259.307515737,"data":"\n"}
+,{"stream_name":"stderr","time":259.307535019,"data":"INFO [antiuav300] 46/91 chuoi, 889 frame\n"}
+,{"stream_name":"stderr","time":262.907069137,"data":"INFO [antiuav300] 47/91 chuoi, 950 frame\n"}
+,{"stream_name":"stderr","time":263.110066878,"data":"INFO [antiuav300] 47/91 chuoi, 950 frame\n"}
+,{"stream_name":"stderr","time":263.110102342,"data":"\n"}
+,{"stream_name":"stderr","time":263.11011485,"data":"INFO [antiuav300] 47/91 chuoi, 950 frame\n"}
+,{"stream_name":"stderr","time":266.61898338,"data":"INFO [antiuav300] 48/91 chuoi, 934 frame\n"}
+,{"stream_name":"stderr","time":266.821682536,"data":"INFO [antiuav300] 48/91 chuoi, 934 frame\n"}
+,{"stream_name":"stderr","time":266.821728684,"data":"\n"}
+,{"stream_name":"stderr","time":266.821735216,"data":"INFO [antiuav300] 48/91 chuoi, 934 frame\n"}
+,{"stream_name":"stderr","time":270.614977233,"data":"INFO [antiuav300] 49/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":270.818225062,"data":"INFO [antiuav300] 49/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":270.818280405,"data":"\n"}
+,{"stream_name":"stderr","time":270.818286436,"data":"INFO [antiuav300] 49/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":274.441875815,"data":"INFO [antiuav300] 50/91 chuoi, 940 frame\n"}
+,{"stream_name":"stderr","time":274.6461784,"data":"INFO [antiuav300] 50/91 chuoi, 940 frame\n"}
+,{"stream_name":"stderr","time":274.646214218,"data":"\n"}
+,{"stream_name":"stderr","time":274.646219512,"data":"INFO [antiuav300] 50/91 chuoi, 940 frame\n"}
+,{"stream_name":"stderr","time":278.531776489,"data":"INFO [antiuav300] 51/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":278.735291554,"data":"INFO [antiuav300] 51/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":278.735386142,"data":"\n"}
+,{"stream_name":"stderr","time":278.735393491,"data":"INFO [antiuav300] 51/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":282.050090814,"data":"INFO [antiuav300] 52/91 chuoi, 862 frame\n"}
+,{"stream_name":"stderr","time":282.260566947,"data":"INFO [antiuav300] 52/91 chuoi, 862 frame\n"}
+,{"stream_name":"stderr","time":282.260595287,"data":"\n"}
+,{"stream_name":"stderr","time":282.260601462,"data":"INFO [antiuav300] 52/91 chuoi, 862 frame\n"}
+,{"stream_name":"stderr","time":285.896689779,"data":"INFO [antiuav300] 53/91 chuoi, 958 frame\n"}
+,{"stream_name":"stderr","time":286.101765504,"data":"INFO [antiuav300] 53/91 chuoi, 958 frame\n"}
+,{"stream_name":"stderr","time":286.101823364,"data":"\n"}
+,{"stream_name":"stderr","time":286.101830339,"data":"INFO [antiuav300] 53/91 chuoi, 958 frame\n"}
+,{"stream_name":"stderr","time":289.749538013,"data":"INFO [antiuav300] 54/91 chuoi, 933 frame\n"}
+,{"stream_name":"stderr","time":289.952734969,"data":"INFO [antiuav300] 54/91 chuoi, 933 frame\n"}
+,{"stream_name":"stderr","time":289.952801548,"data":"\n"}
+,{"stream_name":"stderr","time":289.952811232,"data":"INFO [antiuav300] 54/91 chuoi, 933 frame\n"}
+,{"stream_name":"stderr","time":291.760078778,"data":"INFO [antiuav300] 55/91 chuoi, 475 frame\n"}
+,{"stream_name":"stderr","time":291.963894855,"data":"INFO [antiuav300] 55/91 chuoi, 475 frame\n"}
+,{"stream_name":"stderr","time":291.963927925,"data":"\n"}
+,{"stream_name":"stderr","time":291.963943492,"data":"INFO [antiuav300] 55/91 chuoi, 475 frame\n"}
+,{"stream_name":"stderr","time":295.519624849,"data":"INFO [antiuav300] 56/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":295.722695619,"data":"INFO [antiuav300] 56/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":295.722729974,"data":"\n"}
+,{"stream_name":"stderr","time":295.722735744,"data":"INFO [antiuav300] 56/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":299.428027338,"data":"INFO [antiuav300] 57/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":299.632129532,"data":"INFO [antiuav300] 57/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":299.632165493,"data":"\n"}
+,{"stream_name":"stderr","time":299.632170929,"data":"INFO [antiuav300] 57/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":303.336460267,"data":"INFO [antiuav300] 58/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":303.53928575,"data":"INFO [antiuav300] 58/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":303.539331325,"data":"\n"}
+,{"stream_name":"stderr","time":303.539339834,"data":"INFO [antiuav300] 58/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":307.194192781,"data":"INFO [antiuav300] 59/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":307.399099708,"data":"INFO [antiuav300] 59/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":307.399141244,"data":"\n"}
+,{"stream_name":"stderr","time":307.399150616,"data":"INFO [antiuav300] 59/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":311.027982596,"data":"INFO [antiuav300] 60/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":311.232566782,"data":"INFO [antiuav300] 60/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":311.232601504,"data":"\n"}
+,{"stream_name":"stderr","time":311.232622148,"data":"INFO [antiuav300] 60/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":314.913743584,"data":"INFO [antiuav300] 61/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":315.123290933,"data":"INFO [antiuav300] 61/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":315.123327268,"data":"\n"}
+,{"stream_name":"stderr","time":315.123346508,"data":"INFO [antiuav300] 61/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":318.73122907,"data":"INFO [antiuav300] 62/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":318.934965843,"data":"INFO [antiuav300] 62/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":318.935002004,"data":"\n"}
+,{"stream_name":"stderr","time":318.935007613,"data":"INFO [antiuav300] 62/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":322.583434358,"data":"INFO [antiuav300] 63/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":322.786250084,"data":"INFO [antiuav300] 63/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":322.78628344,"data":"\n"}
+,{"stream_name":"stderr","time":322.786288785,"data":"INFO [antiuav300] 63/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":325.507164321,"data":"INFO [antiuav300] 64/91 chuoi, 764 frame\n"}
+,{"stream_name":"stderr","time":325.71016893,"data":"INFO [antiuav300] 64/91 chuoi, 764 frame\n"}
+,{"stream_name":"stderr","time":325.71020724,"data":"\n"}
+,{"stream_name":"stderr","time":325.710211659,"data":"INFO [antiuav300] 64/91 chuoi, 764 frame\n"}
+,{"stream_name":"stderr","time":329.238150214,"data":"INFO [antiuav300] 65/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":329.441671834,"data":"INFO [antiuav300] 65/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":329.441707258,"data":"\n"}
+,{"stream_name":"stderr","time":329.441866792,"data":"INFO [antiuav300] 65/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":333.073318565,"data":"INFO [antiuav300] 66/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":333.276175662,"data":"INFO [antiuav300] 66/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":333.276208898,"data":"\n"}
+,{"stream_name":"stderr","time":333.276213837,"data":"INFO [antiuav300] 66/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":336.916422279,"data":"INFO [antiuav300] 67/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":337.120718792,"data":"INFO [antiuav300] 67/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":337.120753682,"data":"\n"}
+,{"stream_name":"stderr","time":337.1207586,"data":"INFO [antiuav300] 67/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":340.764734304,"data":"INFO [antiuav300] 68/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":340.967340553,"data":"INFO [antiuav300] 68/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":340.96741311,"data":"\n"}
+,{"stream_name":"stderr","time":340.967497262,"data":"INFO [antiuav300] 68/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":344.651576848,"data":"INFO [antiuav300] 69/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":344.854765186,"data":"INFO [antiuav300] 69/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":344.854796033,"data":"\n"}
+,{"stream_name":"stderr","time":344.854799998,"data":"INFO [antiuav300] 69/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":348.484790519,"data":"INFO [antiuav300] 70/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":348.692024429,"data":"INFO [antiuav300] 70/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":348.692051979,"data":"\n"}
+,{"stream_name":"stderr","time":348.692057109,"data":"INFO [antiuav300] 70/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":352.300655795,"data":"INFO [antiuav300] 71/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":352.503749657,"data":"INFO [antiuav300] 71/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":352.503783849,"data":"\n"}
+,{"stream_name":"stderr","time":352.503788902,"data":"INFO [antiuav300] 71/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":356.073315965,"data":"INFO [antiuav300] 72/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":356.276351437,"data":"INFO [antiuav300] 72/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":356.276388883,"data":"\n"}
+,{"stream_name":"stderr","time":356.27639327,"data":"INFO [antiuav300] 72/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":357.727427002,"data":"INFO [antiuav300] 73/91 chuoi, 429 frame\n"}
+,{"stream_name":"stderr","time":357.929911572,"data":"INFO [antiuav300] 73/91 chuoi, 429 frame\n"}
+,{"stream_name":"stderr","time":357.929949509,"data":"\n"}
+,{"stream_name":"stderr","time":357.929953582,"data":"INFO [antiuav300] 73/91 chuoi, 429 frame\n"}
+,{"stream_name":"stderr","time":361.492870135,"data":"INFO [antiuav300] 74/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":361.69578249,"data":"INFO [antiuav300] 74/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":361.695814616,"data":"\n"}
+,{"stream_name":"stderr","time":361.69581895,"data":"INFO [antiuav300] 74/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":365.267013356,"data":"INFO [antiuav300] 75/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":365.470135023,"data":"INFO [antiuav300] 75/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":365.470171481,"data":"\n"}
+,{"stream_name":"stderr","time":365.470176412,"data":"INFO [antiuav300] 75/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":369.075728434,"data":"INFO [antiuav300] 76/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":369.281250537,"data":"INFO [antiuav300] 76/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":369.281288359,"data":"\n"}
+,{"stream_name":"stderr","time":369.281295873,"data":"INFO [antiuav300] 76/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":372.929277246,"data":"INFO [antiuav300] 77/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":373.131700216,"data":"INFO [antiuav300] 77/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":373.131733869,"data":"\n"}
+,{"stream_name":"stderr","time":373.131737881,"data":"INFO [antiuav300] 77/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":376.814095495,"data":"INFO [antiuav300] 78/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":377.016979677,"data":"INFO [antiuav300] 78/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":377.017014449,"data":"\n"}
+,{"stream_name":"stderr","time":377.017019421,"data":"INFO [antiuav300] 78/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":380.627443516,"data":"INFO [antiuav300] 79/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":380.842157479,"data":"INFO [antiuav300] 79/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":380.842186237,"data":"\n"}
+,{"stream_name":"stderr","time":380.84219069,"data":"INFO [antiuav300] 79/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":384.497178422,"data":"INFO [antiuav300] 80/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":384.700073084,"data":"INFO [antiuav300] 80/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":384.700110983,"data":"\n"}
+,{"stream_name":"stderr","time":384.700114478,"data":"INFO [antiuav300] 80/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":388.399961799,"data":"INFO [antiuav300] 81/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":388.603507358,"data":"INFO [antiuav300] 81/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":388.603537705,"data":"\n"}
+,{"stream_name":"stderr","time":388.603544098,"data":"INFO [antiuav300] 81/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":388.959360927,"data":"INFO [antiuav300] 82/91 chuoi, 139 frame\n"}
+,{"stream_name":"stderr","time":389.163081353,"data":"INFO [antiuav300] 82/91 chuoi, 139 frame\n"}
+,{"stream_name":"stderr","time":389.163119507,"data":"\n"}
+,{"stream_name":"stderr","time":389.163125479,"data":"INFO [antiuav300] 82/91 chuoi, 139 frame\n"}
+,{"stream_name":"stderr","time":392.871107277,"data":"INFO [antiuav300] 83/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":393.075218769,"data":"INFO [antiuav300] 83/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":393.075258611,"data":"\n"}
+,{"stream_name":"stderr","time":393.0752646,"data":"INFO [antiuav300] 83/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":396.739920541,"data":"INFO [antiuav300] 84/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":396.943670657,"data":"INFO [antiuav300] 84/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":396.943704941,"data":"\n"}
+,{"stream_name":"stderr","time":396.943716411,"data":"INFO [antiuav300] 84/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":400.631820271,"data":"INFO [antiuav300] 85/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":400.834973151,"data":"INFO [antiuav300] 85/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":400.835004602,"data":"\n"}
+,{"stream_name":"stderr","time":400.835009649,"data":"INFO [antiuav300] 85/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":404.573358616,"data":"INFO [antiuav300] 86/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":404.776946423,"data":"INFO [antiuav300] 86/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":404.776979885,"data":"\n"}
+,{"stream_name":"stderr","time":404.776985234,"data":"INFO [antiuav300] 86/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":408.450130798,"data":"INFO [antiuav300] 87/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":408.65263291,"data":"INFO [antiuav300] 87/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":408.652664658,"data":"\n"}
+,{"stream_name":"stderr","time":408.652668893,"data":"INFO [antiuav300] 87/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":412.380886833,"data":"INFO [antiuav300] 88/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":412.590326133,"data":"INFO [antiuav300] 88/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":412.590360956,"data":"\n"}
+,{"stream_name":"stderr","time":412.590556415,"data":"INFO [antiuav300] 88/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":416.185697579,"data":"INFO [antiuav300] 89/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":416.389180471,"data":"INFO [antiuav300] 89/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":416.389220047,"data":"\n"}
+,{"stream_name":"stderr","time":416.389225012,"data":"INFO [antiuav300] 89/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":420.102822164,"data":"INFO [antiuav300] 90/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":420.306403837,"data":"INFO [antiuav300] 90/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":420.306433769,"data":"\n"}
+,{"stream_name":"stderr","time":420.306458915,"data":"INFO [antiuav300] 90/91 chuoi, 1000 frame\n"}
+,{"stream_name":"stderr","time":422.309437299,"data":"INFO [antiuav300] 91/91 chuoi, 558 frame\n"}
+,{"stream_name":"stderr","time":422.511743474,"data":"INFO [antiuav300] 91/91 chuoi, 558 frame\n"}
+,{"stream_name":"stderr","time":422.511772621,"data":"\n"}
+,{"stream_name":"stderr","time":422.511777923,"data":"INFO [antiuav300] 91/91 chuoi, 558 frame\n"}
+,{"stream_name":"stderr","time":424.134602985,"data":"INFO antiuav300: {\"status\": \"OK\", \"seconds\": 374.3, \"items\": 91, \"images\": 8545, \"subset_dir\": \"e1-antiuav300-test\", \"subset_files\": 182, \"source_zip\": \"Anti-UAV-RGBT.zip\", \"source_bytes\": 6037566331, \"source_sha256\": \"ed7d80bbd8ca8e01ea784c64eb0782eae8b3a1572177535c0fada9beb53fdca8\", \"subset_manifest_sha256\": \"b1076e8cae91e4a5203309d7f3785ad7e2caba98b596674ebda7ec8ec31e5771\", \"excluded_invalid_frames_listed\": 25,\n"}
+,{"stream_name":"stderr","time":424.290097,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (4.6 MB)\n"}
+,{"stream_name":"stderr","time":424.337155953,"data":"INFO antiuav300: {\"status\": \"OK\", \"seconds\": 374.3, \"items\": 91, \"images\": 8545, \"subset_dir\": \"e1-antiuav300-test\", \"subset_files\": 182, \"source_zip\": \"Anti-UAV-RGBT.zip\", \"source_bytes\": 6037566331, \"source_sha256\": \"ed7d80bbd8ca8e01ea784c64eb0782eae8b3a1572177535c0fada9beb53fdca8\", \"subset_manifest_sha256\": \"b1076e8cae91e4a5203309d7f3785ad7e2caba98b596674ebda7ec8ec31e5771\", \"excluded_invalid_frames_listed\": 25,\n"}
+,{"stream_name":"stderr","time":424.337199484,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (4.6 MB)\n"}
+,{"stream_name":"stderr","time":424.337204336,"data":"\n"}
+,{"stream_name":"stderr","time":424.33720925,"data":"INFO antiuav300: {\"status\": \"OK\", \"seconds\": 374.3, \"items\": 91, \"images\": 8545, \"subset_dir\": \"e1-antiuav300-test\", \"subset_files\": 182, \"source_zip\": \"Anti-UAV-RGBT.zip\", \"source_bytes\": 6037566331, \"source_sha256\": \"ed7d80bbd8ca8e01ea784c64eb0782eae8b3a1572177535c0fada9beb53fdca8\", \"subset_manifest_sha256\": \"b1076e8cae91e4a5203309d7f3785ad7e2caba98b596674ebda7ec8ec31e5771\", \"excluded_invalid_frames_listed\": 25,\n"}
+,{"stream_name":"stderr","time":424.337215421,"data":"INFO evidence /kaggle/working/w11_ood_evidence.zip (4.6 MB)\n"}
+,{"stream_name":"stdout","time":428.484454698,"data":"freeze      OK  {}\n"}
+,{"stream_name":"stdout","time":428.484490837,"data":"inputs      OK  {}\n"}
+,{"stream_name":"stdout","time":428.484495907,"data":"antiuav300  OK  {\"images\": 8545, \"AP50_Drone\": 0.00517, \"Drone_R_at_0.25\": 0.006136, \"any_class_R_at_0.25\": 0.217881}\n"}
+,{"stream_name":"stdout","time":428.484500551,"data":"PASS w11 ood: 1/1 nguon OK (antiuav300), commit 616c2ca228b6\n"}
+,{"stream_name":"stdout","time":428.514426243,"data":"     4.6 MB  sha256=414045064463cc11  /kaggle/working/w11_ood_evidence.zip\n"}
+,{"stream_name":"stderr","time":431.587301906,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":431.587329081,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":431.722768119,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":431.722794569,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":432.457896797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":432.544165014,"data":"[NbConvertApp] Writing 18150 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":435.055684382,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":435.57116502,"data":"[NbConvertApp] Writing 307462 bytes to __results__.html\n"}
+]
