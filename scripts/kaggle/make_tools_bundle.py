@@ -50,12 +50,15 @@ def sha256(p: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--overwrite", action="store_true", help="cho phep xoa thu muc --out da co du lieu (mac dinh tu choi)")
     ap.add_argument("--zip", action="store_true", help="them <out>.zip de tai len giao dien web Kaggle")
     a = ap.parse_args()
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or "UNKNOWN"
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", *{p.split("/")[0] for p in INCLUDE}], cwd=ROOT,
                                 capture_output=True, text=True).stdout.strip())
     if a.out.exists():
+        if any(a.out.iterdir()) and not a.overwrite:
+            raise SystemExit(f"{a.out} da co du lieu; dung --overwrite neu muon xoa va tao lai")
         shutil.rmtree(a.out)
     files = sorted({f for pat in INCLUDE for f in ROOT.glob(pat) if f.is_file() and "__pycache__" not in f.parts})
     if not files:
