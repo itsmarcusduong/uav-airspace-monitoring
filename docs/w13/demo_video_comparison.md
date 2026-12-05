@@ -12,7 +12,7 @@ Tiêu chí (a) và (e) là bắt buộc: bản nào Không đạt ở một tron
 
 |  | Bản tự động (Quang, Playwright) | Bản thao tác tay (An) |
 | --- | --- | --- |
-| Link Drive | https://drive.google.com/file/d/1tHTCfA6-PRcaI_RfSSgD3Fj3srCj_oAS/view | Chưa có liên kết Drive; đối chiếu từ tệp đính kèm trong phiên |
+| Link Drive | https://drive.google.com/file/d/1tHTCfA6-PRcaI_RfSSgD3Fj3srCj_oAS/view | Bản thao tác tay đã được An tải lên thư mục [demo/W13](https://drive.google.com/drive/folders/171NhYkf0eJPcKczEuq2iaEfFq8Bi04z6); đây là link thư mục, không phải link trực tiếp tới tệp |
 | SHA-256 | `bea8595681aa1899afdefe517e2b99937ea84c50fa0dbf8d32c6482eedffa7b2` | `b64ed506cc4dc572f62eb9aa625a893276d674deb5c700b0dcc555f471bf3e31` |
 | Thời lượng, độ phân giải, codec | 110,8 giây; 1280×900; H.264 (`avc1`), 25 fps | 154,5 giây; 1280×720; H.264 (`avc1`), 30 fps |
 
@@ -34,4 +34,4 @@ Demo chính: bản thao tác tay của An. Bằng chứng tái lập: bản tự
 
 ## Lỗi phát hiện (nếu có)
 
-Không phát hiện câu sai trong phụ đề của bản tự động. Bản thao tác tay chưa có URL Drive để đưa vào báo cáo; tệp được nhận dưới dạng đính kèm và được nhận diện bằng SHA-256 ở trên. Không đánh giá âm thanh.
+Không phát hiện câu sai trong phụ đề của bản tự động. Bản thao tác tay đã được tải lên thư mục Drive `demo/W13`; báo cáo dùng link thư mục vì chưa có URL trực tiếp tới tệp. SHA-256 ở trên nhận diện tệp đã đối chiếu. Không đánh giá âm thanh.
