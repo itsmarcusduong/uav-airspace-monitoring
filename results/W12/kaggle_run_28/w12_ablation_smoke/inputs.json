@@ -1,0 +1,114 @@
+{
+  "split": "val",
+  "plan": "docs/w12/W12_PLAN.md muc A",
+  "codes": {
+    "B0": {
+      "detector": {
+        "conf": 0.1,
+        "nms_iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "batch": 1,
+        "device": "0",
+        "runtime": "pytorch"
+      },
+      "pass_b": {
+        "conf": 0.001,
+        "iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "max_det": 300,
+        "stride": 10
+      },
+      "tracker_cfg_path": "configs/tracker_bytetrack_e1.yaml",
+      "tracker_cfg_sha256": "380fb748c2e658b24b59cbd868f6fa20b80ea6b81c868ccf011578acaf7c9b7f",
+      "tracker": {
+        "tracker_type": "bytetrack",
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 45,
+        "match_thresh": 0.8,
+        "fuse_score": true
+      }
+    },
+    "T1": {
+      "detector": {
+        "conf": 0.1,
+        "nms_iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "batch": 1,
+        "device": "0",
+        "runtime": "pytorch"
+      },
+      "pass_b": {
+        "conf": 0.001,
+        "iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "max_det": 300,
+        "stride": 10
+      },
+      "tracker_cfg_path": "configs/tracker_botsort_e1.yaml",
+      "tracker_cfg_sha256": "f8af615f695ea0b8bf47f6b62f90ba18bc4d44dd75072dd30f27ddd18dfb9b8e",
+      "tracker": {
+        "tracker_type": "botsort",
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 45,
+        "match_thresh": 0.8,
+        "fuse_score": true,
+        "gmc_method": "sparseOptFlow",
+        "proximity_thresh": 0.5,
+        "appearance_thresh": 0.8,
+        "with_reid": false,
+        "model": "auto"
+      }
+    }
+  },
+  "videos": 2,
+  "frames_expected": 628,
+  "model": {
+    "model": "e1-yolo-v1",
+    "experiment": "yolo11n_640_s20261030",
+    "seed": 20261030,
+    "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+    "kaggle_kernel": "minhquangdng/e1-w5-run13",
+    "rule": "ADR-0011 muc 4; docs/w10/hn_experiment.md muc 3",
+    "choose_hn": false,
+    "decision_file": "results/W10/hn/hn_decision.json",
+    "decision_sha256": "eb2b4489e75a69be2ef1433babb4a2653a0b9ffaffbad7e04b64c281c6e7022c",
+    "note": "chon chi dua tren val (ADR-0003, ADR-0011 muc 4); test chua mo khi ghi tep nay"
+  },
+  "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+  "data_sha256": [
+    {
+      "path": "Data/Video_V/V_AIRPLANE_005.mp4",
+      "sha256": "806fb14b22381f43a465a240770166ec4dab36d6acc865d8de64cd74c08581ac"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_005_LABELS.mat",
+      "sha256": "4441d81beafa814a897a1d8faa2bf9e3caee33f332dc502d09f445d5ff225825"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_007.mp4",
+      "sha256": "1eeb5cc4d5511e1e79ecfc8f2b582a69753f63654494cc79f1dec432232cee7a"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_007_LABELS.mat",
+      "sha256": "5cacd8162a7269683109be2058ecd67490957d2b430a1a4da24058ebb8ad879d"
+    }
+  ],
+  "freeze_sha256": "b77f8857b16c7c62791d1d87988e2166eb875de57140cdfc91cb4e44f3c3791c",
+  "commit": "4504acefe8f2d815288401c29e747242ae6cfe19",
+  "runner": "github-actions",
+  "actions_run_id": "",
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "ultralytics": "8.4.183",
+    "gpu": "Tesla T4"
+  }
+}
