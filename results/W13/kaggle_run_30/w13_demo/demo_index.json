@@ -1,0 +1,138 @@
+[
+  {
+    "rule_no": 1,
+    "video_id": "V_DRONE_093",
+    "rule": "Drone, canh bao R1 dai nhat",
+    "score": 321,
+    "class_name": "Drone",
+    "frames": 329,
+    "fps": 30.0,
+    "source_sha256": "fa447b6b6e075b9936e7092670f782ad51063d360a44ee06b4b4f9540ba8610a",
+    "r1_alerts": 1,
+    "r0_alerts": 1,
+    "id_switches_run24": 0,
+    "track_recall_run24": 0.9329,
+    "overlay": {
+      "file": "overlay/V_DRONE_093_alert.mp4",
+      "bytes": 329149,
+      "sha256": "3ae08024428245c57ee1e4e0841f45b5e4f57642796002dd9e9c4f9f81dd87e3",
+      "codec": "h264",
+      "frames": 329,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    },
+    "media": {
+      "file": "media/V_DRONE_093.mp4",
+      "bytes": 164588,
+      "sha256": "bb1a0726a743ed78da2871c5fe5ed01c78a5da6e54a320cd27c4152e585067f0",
+      "codec": "h264",
+      "frames": 329,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    }
+  },
+  {
+    "rule_no": 2,
+    "video_id": "V_AIRPLANE_020",
+    "rule": "khong phai Drone, canh bao sai R0 dai nhat, R1 khong canh bao",
+    "score": 291,
+    "class_name": "Airplane",
+    "frames": 309,
+    "fps": 30.0,
+    "source_sha256": "a4b93e97232e6a6fd625e139dac4a0745c39e41fc1e0b4fc0aee4d0ad1b1c24c",
+    "r1_alerts": 0,
+    "r0_alerts": 1,
+    "id_switches_run24": 8,
+    "track_recall_run24": 0.9515,
+    "overlay": {
+      "file": "overlay/V_AIRPLANE_020_alert.mp4",
+      "bytes": 253938,
+      "sha256": "6bbe2b7afb0d764713e656bd1ce88c9ee50bbec795fc0842d32f21c35dd4d861",
+      "codec": "h264",
+      "frames": 309,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    },
+    "media": {
+      "file": "media/V_AIRPLANE_020.mp4",
+      "bytes": 151571,
+      "sha256": "6f032ba6b929a1699acd3788e247b2139c934536003048b05756590ac1663cba",
+      "codec": "h264",
+      "frames": 309,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    }
+  },
+  {
+    "rule_no": 3,
+    "video_id": "V_DRONE_054",
+    "rule": "Drone, track recall thap nhat (run 24, ca kho)",
+    "score": -0.7567,
+    "class_name": "Drone",
+    "frames": 301,
+    "fps": 30.0,
+    "source_sha256": "375423e543076b96ff4b9882bd75be57635e5b43e47bcf3b898fcb7d0b56a2fb",
+    "r1_alerts": 1,
+    "r0_alerts": 1,
+    "id_switches_run24": 0,
+    "track_recall_run24": 0.7567,
+    "overlay": {
+      "file": "overlay/V_DRONE_054_alert.mp4",
+      "bytes": 346756,
+      "sha256": "122f41e4888562dad0afb22f6b1812817f0ff8c0741e5559187a7e0c35a23522",
+      "codec": "h264",
+      "frames": 301,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    },
+    "media": {
+      "file": "media/V_DRONE_054.mp4",
+      "bytes": 180984,
+      "sha256": "37290e05fe44dd6aacddc20bb4249e7a93193885c1d559ae6eaed46ea3b4d92a",
+      "codec": "h264",
+      "frames": 301,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    }
+  },
+  {
+    "rule_no": 4,
+    "video_id": "V_AIRPLANE_035",
+    "rule": "khong phai Drone, canh bao sai R1 dai nhat (ca loi)",
+    "score": 55,
+    "class_name": "Airplane",
+    "frames": 306,
+    "fps": 30.0,
+    "source_sha256": "1deb9ce660ce85f961be7cd236db6965665332654f0d82b16e94e5907f58f0a4",
+    "r1_alerts": 2,
+    "r0_alerts": 1,
+    "id_switches_run24": 13,
+    "track_recall_run24": 0.915,
+    "overlay": {
+      "file": "overlay/V_AIRPLANE_035_alert.mp4",
+      "bytes": 308585,
+      "sha256": "2d4e1d122c2f0398c8e01ab9dd96d22d8572c9a4f15ae430f040934945c925d8",
+      "codec": "h264",
+      "frames": 306,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    },
+    "media": {
+      "file": "media/V_AIRPLANE_035.mp4",
+      "bytes": 135365,
+      "sha256": "6508e0849902efcda8ae959efd093a27649c4a7de7cf86380399029572c179b3",
+      "codec": "h264",
+      "frames": 306,
+      "width": 640,
+      "height": 512,
+      "r_frame_rate": "30/1"
+    }
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "job": "run30_demo",
+  "commit": "8fe7a311e24d7c61394641e8f93d950d3ce1b3e5",
+  "tag": "",
+  "kernel": "minhquangdng/e1-w9-run30-demo",
+  "final_status": "minhquangdng/e1-w9-run30-demo has status \"kernelworkerstatus.complete\"",
+  "actions_run_id": "47510432876",
+  "kaggle_cli": "Kaggle CLI 2.2.5",
+  "files": [
+    {
+      "path": "e1-w9-run30-demo.log",
+      "bytes": 7726,
+      "sha256": "63d5c5e715652afccbb0973b7defd8f53ab1cb18d96c24982d2b8b387508044f"
+    },
+    {
+      "path": "w13_demo/demo_alerts.csv",
+      "bytes": 1208,
+      "sha256": "31e9e2e16efbfb00ce8a25587ca015a230fd46c4c0e793e6574051418fe3b68b"
+    },
+    {
+      "path": "w13_demo/demo_index.json",
+      "bytes": 3891,
+      "sha256": "ab3595c144d58cdb5f08c9f529db895fba121e7d3e2d2a738c7c9214a0396742"
+    },
+    {
+      "path": "w13_demo/inputs.json",
+      "bytes": 639,
+      "sha256": "fd0d5cd4c9242ed03c1bab6e2d7e3558be2009a292f9c506088cd50d6b3455c7"
+    },
+    {
+      "path": "w13_demo/media/V_AIRPLANE_020.mp4",
+      "bytes": 151571,
+      "sha256": "6f032ba6b929a1699acd3788e247b2139c934536003048b05756590ac1663cba"
+    },
+    {
+      "path": "w13_demo/media/V_AIRPLANE_035.mp4",
+      "bytes": 135365,
+      "sha256": "6508e0849902efcda8ae959efd093a27649c4a7de7cf86380399029572c179b3"
+    },
+    {
+      "path": "w13_demo/media/V_DRONE_054.mp4",
+      "bytes": 180984,
+      "sha256": "37290e05fe44dd6aacddc20bb4249e7a93193885c1d559ae6eaed46ea3b4d92a"
+    },
+    {
+      "path": "w13_demo/media/V_DRONE_093.mp4",
+      "bytes": 164588,
+      "sha256": "bb1a0726a743ed78da2871c5fe5ed01c78a5da6e54a320cd27c4152e585067f0"
+    },
+    {
+      "path": "w13_demo/overlay/V_AIRPLANE_020_alert.mp4",
+      "bytes": 253938,
+      "sha256": "6bbe2b7afb0d764713e656bd1ce88c9ee50bbec795fc0842d32f21c35dd4d861"
+    },
+    {
+      "path": "w13_demo/overlay/V_AIRPLANE_035_alert.mp4",
+      "bytes": 308585,
+      "sha256": "2d4e1d122c2f0398c8e01ab9dd96d22d8572c9a4f15ae430f040934945c925d8"
+    },
+    {
+      "path": "w13_demo/overlay/V_DRONE_054_alert.mp4",
+      "bytes": 346756,
+      "sha256": "122f41e4888562dad0afb22f6b1812817f0ff8c0741e5559187a7e0c35a23522"
+    },
+    {
+      "path": "w13_demo/overlay/V_DRONE_093_alert.mp4",
+      "bytes": 329149,
+      "sha256": "3ae08024428245c57ee1e4e0841f45b5e4f57642796002dd9e9c4f9f81dd87e3"
+    },
+    {
+      "path": "w13_demo/stage_status.json",
+      "bytes": 393,
+      "sha256": "d3c2d4781689d10aabc039c8a1ad7f216e9db4f72600bd01997103a99cb26b2b"
+    },
+    {
+      "path": "w13_demo_evidence.zip",
+      "bytes": 2462,
+      "sha256": "ecc2ff9240bab4edb1ca27934ca5f3c34e34f64113ddf4f4bb018d7af447765a"
+    },
+    {
+      "path": "w13_demo_videos.zip",
+      "bytes": 1872134,
+      "sha256": "ccef69123302c39c8c943a8d0bee8d1a0fa38d0e6a8867c610d926c5900268e8"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[{"stream_name":"stderr","time":7.330493228,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.330545607,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.390059054,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.390091431,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.39009757,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.390102343,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.089147143,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.089186574,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.089192774,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.089197008,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":38.291634618,"data":"TOOLS /kaggle/input/datasets/minhquangdng/e1-w9-tools | commit 8fe7a311e24d | mo hinh e1-yolo-v1 yolo11n_640_s20261030 a3de1e0195e4\n"}
+,{"stream_name":"stdout","time":38.291676131,"data":"freeze_w11: PASS\n"}
+,{"stream_name":"stdout","time":38.29168226,"data":"\n"}
+,{"stream_name":"stdout","time":39.421631938,"data":"ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers\n"}
+,{"stream_name":"stdout","time":39.532678096,"data":"cv2 4.14.0\n"}
+,{"stream_name":"stdout","time":43.413726746,"data":"DATA_ROOT /kaggle/input\n"}
+,{"stream_name":"stderr","time":52.041933746,"data":"INFO V_DRONE_093: Drone, canh bao R1 dai nhat\n"}
+,{"stream_name":"stderr","time":52.244472577,"data":"INFO V_DRONE_093: Drone, canh bao R1 dai nhat\n"}
+,{"stream_name":"stderr","time":52.244510829,"data":"\n"}
+,{"stream_name":"stderr","time":52.244518128,"data":"INFO V_DRONE_093: Drone, canh bao R1 dai nhat\n"}
+,{"stream_name":"stderr","time":55.422138244,"data":"INFO V_AIRPLANE_020: khong phai Drone, canh bao sai R0 dai nhat, R1 khong canh bao\n"}
+,{"stream_name":"stderr","time":55.624997248,"data":"INFO V_AIRPLANE_020: khong phai Drone, canh bao sai R0 dai nhat, R1 khong canh bao\n"}
+,{"stream_name":"stderr","time":55.625049328,"data":"\n"}
+,{"stream_name":"stderr","time":55.625055801,"data":"INFO V_AIRPLANE_020: khong phai Drone, canh bao sai R0 dai nhat, R1 khong canh bao\n"}
+,{"stream_name":"stderr","time":58.882881448,"data":"INFO V_DRONE_054: Drone, track recall thap nhat (run 24, ca kho)\n"}
+,{"stream_name":"stderr","time":59.085523947,"data":"INFO V_DRONE_054: Drone, track recall thap nhat (run 24, ca kho)\n"}
+,{"stream_name":"stderr","time":59.085561737,"data":"\n"}
+,{"stream_name":"stderr","time":59.085568426,"data":"INFO V_DRONE_054: Drone, track recall thap nhat (run 24, ca kho)\n"}
+,{"stream_name":"stderr","time":62.384472711,"data":"INFO V_AIRPLANE_035: khong phai Drone, canh bao sai R1 dai nhat (ca loi)\n"}
+,{"stream_name":"stdout","time":62.478788409,"data":"{\n"}
+,{"stream_name":"stdout","time":62.478825187,"data":" \"freeze\": {\n"}
+,{"stream_name":"stdout","time":62.4788498,"data":"  \"status\": \"OK\"\n"}
+,{"stream_name":"stdout","time":62.47885468,"data":" },\n"}
+,{"stream_name":"stdout","time":62.478858531,"data":" \"inputs\": {\n"}
+,{"stream_name":"stdout","time":62.478862386,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":62.47886696,"data":"  \"videos\": 32\n"}
+,{"stream_name":"stdout","time":62.478871039,"data":" },\n"}
+,{"stream_name":"stdout","time":62.47887473,"data":" \"alerts\": {\n"}
+,{"stream_name":"stdout","time":62.478878441,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":62.47888228,"data":"  \"r1_events\": 14,\n"}
+,{"stream_name":"stdout","time":62.47888616,"data":"  \"r1_identical_run24\": true\n"}
+,{"stream_name":"stdout","time":62.478890135,"data":" },\n"}
+,{"stream_name":"stdout","time":62.478894026,"data":" \"select\": {\n"}
+,{"stream_name":"stdout","time":62.478897691,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":62.478901641,"data":"  \"picked\": [\n"}
+,{"stream_name":"stdout","time":62.478905519,"data":"   \"V_DRONE_093\",\n"}
+,{"stream_name":"stdout","time":62.47891332,"data":"   \"V_AIRPLANE_020\",\n"}
+,{"stream_name":"stdout","time":62.478917567,"data":"   \"V_DRONE_054\",\n"}
+,{"stream_name":"stdout","time":62.478921435,"data":"   \"V_AIRPLANE_035\"\n"}
+,{"stream_name":"stdout","time":62.478924862,"data":"  ]\n"}
+,{"stream_name":"stdout","time":62.478928328,"data":" },\n"}
+,{"stream_name":"stdout","time":62.478932033,"data":" \"render\": {\n"}
+,{"stream_name":"stdout","time":62.478935986,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":62.478939743,"data":"  \"videos\": 4\n"}
+,{"stream_name":"stdout","time":62.478943691,"data":" }\n"}
+,{"stream_name":"stdout","time":62.478947325,"data":"}\n"}
+,{"stream_name":"stdout","time":62.47895125,"data":"1 V_DRONE_093 Drone, canh bao R1 dai nhat | overlay 329 frame h264\n"}
+,{"stream_name":"stdout","time":62.478955397,"data":"2 V_AIRPLANE_020 khong phai Drone, canh bao sai R0 dai nhat, R1 khong canh bao | overlay 309 frame h264\n"}
+,{"stream_name":"stdout","time":62.478959395,"data":"3 V_DRONE_054 Drone, track recall thap nhat (run 24, ca kho) | overlay 301 frame h264\n"}
+,{"stream_name":"stdout","time":62.478963612,"data":"4 V_AIRPLANE_035 khong phai Drone, canh bao sai R1 dai nhat (ca loi) | overlay 306 frame h264\n"}
+,{"stream_name":"stdout","time":62.478967777,"data":"PASS w13 demo: 4 video, commit 8fe7a311e24d\n"}
+,{"stream_name":"stderr","time":62.480243366,"data":"INFO V_AIRPLANE_035: khong phai Drone, canh bao sai R1 dai nhat (ca loi)\n"}
+,{"stream_name":"stderr","time":62.480269697,"data":"\n"}
+,{"stream_name":"stderr","time":62.480275816,"data":"INFO V_AIRPLANE_035: khong phai Drone, canh bao sai R1 dai nhat (ca loi)\n"}
+,{"stream_name":"stdout","time":62.491671776,"data":"     0.0 MB  sha256=ecc2ff9240bab4ed  /kaggle/working/w13_demo_evidence.zip\n"}
+,{"stream_name":"stderr","time":65.770572042,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":65.77060838,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":65.956728236,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":65.956759711,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":66.848642897,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":66.939038036,"data":"[NbConvertApp] Writing 13101 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":70.051284536,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":70.693839652,"data":"[NbConvertApp] Writing 302281 bytes to __results__.html\n"}
+]
