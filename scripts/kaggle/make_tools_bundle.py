@@ -33,7 +33,9 @@ INCLUDE = ["scripts/pipeline/*.py", "scripts/alert/*.py", "scripts/kaggle/*.py",
            "data/manifests/freeze_w11.json", "scripts/experiments/w11_freeze.py", "scripts/pipeline/static/*",
            "data/splits/video_split_v1.csv",
            # W11 run 27 (OOD): chi so tinh trong job (w11_ood.py nam trong scripts/kaggle/*.py)
-           "scripts/experiments/w11_ood_metrics.py"]
+           "scripts/experiments/w11_ood_metrics.py",
+           # W12 run 28 (ablation val): tracker BoT-SORT-e1; run 29b (UAVDB test): cau hinh da chon tren val (co sau run 29a)
+           "configs/tracker_botsort_e1.yaml", "results/W12/uavdb/uavdb_selection.json"]
 
 
 def sha256(p: Path) -> str:

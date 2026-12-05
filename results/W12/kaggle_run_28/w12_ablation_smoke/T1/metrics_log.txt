@@ -1,0 +1,1 @@
+INFO test: 2 video, mAP50 0.4186, mAP50-95 0.1259, Drone AP50 None P 0.0 R None, R1 recall None

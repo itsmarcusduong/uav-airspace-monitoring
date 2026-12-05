@@ -1,0 +1,30 @@
+{
+  "freeze": {
+    "status": "OK"
+  },
+  "inputs": {
+    "status": "OK",
+    "videos": 2,
+    "sha256_checked": 4
+  },
+  "B0": {
+    "status": "OK",
+    "seconds": 19.3,
+    "mAP50": 0.4186355997992227,
+    "mAP50_95": 0.12592794889968176,
+    "AP50_Drone": null,
+    "Drone_R": null,
+    "idsw_per_1000_gt_frames": 6.369426751592357,
+    "R1_event_recall": null
+  },
+  "T1": {
+    "status": "OK",
+    "seconds": 9.4,
+    "mAP50": 0.4186355997992227,
+    "mAP50_95": 0.12592794889968176,
+    "AP50_Drone": null,
+    "Drone_R": null,
+    "idsw_per_1000_gt_frames": 6.369426751592357,
+    "R1_event_recall": null
+  }
+}
