@@ -1,0 +1,56 @@
+{
+  "src": "reports/w14/E1_DoAn_v1.0_W14.docx",
+  "removed": {
+    "template_plan_checklist_elements": 12,
+    "guidance_tables": 24,
+    "Nội dung nhóm viết ở dưới đây:": 24,
+    "Phiên bản v1.0 (đợt tuần 14": 1,
+    "Bản nháp của Lê Ngọc An": 3,
+    "Mục này dùng bản nháp của Lê Ngọc An": 1,
+    "Chương VI dùng bản nháp của Lê Ngọc An": 1,
+    "heading2_mo_dau": 1
+  },
+  "edits": {
+    "Chương I trình bày": 1,
+    "Kết quả dự kiến của đồ án": 1,
+    "Kết quả của đồ án gồm": 1,
+    "Phân chia công việc được ghi": 1,
+    "Phân tích thăm dò (thêm sau khi xem kết quả, không": 1,
+    "Review nhãn lần 2": 1,
+    "Kế hoạch quay video âm tính tự quay đã bị bỏ.": 1,
+    "Bundle được tạo từ bằng chứng": 1,
+    "API phát lại W8 chỉ bind": 1,
+    "Các biện pháp trên giảm rủi ro": 1,
+    "RSS tăng gần tuyến tính": 1,
+    "Hệ quả: Svanström không có ảnh nền trời trống": 1,
+    "Trên cùng 1.194 frame val.": 1,
+    "Đối chiếu với kế hoạch ở mục 5.4.2": 1,
+    "Giới hạn: tổng thời lượng âm tính mới có 19 phút": 1,
+    "Mục này trả lời câu hỏi nghiên cứu Q3.": 1,
+    "Bảng trên giữ nguyên các hàng": 1,
+    "Mã nguồn: https://github.com/itsmarcusduong/uav-ai": 1,
+    "headings_renamed": 3,
+    "heading_week_suffix_removed": 26,
+    "caption_edits": 22,
+    "decimal_point_to_comma": 9,
+    "limit_6_2_added": 1,
+    "glossary_rows": {
+      "before": 24,
+      "after": 49
+    },
+    "paragraphs_justified": 298,
+    "tables_font_9pt": 65,
+    "equations_numbered": 2
+  },
+  "check": {
+    "template_residue": [],
+    "content_tables": [
+      65,
+      65
+    ],
+    "content_tables_changed": [
+      63
+    ],
+    "headings_with_week_suffix": []
+  }
+}

@@ -10,7 +10,7 @@ Repo này chỉ chứa mã, cấu hình, quyết định (ADR), kết quả nh�
 
 > README này cập nhật khi chốt tuần, hoặc khi thay đổi cách chạy, cấu trúc thư mục hay kết quả chính. Số liệu chi tiết và nguồn của chúng nằm trong `docs/status/` và `Evidence/WNN/`.
 
-## Trạng thái (cập nhật 06/12/2026, release v1.0, tag `w14`; lịch ADR-0017 và ADR-0019)
+## Trạng thái (cập nhật 06/12/2026: release v1.0, tag `w14`; bản nộp cuối v1.1; lịch ADR-0017 và ADR-0019)
 
 | Tuần | Mốc (thang chấm GVHD) | Kết quả chính | Tag / commit cuối tuần |
 |---|---|---|---|
@@ -26,6 +26,7 @@ Repo này chỉ chứa mã, cấu hình, quyết định (ADR), kết quả nh�
 | W12 | Ablation, thống kê | Luật `docs/w12/W12_PLAN.md` (An duyệt). Ablation một yếu tố trên val (run 28): NMS 0,7 kém hơn có ý nghĩa (ID switch +16,03, Drone P −0,115, AP Drone −0,011); NMS không xét lớp, BoT-SORT-e1 không khác có ý nghĩa; R0 thêm 114,6 cảnh báo sai/giờ so với R1. UAVDB val (run 29a): chia ô bị loại vì không đạt NFR1 (7,07 ảnh/s), imgsz 1280 hòa với 640 → giữ U0, không chạy test UAVDB. Hệ thống không đổi | commit cuối tuần ghi trong báo cáo W12 |
 | W13 | Demo rehearsal, quyển | Luật `docs/w13/W13_W14_PLAN.md` (An duyệt PR #223). Video demo dựng từ bằng chứng test run 24, không suy luận lại (run 30): R1 tính lại trùng run 24, 4 video chọn theo luật, ở Google Drive `demo/W13`. E2E: fixture tự động 8/8 PASS; An chạy tay 9 PASS, 5 chưa kiểm được ở chế độ phát lại, 0 FAIL (`results/W13/e2e/`). Chương VI (An). Hệ thống không đổi | `46d293a` (issue #220) |
 | W14 | Release cuối | Quyển v1.0 (`reports/w14/`) thêm Phụ lục A–E. Evidence/W14 kiểm Evidence W01–W13 còn nguyên, đủ báo cáo các tuần, README không dẫn tới tệp không tồn tại. Không chạy thêm thí nghiệm | `w14`, release v1.0 |
+| Bản nộp cuối | Hoàn thiện trình bày | Quyển v1.1 (`reports/final/`) dựng tất định từ v1.0 bằng `scripts/reporting/build_final_v11.py`: bỏ khung hướng dẫn của template, Lời cảm ơn, bảng viết tắt đầy đủ, định dạng thống nhất; không đổi số liệu (kiểm trong `docs/status/final_v11_check.json`). GVHD xác nhận chỉ tiêu theo đề xuất của nhóm (ADR-0005 Accepted, #7) | `v1.1` |
 
 Chi tiết từng tuần: `docs/status/WNN_planned_done_evidence.md`. Kế hoạch tuần: `docs/wN/WN_PLAN.md`. Số W1–W9 đo trên **val**. Test chỉ mở một lần ở W10 (run 24) theo giao thức viết trước `docs/w10/test_eval_protocol.md`; W11 dùng lại test chỉ để đo tốc độ và độ bền (báo cáo, không chọn). Các thí nghiệm sau chỉ chọn trên val.
 
