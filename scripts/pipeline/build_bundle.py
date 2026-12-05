@@ -129,10 +129,11 @@ def config_targets(config: dict, model_version: str) -> dict[str, str]:
 
 def build(evidence: Path, out: Path, run_id: str, commit: str, roi_cfg: Path, alert_cfg: Path,
           media_dir: Path | None = None, videos: list[str] | None = None, tracker: str = TRACKER,
-          overwrite: bool = False, append: bool = False, actor: str = "build_bundle", reason: str | None = None) -> dict:
+          overwrite: bool = False, append: bool = False, actor: str = "build_bundle", reason: str | None = None,
+          replay_test: bool = False) -> dict:
     if overwrite and append:
         raise SystemExit("chon --overwrite hoac --append, khong ca hai")
-    vids, inp = load_evidence(evidence, tracker)
+    vids, inp = load_evidence(evidence, tracker, replay_test=replay_test)
     if videos:
         missing = set(videos) - {v["video_id"] for v in vids}
         if missing:
@@ -236,11 +237,13 @@ def main() -> int:
     ap.add_argument("--overwrite", action="store_true", help="dung lai bundle co san (chi xoa tep cua bundle, xem docstring)")
     ap.add_argument("--append", action="store_true", help="them run vao bundle co san")
     ap.add_argument("--actor", default="build_bundle", help="actor_id ghi vao config_audit")
+    ap.add_argument("--replay-test", action="store_true",
+                    help="phat lai bang chung test da mo va da cham (run 24) cho demo W13; khong chon/chinh gi tren test")
     ap.add_argument("--reason", help="ly do doi cau hinh so voi run truoc (bat buoc khi --append va cau hinh khac)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     man = build(a.evidence, a.out, a.run_id, a.commit, a.roi_config, a.alert_config, a.media_dir, a.videos,
-                overwrite=a.overwrite, append=a.append, actor=a.actor, reason=a.reason)
+                overwrite=a.overwrite, append=a.append, actor=a.actor, reason=a.reason, replay_test=a.replay_test)
     r = man["runs"][a.run_id]
     LOG.info("bundle %s: run %s, %d nguon, %d su kien, doi cau hinh so voi %s", a.out, a.run_id, len(r["sources"]),
              sum(s["events"] for s in r["sources"].values()), r["config_changed_vs"])

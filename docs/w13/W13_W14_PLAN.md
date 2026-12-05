@@ -45,7 +45,9 @@ Quy tắc chung:
 - cảnh báo R1 tính lại khớp `events.sqlite` của run 24.
 
 ## B. Dashboard demo và tập dượt (An)
-- Quang dựng bundle phát lại từ run 24 cùng media H.264 của run 30, bằng `scripts/pipeline/build_bundle.py --evidence results/W10/kaggle_run_24/w10_test --run-id run24 --media-dir <media>` (chạy ở máy Quang), rồi gửi An bản sao.
+- Quang dựng bundle phát lại từ run 24 cùng media H.264 của run 30, bằng `scripts/pipeline/build_bundle.py --evidence results/W10/kaggle_run_24/w10_test --run-id run24 --replay-test --media-dir <media>` (chạy ở máy Quang), rồi gửi An bản sao.
+  - `--replay-test` (thêm ở W13): mặc định `build_bundle` chỉ nhận bằng chứng val. Cờ này cho nhận bằng chứng test **đã mở và đã chấm** (`split=test`, `test_used=True`, có stage `metrics`) để phát lại. Không chọn hay chỉnh gì trên test.
+  - Kiểm: số sự kiện R1 trong bundle bằng `events.sqlite` của run 24 cho từng video (test `test_replay_test_only_with_flag_and_matches_run24_events`).
 - An chạy lại các ca E2E của W8 (`docs/w8/e2e_test_cases.md`) trên bundle này và ghi kết quả từng ca (PASS/FAIL, ghi chú) vào issue. Ảnh chụp màn hình không phải minh chứng.
 - Quang quay màn hình dashboard phát lại 2–3 phút, gồm một cảnh báo R1, thao tác xác nhận và bỏ qua cảnh báo, và lọc theo nguồn. Video quay đưa lên Drive; link ghi trong báo cáo W13.
 

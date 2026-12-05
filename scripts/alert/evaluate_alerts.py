@@ -52,7 +52,9 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def load_evidence(ev: Path, tracker: str, expect_sha: str = "") -> tuple[list[dict], dict]:
+def load_evidence(ev: Path, tracker: str, expect_sha: str = "", replay_test: bool = False) -> tuple[list[dict], dict]:
+    """replay_test=True (chi build_bundle --replay-test, W13 muc B): nhan bang chung test DA MO va DA CHAM (run 24) de phat lai
+    demo; khong dung de chon hay chinh gi. Mac dinh chi nhan val."""
     st = json.loads((ev / "stage_status.json").read_text(encoding="utf-8"))
     bad = {k: v.get("status") for k, v in st.items() if v.get("status") != "OK"}
     if bad:
@@ -61,9 +63,12 @@ def load_evidence(ev: Path, tracker: str, expect_sha: str = "") -> tuple[list[di
         if need not in st:
             raise ValueError(f"thieu stage {need}: chay job voi --save-detections --save-gt")
     inp = json.loads((ev / "inputs.json").read_text(encoding="utf-8"))
-    if inp.get("split") != "val":
+    if replay_test:
+        if inp.get("split") != "test" or inp.get("test_used") is not True or "metrics" not in st:
+            raise ValueError("--replay-test chi nhan bang chung test da mo va da cham (split=test, test_used=True, co stage metrics)")
+    elif inp.get("split") != "val":
         raise ValueError(f"chi chap nhan evidence split=val, nhan duoc {inp.get('split')!r}")
-    if inp.get("test_used") is not False:
+    elif inp.get("test_used") is not False:
         raise ValueError("inputs.json khong xac nhan test_used=False")
     if expect_sha and inp["weights_sha256"] != expect_sha:
         raise ValueError(f"weights {inp['weights_sha256'][:16]} != ky vong {expect_sha[:16]}")
