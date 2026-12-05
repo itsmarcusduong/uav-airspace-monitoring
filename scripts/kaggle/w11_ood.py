@@ -109,11 +109,18 @@ def inventory(z: zipfile.ZipFile) -> dict:
             "sample": names[:20] + names[len(names) // 2:len(names) // 2 + 10] + names[-10:]}
 
 
+SPLIT_NAMES = {"test": ("test", "testset", "test-dev", "test_dev"), "val": ("val", "valid", "validation", "valset")}
+
+
 def is_test(parts: tuple) -> bool:
-    return any(p.lower() in ("test", "testset", "test-dev", "test_dev") for p in parts)
+    return is_split(parts, "test")
 
 
-def plan_uavdb(z: zipfile.ZipFile) -> list[dict]:
+def is_split(parts: tuple, split: str) -> bool:
+    return any(p.lower() in SPLIT_NAMES[split] for p in parts)
+
+
+def plan_uavdb(z: zipfile.ZipFile, split: str = "test") -> list[dict]:
     """Anh test va nhan YOLO cung ten. Hai cach xep (G5, inventory run 27): (a) .../images/test/<stem>.jpg <-> .../labels/test/<stem>.txt;
     (b) zip Zenodo v1.0.0 thuc te: datasets/test/<stem>.jpg va <stem>.txt cung thu muc. Nhom (video/camera) = tien to truoc dau "_"
     cuoi cua ten tep (vd. d4c6 = bo 4, camera 6) voi cach (b), thu muc con voi cach (a)."""
@@ -121,13 +128,13 @@ def plan_uavdb(z: zipfile.ZipFile) -> list[dict]:
     items, missing = [], 0
     for n in sorted(names):
         p = PurePosixPath(n)
-        if p.suffix.lower() not in IMG_EXT or not is_test(p.parts[:-1]):
+        if p.suffix.lower() not in IMG_EXT or not is_split(p.parts[:-1], split):
             continue
         low = [x.lower() for x in p.parts]
         if "images" in low:
             k = low.index("images")
             lab = str(PurePosixPath(*p.parts[:k], "labels", *p.parts[k + 1:-1], p.stem + ".txt"))
-            group = "/".join(p.parts[k + 1:-1]) or "test"
+            group = "/".join(p.parts[k + 1:-1]) or split
         else:
             lab = str(p.with_suffix(".txt"))
             group = p.stem.rsplit("_", 1)[0] if "_" in p.stem else p.parent.name
@@ -136,9 +143,9 @@ def plan_uavdb(z: zipfile.ZipFile) -> list[dict]:
             continue
         items.append({"image": n, "label": lab, "group": group})
     if not items:
-        raise ValueError("khong thay anh test co tep nhan YOLO cung ten (images/test + labels/test, hoac cung thu muc) - xem inventory")
+        raise ValueError(f"khong thay anh {split} co tep nhan YOLO cung ten (images/{split} + labels/{split}, hoac cung thu muc) - xem inventory")
     if missing > 0.05 * (len(items) + missing):
-        raise ValueError(f"{missing} anh test khong co tep nhan cung ten (> 5%)")
+        raise ValueError(f"{missing} anh {split} khong co tep nhan cung ten (> 5%)")
     return items
 
 
