@@ -356,16 +356,20 @@ def test_e2e_fixture_cases_pass(tmp_path, monkeypatch):
     assert res["fixture_bundle_sha256"]["files"].keys() == saved["fixture_bundle_sha256"]["files"].keys()
 
 
-def test_replay_test_only_with_flag_and_matches_run24_events(tmp_path):
-    """W13 muc B: bang chung test run 24 chi vao bundle khi co --replay-test; su kien bundle = events.sqlite run 24."""
+
+def test_w13_replay_bundle_test_evidence_matches_run24(tmp_path):
+    """W13 muc B: build_bundle (da khoa) van tu choi test; w13_replay_bundle nhan test da cham, su kien = events.sqlite run 24."""
+    sys.path.insert(0, str(ROOT / "scripts" / "demo"))
+    import w13_replay_bundle as rb
     ev = ROOT / "results/W10/kaggle_run_24/w10_test"
     if not (ev / "events.sqlite").is_file():
         pytest.skip("thieu bang chung run 24")
     vids = ["V_DRONE_093", "V_AIRPLANE_020", "V_DRONE_054", "V_AIRPLANE_035"]
     with pytest.raises(ValueError, match="split=val"):
         bb.build(ev, tmp_path / "a", "run24", "x", ROOT / "configs/roi_w6.yaml", ROOT / "configs/alert_e1.yaml", videos=vids)
-    man = bb.build(ev, tmp_path / "b", "run24", "x", ROOT / "configs/roi_w6.yaml", ROOT / "configs/alert_e1.yaml", videos=vids, replay_test=True)
+    man = rb.build(ev, tmp_path / "b", "x", videos=vids)
+    assert bb.load_evidence is not rb.load_test_evidence
     got = {k: v["events"] for k, v in man["runs"]["run24"]["sources"].items()}
-    c = sqlite3.connect(str(ev / "events.sqlite"))
-    want = dict(c.execute("SELECT source_id, COUNT(*) FROM events GROUP BY source_id").fetchall()); c.close()
-    assert got == {v: want.get(v, 0) for v in vids}
+    assert got == {"V_DRONE_093": 1, "V_AIRPLANE_020": 0, "V_DRONE_054": 1, "V_AIRPLANE_035": 2}
+    with pytest.raises(ValueError, match="split=test"):
+        rb.load_test_evidence(ROOT / "results/W06/kaggle_run_14/w6_run14", "tracker_bytetrack_e1")
