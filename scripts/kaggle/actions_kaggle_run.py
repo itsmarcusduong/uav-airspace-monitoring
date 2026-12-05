@@ -43,6 +43,8 @@ JOBS = {
     "run26_bench": {"notebook": "w11_run26_bench.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run27_ood": {"notebook": "w11_run27_ood.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},   # du lieu OOD tai trong notebook (#188)
     "run27_ood_local": {"notebook": "w11_run27_ood.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-antiuav300-test"], "gpu": True},  # G4
+    "run28_ablation": {"notebook": "w12_run28_ablation.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
+    "run29_uavdb": {"notebook": "w12_run29_uavdb.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},   # UAVDB tai tu Zenodo trong notebook (#188)
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
@@ -179,6 +181,16 @@ def main() -> int:
         if not set(a.config.split()) <= {"uavdb", "antiuav300"}:
             raise SystemExit("run27_ood --config: uavdb / antiuav300 (cach nhau bang dau cach)")
         vals["SOURCES"] = a.config
+    if a.job == "run29_uavdb":                              # "val" = run 29a; "test:U1" / "test:U2" = run 29b (cau hinh da chon)
+        if a.config == "val":
+            vals.update({"SPLIT": "val", "CONFIG": ""})
+        elif a.config in ("test:U1", "test:U2"):
+            sel = json.loads((ROOT / "results/W12/uavdb/uavdb_selection.json").read_text(encoding="utf-8"))
+            if sel.get("choice") != a.config.split(":")[1]:
+                raise SystemExit(f"cau hinh {a.config} khac uavdb_selection.json ({sel.get('choice')})")
+            vals.update({"SPLIT": "test", "CONFIG": a.config.split(":")[1]})
+        else:
+            raise SystemExit("run29_uavdb can --config val hoac test:U1 / test:U2")
     if a.job == "run18_bench" and a.config:                 # run 18b: chi chay mot cau hinh (vd. C2), khong CPU
         if a.config not in ("C0", "C1", "C2"):
             raise SystemExit("run18_bench --config chi nhan C0/C1/C2 (de trong = ca ke hoach)")
