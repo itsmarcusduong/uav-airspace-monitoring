@@ -1,0 +1,107 @@
+{
+  "issue": "#218",
+  "tester": "Le Ngoc An (chay tay tren dashboard, doc lap voi ban tu dong)",
+  "protocol": "docs/w8/e2e_test_cases.md",
+  "source_commit": "d2ecbf5d0b467271e96ab8e01ff38a82b2e6f02c",
+  "bundles": {
+    "run24": {
+      "zip_sha256": "83fe3b9d55a2b43acfc213e4ac096f24d9e52655dd2d28fc4c83b36a1447e7df",
+      "builder": "scripts/demo/w13_replay_bundle.py"
+    },
+    "fixture": {
+      "zip_sha256": "f7e64dd132d423743dbaf16f263de17c558c064a0ac83d320963d78f8a517309",
+      "builder": "scripts/pipeline/e2e_fixtures.py --keep-bundle"
+    }
+  },
+  "note": "Chep tu cac comment cua An o #218 (link trong tung ca); khong them so lieu. E2E-13b la bien the cua E2E-13, khong thay ca goc.",
+  "cases": {
+    "E2E-01": {
+      "result": "PASS",
+      "bundle": "fixture",
+      "evidence": "FX01_roi_enter_exit: 240 frame; event R1 frame 23-164, track 1; khong lap event khi ra ROI",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438158616"
+    },
+    "E2E-02": {
+      "result": "PASS",
+      "bundle": "fixture",
+      "evidence": "FX02_bird_in_roi: 120 frame, track Bird, khong co event R1",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438158616"
+    },
+    "E2E-03": {
+      "result": "PASS",
+      "bundle": "fixture",
+      "evidence": "FX03_airplane_in_roi: 120 frame, track Airplane, khong co event R1",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438158616"
+    },
+    "E2E-04": {
+      "result": "PASS",
+      "bundle": "fixture",
+      "evidence": "FX04_tiny_drone: frame 30, hop 6x6 px [48.2,22.6,54.2,28.6] van ve; khong co event",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438158616"
+    },
+    "E2E-05": {
+      "result": "PASS",
+      "bundle": "fixture",
+      "evidence": "FX05_occlusion_gap: frame 60-89 deu 0 track; truoc/sau cung ID 1; 1 event R1 frame 8-149",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438158616"
+    },
+    "E2E-06": {
+      "result": "PASS",
+      "bundle": "fixture",
+      "evidence": "FX06_two_tracks: Drone ID 1 va Bird ID 2; chi event cua track 1 frame 8-119",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438158616"
+    },
+    "E2E-07": {
+      "result": "PASS",
+      "bundle": "fixture",
+      "evidence": "FX07_roi_boundary: event cho track 2 (frame 158-209) va 3 (308-359), khong co cho track 1 ngoai canh",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438158616"
+    },
+    "E2E-08": {
+      "result": "CHUA_KIEM_DUOC_W8",
+      "bundle": "run24",
+      "evidence": "replay khong ket noi camera truc tiep",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7437624481"
+    },
+    "E2E-09": {
+      "result": "PASS",
+      "bundle": "run24",
+      "evidence": "V_DRONE_093: WebSocket du 329 frame 0-328, source_time_ms khong giam; UI bao het video va dung",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7437624481"
+    },
+    "E2E-10": {
+      "result": "CHUA_KIEM_DUOC_W8",
+      "bundle": "run24",
+      "evidence": "replay khong tao tai dau vao de do qua tai FPS",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7437624481"
+    },
+    "E2E-11": {
+      "result": "CHUA_KIEM_DUOC_W8",
+      "bundle": "run24",
+      "evidence": "API W8 chua co thao tac doi cau hinh trong phien",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7437624481"
+    },
+    "E2E-12": {
+      "result": "CHUA_KIEM_DUOC_W8",
+      "bundle": "run24",
+      "evidence": "chua trien khai xac thuc/phan quyen",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7437624481"
+    },
+    "E2E-13": {
+      "result": "CHUA_KIEM_DUOC_W8",
+      "bundle": "run24",
+      "evidence": "ca goc can bundle run17 voi V_DRONE_060",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7437624481"
+    },
+    "E2E-13b": {
+      "result": "PASS",
+      "bundle": "run24 (ban sao cua An)",
+      "evidence": "bien the E2E-13: V_DRONE_093 329 frame, model_version khop, event 1/1; 1 review confirmed -> event_reviews 1 dong, trang thai confirmed",
+      "source": "https://github.com/itsmarcusduong/uav-airspace-monitoring/issues/218#issuecomment-7438110809"
+    }
+  },
+  "summary": {
+    "PASS": 9,
+    "CHUA_KIEM_DUOC_W8": 5
+  }
+}

@@ -1,6 +1,6 @@
 # ADR-0019: Hoàn thiện W13 và W14 trong ngày 05–06/12/2026
 
-- Trạng thái: **Proposed** (Quang đề xuất 05/12/2026; chờ An duyệt theo ADR-0017 mục 5).
+- Trạng thái: **Accepted** (Quang đề xuất 05/12/2026; Lê Ngọc An yêu cầu sửa rồi approve PR #223 ngày 05/12/2026).
 - Liên quan: ADR-0017 (lịch rút gọn W10–W14), ADR-0010 (cấu trúc GitHub/evidence), Đề cương mục 10 (tag bắt buộc W14); `docs/w13/W13_W14_PLAN.md`.
 
 ## Bối cảnh
