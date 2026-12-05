@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Bao cao cong viec dot W13 (1-2 trang) -> docx. So lieu doc tu file ket qua trong repo, khong nhap tay.
 
-    python scripts/reporting/build_w13_work_report.py --out reports/w13/E1_W13_bao_cao_cong_viec.docx --close-pr <n> \\
-        [--an-pr <n> --an-commit <sha> --an-merge <sha>]
+    python scripts/reporting/build_w13_work_report.py --out reports/w13/E1_W13_bao_cao_cong_viec.docx --close-pr <n>
 """
 import argparse
 import json
@@ -16,8 +15,7 @@ from docx.shared import Cm, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 ap = argparse.ArgumentParser(); ap.add_argument("--out", type=Path, required=True)
-ap.add_argument("--close-pr", type=int, required=True, help="so PR chot tuan")
-ap.add_argument("--an-pr", type=int); ap.add_argument("--an-commit"); ap.add_argument("--an-merge"); a = ap.parse_args()
+ap.add_argument("--close-pr", type=int, required=True, help="so PR chot tuan"); a = ap.parse_args()
 
 
 def rj(rel):
@@ -125,8 +123,8 @@ PRS = [(223, "Quang", "ADR-0019, kế hoạch W13–W14, luật chọn video dem
         ["59bd7220f2becebe39631519ff83beed7868e76a", "7e46d9b4c1f45c6738c4113843c2fecf7777ffd0", "7ba092178f47950be05376848b6b20335f9af9f4"], "8fe7a311e24d7c61394641e8f93d950d3ce1b3e5"),
        (224, "Quang", "job Kaggle run 30 (video demo từ bằng chứng run 24), notebook, Actions, test (#217)", ["dc93ed5cb9597a6b166cfdd37cb2fe2f8c365926"], "7e2c46009a570c5e7905e8c3d37ce8bee8cd54f6"),
        (226, "Quang", "kết quả run 30 và link Drive video (#217)", ["71124d46676a88c1e375e410cc42f8c8cc17326c"], "d2ecbf5d0b467271e96ab8e01ff38a82b2e6f02c")]
-if a.an_pr:
-    PRS.append((a.an_pr, "An", "bản nháp Chương VI (#219)", [a.an_commit], a.an_merge))
+PRS += [(228, "An", "bản nháp Chương VI, mỗi số kèm tệp nguồn (#219); Quang đối chiếu và approve", ["0d3e510e6e955dff6b6fe778e4ee44ec4f828b0b", "5d318025e5f532eaa1f0ee06509817ba0ba5290c"], "1e9c95e37c92780006cbd615a114d915f7795b5c"),
+        (229, "An", "đối chiếu hai video demo theo 5 tiêu chí chốt trước: bản thao tác tay là demo chính (#218)", ["8cebbaea29b6e61aa655b6c7e31ed7848d35cac1", "a69dd4ca2bcdcc142cd7f617360722a082def28b"], "cece9b6237c77d059c34c307f9542d18e3531057")]
 
 para("BÁO CÁO CÔNG VIỆC ĐỢT TUẦN 13 — NHÓM E1", True, 13, WD_ALIGN_PARAGRAPH.CENTER)
 para("Đề tài: Nghiên cứu và phát triển hệ thống phát hiện, phân loại và theo dõi UAV trong vùng trời sân bay dựa trên học sâu", False, 9.5, WD_ALIGN_PARAGRAPH.CENTER, True)
@@ -155,7 +153,7 @@ for num, who, desc, commits, merge in PRS:
 p = row("PR chốt tuần")
 add_link(p, f"#{a.close_pr}", f"{REPO}/pull/{a.close_pr}", 8); plain(p, " kết quả E2E, script quay dashboard, báo cáo, v0.13, Evidence/W13, README (#220)", 8)
 p = row("Review chéo")
-plain(p, "An: request changes rồi approve #223 trước khi chạy run 30; chạy tay độc lập các ca E2E (#218). Quang: đối chiếu từng số trong Chương VI của An với tệp kết quả. " + (f"{', '.join(GS_WARN)}: chưa có review chính thức của An lúc tạo báo cáo (review sau merge vẫn ghi nhận được)." if GS_WARN else ""), 8)
+plain(p, "An: request changes rồi approve #223 trước khi chạy run 30; chạy tay độc lập các ca E2E (#218); review sau merge #224, #226; review #227. Quang: đối chiếu từng số và approve #228 (Chương VI), #229 (đối chiếu video). " + (f"{', '.join(GS_WARN)}: chưa có review chính thức của An lúc tạo báo cáo (review sau merge vẫn ghi nhận được)." if GS_WARN else ""), 8)
 p = row("Commit cuối tuần")
 plain(p, f"commit merge PR #{a.close_pr} vào main (SHA ghi ở issue #220 sau khi merge). Tag không bắt buộc ở W13; tag tiếp theo là w14", 8)
 p = row("check_structure.py --weeks 13")
@@ -195,7 +193,7 @@ para("5. Dataset card / model card", True)
 para("Hệ thống không đổi so với W11 (data/manifests/freeze_w11.json). Video demo lấy từ tập test Svanström (CC0) đã mở một lần ở W10; run 30 chỉ đọc bằng chứng đã lưu, không suy luận lại và không mở test lần nữa.")
 para("6. Demo/video", True)
 p = d.add_paragraph(); plain(p, "Drive demo/W13: ", 10); add_link(p, DRIVE, DRIVE, 10)
-plain(p, ". Gồm 4 video overlay (luật 1–4) và video thao tác dashboard quay tự động bằng Playwright (kịch bản scripts/demo/record_dashboard_w13.js). Lê Ngọc An quay thêm một bản thao tác tay và so sánh hai bản theo 5 tiêu chí chốt trước.", 10)
+plain(p, ". Gồm 4 video overlay (luật 1–4) và hai video thao tác dashboard. Lê Ngọc An đối chiếu hai bản theo 5 tiêu chí chốt trước (PR #229): hai bản hòa 4–4, cùng đạt hai tiêu chí bắt buộc, nên theo luật hòa bản thao tác tay của An là demo chính; bản Quang quay tự động bằng Playwright (scripts/demo/record_dashboard_w13.js) là bằng chứng dựng lại được.", 10)
 para("7. Vấn đề và rủi ro (trung thực)", True)
 risks = ["Demo chạy ở chế độ phát lại kết quả đã tính, không phải chạy trực tiếp: video cho thấy chức năng, không chứng minh hiệu năng thời gian thực (hiệu năng xem benchmark W11). Các ca E2E-08, 10, 11, 12 chưa kiểm được.",
          "Ca lỗi V_AIRPLANE_035 được đưa vào demo có chủ đích: detector gán lớp Drone cho chính chiếc máy bay (track 8: 46/47 frame, track 9: 33/35 frame) nên R1 cảnh báo sai; luật R1 không sửa được nhầm lớp kéo dài.",

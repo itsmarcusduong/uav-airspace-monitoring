@@ -7,8 +7,8 @@ W13 không thay đổi hệ thống đã khóa ở W11 (`freeze_w11 --check` PAS
 | Issue | Planned | Done | Evidence | Trạng thái |
 |---|---|---|---|---|
 | #217 W13-01 (Quang) | Luật chọn video demo, video demo hệ thống cuối, bundle dashboard | ADR-0019 và kế hoạch được An approve sau 1 lần yêu cầu sửa (#223). Job run 30 (#224). Run 30 PASS (#226). Bundle dựng bằng `w13_replay_bundle.py`. Video thao tác dashboard quay tự động | `results/W13/kaggle_run_30/`, `scripts/demo/`, Drive `demo/W13` | DONE |
-| #218 W13-02 (An) | Tập dượt E2E trên dashboard | An chạy tay 13 ca W8 và biến thể E2E-13b: 9 PASS, 5 chưa kiểm được ở chế độ phát lại, 0 FAIL. Bộ fixture tự động chạy lại: 8/8 PASS | `results/W13/e2e/` | DONE |
-| #219 W13-03 (An) | Bản nháp Chương VI | Nháp 6.1–6.3, mỗi số kèm tệp nguồn. Quang đối chiếu từng số và ghép vào v0.13 | `docs/w13/chuong6_nhap_An.md` | DONE |
+| #218 W13-02 (An) | Tập dượt E2E trên dashboard; video thao tác tay và đối chiếu hai video | An chạy tay 13 ca W8 và biến thể E2E-13b: 9 PASS, 5 chưa kiểm được ở chế độ phát lại, 0 FAIL. Bộ fixture tự động chạy lại: 8/8 PASS. Đối chiếu hai video theo 5 tiêu chí: hòa 4–4, bản thao tác tay là demo chính (PR #229) | `results/W13/e2e/`, `docs/w13/demo_video_comparison.md` | DONE |
+| #219 W13-03 (An) | Bản nháp Chương VI | Nháp 6.1–6.3, mỗi số kèm tệp nguồn (PR #228). Quang đối chiếu từng số và ghép vào v0.13 | `docs/w13/chuong6_nhap_An.md` | DONE |
 | #220 W13-04 (Quang) | Báo cáo W13, v0.13, Evidence/W13, README | Báo cáo công việc, v0.13 (mục 5.2 thêm demo và E2E; Chương VI), Evidence/W13, README | `reports/w13/`, `Evidence/W13/` | Bản nộp |
 
 ## Kết quả chính
@@ -32,7 +32,7 @@ Nguồn: `results/W13/kaggle_run_30/w13_demo/` (Actions 47510432876, commit `8fe
 3. **Quy trình.**
    - Kế hoạch ban đầu ghi nhầm "17 video Drone"; thực tế chỉ 11 video được chấm, vì 6 video bị loại do nhãn sai. An phát hiện và Quang đã sửa trước khi chạy.
    - Một commit trên nhánh #223 sửa nhầm hai tệp đã khóa. Kiểm tra freeze phát hiện, commit sau trả lại trước khi An duyệt.
-4. **Video thao tác dashboard.** Bản của Quang quay tự động (Playwright), dài 1 phút 51 giây, hơi ngắn so với 2–3 phút trong kế hoạch. An quay thêm bản thao tác tay và so sánh theo 5 tiêu chí chốt trước.
+4. **Video thao tác dashboard.** Hai bản hòa 4–4 theo 5 tiêu chí: bản tự động dài 111 giây, ngắn hơn 2 phút; bản thao tác tay không có chú thích số liệu. Luật hòa được An thêm lúc 22:00, sau khi đã xem cả hai video nhưng trước khi chấm, nên kết quả chọn vẫn có thể thiên lệch; điều này đã ghi rõ trong `docs/w13/demo_video_comparison.md`.
 
 ## Next (W14, 06/12)
 - Release `v1.0` (Latest), tag `w14`, quyển v1.0 (phụ lục, rà soát toàn quyển), README cuối.
