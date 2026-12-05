@@ -18,14 +18,20 @@ Viết 05/12/2026, sau khi chốt W12 (PR #216). **Luật chọn video demo (m�
 | Tuan14 | #222 W14-02: review cuối toàn quyển và release (đối chiếu số với Evidence, kiểm link), ghi biên bản | An | Quang |
 
 ## A. Video demo (Kaggle run 30)
-**Nguồn.** Bằng chứng test run 24 trong repo (`results/W10/kaggle_run_24/w10_test`): track, detection, GT và meta của hệ thống cuối trên 32 video test. Job **không suy luận lại**. Cảnh báo được tính lại bằng `scripts/alert/alert_engine.py` với `configs/roi_w6.yaml` và `configs/alert_e1.yaml` (ROI `center_hex`, điểm tâm hộp). Vẽ hình bằng cùng hàm của job demo W6 (`scripts/kaggle/w6_alert_demo.py`).
+**Nguồn.** Bằng chứng test run 24 trong repo (`results/W10/kaggle_run_24/w10_test`): track, detection, GT và meta của hệ thống cuối trên 32 video test. Job **không suy luận lại**. Cảnh báo được tính lại bằng `scripts/alert/alert_engine.py` với `configs/roi_w6.yaml` và `configs/alert_e1.yaml` (ROI `center_hex`, điểm tâm hộp). Vẽ hình bằng cùng hàm của job demo W6 (`scripts/kaggle/w6_alert_demo.py`, hàm `render`).
 
-**Luật chọn video**, dùng lại luật W6 (ADR-0009, run 15) và áp lên run 24:
-1. video Drone có cảnh báo R1 loại `vao_vung` dài nhất;
+**Luật chọn video.** Luật dựa trên luật W6 (ADR-0009, run 15), áp lên run 24, mỗi luật chọn một video:
+1. video Drone có cảnh báo R1 dài nhất, không phân biệt loại `vao_vung` hay `xuat_hien_trong_vung`;
 2. video không phải Drone có tổng thời gian cảnh báo sai R0 dài nhất mà R1 không cảnh báo;
-3. video Drone có nhiều ID switch nhất trong run 24 (`metrics/test_per_video.csv`). Đây là ca khó, đưa vào để demo trung thực.
+3. video Drone có nhiều ID switch nhất trong run 24 (`metrics/test_per_video.csv`). Đây là ca khó, đưa vào để demo trung thực;
+4. video không phải Drone có cảnh báo sai R1 dài nhất (ca lỗi, để demo trung thực). Nếu không có video nào như vậy thì bỏ luật này.
 
-Mỗi luật chọn một video; nếu trùng với video đã chọn thì lấy video kế tiếp theo cùng tiêu chí. Không chọn tay thêm.
+Quy tắc chung:
+- Hai video bằng nhau thì lấy `video_id` lớn hơn, như W6.
+- Nếu một luật chọn trúng video đã chọn thì lấy video kế tiếp theo cùng tiêu chí.
+- Không chọn tay thêm.
+
+*Sai khác với luật W6, ghi trước khi chạy job:* lúc viết mã ngày 05/12, mình kiểm loại cảnh báo R1 trên bằng chứng run 24 và thấy không có cảnh báo loại `vao_vung`. Mọi cảnh báo đều là `xuat_hien_trong_vung`, vì UAV có mặt trong ROI ngay từ đầu video. Vì vậy luật 1 bỏ điều kiện về loại. Luật 4 được thêm để demo có cả ca cảnh báo sai của R1.
 
 **Đầu ra.** Không có mp4 nào vào Git.
 - `w13_demo/overlay/<video>_alert.mp4`: H.264, có vẽ ROI, hộp nhãn gốc, hộp track kèm ID, dải cảnh báo R1/R0. Đưa lên Drive.
