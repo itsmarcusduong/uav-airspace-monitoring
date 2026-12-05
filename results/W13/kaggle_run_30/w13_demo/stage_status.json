@@ -1,0 +1,27 @@
+{
+  "freeze": {
+    "status": "OK"
+  },
+  "inputs": {
+    "status": "OK",
+    "videos": 32
+  },
+  "alerts": {
+    "status": "OK",
+    "r1_events": 14,
+    "r1_identical_run24": true
+  },
+  "select": {
+    "status": "OK",
+    "picked": [
+      "V_DRONE_093",
+      "V_AIRPLANE_020",
+      "V_DRONE_054",
+      "V_AIRPLANE_035"
+    ]
+  },
+  "render": {
+    "status": "OK",
+    "videos": 4
+  }
+}
