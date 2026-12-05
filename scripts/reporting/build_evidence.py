@@ -793,6 +793,34 @@ def w10(w: Week):
         w.fig(f, cap)
 
 
+# Tep co trong ACTIONS_OUTPUT_MANIFEST nhung co y khong chep vao repo (trung noi dung voi cac tep da chep). Chi tep trong danh sach
+# nay duoc phep vang mat; vang mat tep khac la FAIL (gop y cua An o #204).
+ALLOWED_MISSING_W11 = frozenset({"w11_ood_evidence.zip"})
+
+
+def actions_manifest_match(run_dir: Path, allowed_missing: frozenset) -> tuple[bool, str]:
+    """Doi chieu tep trong run_dir voi ACTIONS_OUTPUT_MANIFEST.json: moi tep co mat phai khop SHA-256; tep vang mat phai nam trong
+    allowed_missing (so theo ten tep). Tra ve (dat?, chi tiet)."""
+    am = json.loads((run_dir / "ACTIONS_OUTPUT_MANIFEST.json").read_text(encoding="utf-8"))
+    present, missing, bad = 0, [], []
+    for f in am["files"]:
+        p = run_dir / f["path"]
+        if not p.is_file():
+            missing.append(f["path"])
+            continue
+        present += 1
+        if sha256(p) != f["sha256"]:
+            bad.append(f["path"])
+    not_allowed = [m for m in missing if Path(m).name not in allowed_missing]
+    ok = present > 0 and not bad and not not_allowed
+    det = f"{present - len(bad)}/{present} tep khop; vang mat duoc phep: {sorted(set(missing) - set(not_allowed))}"
+    if bad:
+        det += f"; lech SHA: {bad}"
+    if not_allowed:
+        det += f"; vang mat KHONG duoc phep: {not_allowed}"
+    return ok, det
+
+
 def w11(w: Week):
     """W11 (dot 03-05/12, ADR-0017): feature freeze, benchmark co dinh tren test (run 26), do ben duoi bien doi tong hop
     (run 25, so sanh ghep cap), OOD UAVDB (run 27d) va Anti-UAV300 RGB (run 27c). Chi bao cao, khong chon lai gi."""
@@ -859,9 +887,8 @@ def w11(w: Week):
         D = f"results/W11/kaggle_run_{run}/w11_ood"
         st = rjson(f"{D}/stage_status.json")
         w.check(f"run{run}_{src}_status_ok", st[src]["status"] == "OK" and st["freeze"]["status"] == "OK", st[src]["status"], f"{D}/stage_status.json")
-        am = rjson(f"results/W11/kaggle_run_{run}/ACTIONS_OUTPUT_MANIFEST.json")
-        ok = [sha256(ROOT / f"results/W11/kaggle_run_{run}" / f["path"]) == f["sha256"] for f in am["files"] if (ROOT / f"results/W11/kaggle_run_{run}" / f["path"]).is_file()]
-        w.check(f"run{run}_files_match_actions_manifest", all(ok) and len(ok) >= 8, f"{sum(ok)}/{len(ok)} tep khop", f"results/W11/kaggle_run_{run}/ACTIONS_OUTPUT_MANIFEST.json")
+        ok_am, det = actions_manifest_match(ROOT / f"results/W11/kaggle_run_{run}", ALLOWED_MISSING_W11)
+        w.check(f"run{run}_files_match_actions_manifest", ok_am, det, f"results/W11/kaggle_run_{run}/ACTIONS_OUTPUT_MANIFEST.json")
         M = f"{D}/{src}/ood_metrics.json"
         new = om.evaluate(ROOT / D / src)
         w.check(f"ood_{src}_metrics_recomputed_now", new == rjson(M), "w11_ood_metrics.evaluate == ood_metrics.json", M)
