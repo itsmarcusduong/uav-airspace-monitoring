@@ -1,0 +1,51 @@
+{
+  "images": 2720,
+  "gt_boxes": 2720,
+  "groups": 4,
+  "registered": {
+    "AP50_Drone": 0.032521,
+    "Drone_R_at_0.25": 0.117279,
+    "any_class_R_at_0.25": 0.566176,
+    "exist0_frames": 0,
+    "exist0_frames_with_drone_ge_0.25": 0,
+    "exist0_frac_with_drone": null
+  },
+  "exploratory": {
+    "Drone_P_at_0.25": 0.047619,
+    "drone_preds_at_0.25": 6699,
+    "matched_class_at_0.25": {
+      "Airplane": 693,
+      "Bird": 3,
+      "Drone": 221,
+      "Helicopter": 623
+    },
+    "Drone_R_by_size_640": {
+      "medium": {
+        "gt": 39,
+        "recall": 0.0
+      },
+      "small": {
+        "gt": 2681,
+        "recall": 0.118985
+      }
+    },
+    "Drone_R_by_group": {
+      "d1c1": {
+        "gt": 303,
+        "recall": 0.165017
+      },
+      "d2c3": {
+        "gt": 426,
+        "recall": 0.070423
+      },
+      "d3c2": {
+        "gt": 1067,
+        "recall": 0.215558
+      },
+      "d4c4": {
+        "gt": 924,
+        "recall": 0.00974
+      }
+    }
+  }
+}

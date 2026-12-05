@@ -1,0 +1,191 @@
+[{"stream_name":"stderr","time":9.322421863,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.322518126,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.322523107,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.322525677,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.010003122,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.010045162,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.010051022,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.010054986,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.409880057,"data":"TOOLS /kaggle/input/datasets/minhquangdng/e1-w9-tools | commit 4504acefe8f2 | mo hinh e1-yolo-v1 yolo11n_640_s20261030 a3de1e0195e4\n"}
+,{"stream_name":"stdout","time":16.409941465,"data":"freeze_w11: PASS\n"}
+,{"stream_name":"stdout","time":16.409950225,"data":"\n"}
+,{"stream_name":"stdout","time":30.987641066,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":30.987677001,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":30.987680768,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.\n"}
+,{"stream_name":"stdout","time":31.244589448,"data":"ultralytics 8.4.183 | cuda True\n"}
+,{"stream_name":"stdout","time":32.957529195,"data":"WEIGHTS /kaggle/input/notebooks/minhquangdng/e1-w5-run13/runs/yolo11n_640_s20261030/weights/best.pt\n"}
+,{"stream_name":"stdout","time":32.957575929,"data":"dia trong /tmp: 2513 GB\n"}
+,{"stream_name":"stderr","time":2354.698682273,"data":"INFO [U0] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2354.903831113,"data":"INFO [U0] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2354.903871161,"data":"\n"}
+,{"stream_name":"stderr","time":2354.903877849,"data":"INFO [U0] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2355.159743755,"data":"INFO U0: {\"status\": \"OK\", \"seconds\": 13.8, \"images\": 20, \"throughput_img_s\": 88.432, \"p50_ms\": 11.222, \"p95_ms\": 12.944, \"AP50_Drone\": 0.0, \"Drone_R_at_0.25\": 0.0, \"any_class_R_at_0.25\": 0.0, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2355.262739605,"data":"INFO [U1] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2355.362622054,"data":"INFO U0: {\"status\": \"OK\", \"seconds\": 13.8, \"images\": 20, \"throughput_img_s\": 88.432, \"p50_ms\": 11.222, \"p95_ms\": 12.944, \"AP50_Drone\": 0.0, \"Drone_R_at_0.25\": 0.0, \"any_class_R_at_0.25\": 0.0, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2355.362694086,"data":"INFO [U1] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2355.36270234,"data":"\n"}
+,{"stream_name":"stderr","time":2355.362707548,"data":"INFO U0: {\"status\": \"OK\", \"seconds\": 13.8, \"images\": 20, \"throughput_img_s\": 88.432, \"p50_ms\": 11.222, \"p95_ms\": 12.944, \"AP50_Drone\": 0.0, \"Drone_R_at_0.25\": 0.0, \"any_class_R_at_0.25\": 0.0, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2355.362730129,"data":"INFO [U1] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2355.920341061,"data":"INFO U1: {\"status\": \"OK\", \"seconds\": 0.8, \"images\": 20, \"throughput_img_s\": 44.057, \"p50_ms\": 22.212, \"p95_ms\": 27.896, \"AP50_Drone\": 0.0275, \"Drone_R_at_0.25\": 0.05, \"any_class_R_at_0.25\": 0.2, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2356.122803568,"data":"INFO U1: {\"status\": \"OK\", \"seconds\": 0.8, \"images\": 20, \"throughput_img_s\": 44.057, \"p50_ms\": 22.212, \"p95_ms\": 27.896, \"AP50_Drone\": 0.0275, \"Drone_R_at_0.25\": 0.05, \"any_class_R_at_0.25\": 0.2, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2356.122844898,"data":"\n"}
+,{"stream_name":"stderr","time":2356.122849962,"data":"INFO U1: {\"status\": \"OK\", \"seconds\": 0.8, \"images\": 20, \"throughput_img_s\": 44.057, \"p50_ms\": 22.212, \"p95_ms\": 27.896, \"AP50_Drone\": 0.0275, \"Drone_R_at_0.25\": 0.05, \"any_class_R_at_0.25\": 0.2, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2356.147660101,"data":"INFO [U2] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2356.350123873,"data":"INFO [U2] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2356.350168784,"data":"\n"}
+,{"stream_name":"stderr","time":2356.350174843,"data":"INFO [U2] 0/20 anh\n"}
+,{"stream_name":"stderr","time":2357.822811674,"data":"INFO U2: {\"status\": \"OK\", \"seconds\": 1.9, \"images\": 20, \"throughput_img_s\": 13.525, \"p50_ms\": 72.994, \"p95_ms\": 79.216, \"AP50_Drone\": 0.296993, \"Drone_R_at_0.25\": 0.05, \"any_class_R_at_0.25\": 0.5, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2358.025106465,"data":"INFO U2: {\"status\": \"OK\", \"seconds\": 1.9, \"images\": 20, \"throughput_img_s\": 13.525, \"p50_ms\": 72.994, \"p95_ms\": 79.216, \"AP50_Drone\": 0.296993, \"Drone_R_at_0.25\": 0.05, \"any_class_R_at_0.25\": 0.5, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2358.025158477,"data":"\n"}
+,{"stream_name":"stderr","time":2358.025163452,"data":"INFO U2: {\"status\": \"OK\", \"seconds\": 1.9, \"images\": 20, \"throughput_img_s\": 13.525, \"p50_ms\": 72.994, \"p95_ms\": 79.216, \"AP50_Drone\": 0.296993, \"Drone_R_at_0.25\": 0.05, \"any_class_R_at_0.25\": 0.5, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stdout","time":2364.368458929,"data":"{\n"}
+,{"stream_name":"stdout","time":2364.368497111,"data":" \"freeze\": {\n"}
+,{"stream_name":"stdout","time":2364.368500943,"data":"  \"status\": \"OK\"\n"}
+,{"stream_name":"stdout","time":2364.368503551,"data":" },\n"}
+,{"stream_name":"stdout","time":2364.368505828,"data":" \"inputs\": {\n"}
+,{"stream_name":"stdout","time":2364.3685082,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":2364.368510568,"data":"  \"images\": 20,\n"}
+,{"stream_name":"stdout","time":2364.368513731,"data":"  \"groups\": 1\n"}
+,{"stream_name":"stdout","time":2364.368529789,"data":" },\n"}
+,{"stream_name":"stdout","time":2364.368533546,"data":" \"U0\": {\n"}
+,{"stream_name":"stdout","time":2364.368537438,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":2364.368541343,"data":"  \"seconds\": 13.8,\n"}
+,{"stream_name":"stdout","time":2364.368545264,"data":"  \"images\": 20,\n"}
+,{"stream_name":"stdout","time":2364.368549698,"data":"  \"throughput_img_s\": 88.432,\n"}
+,{"stream_name":"stdout","time":2364.368553342,"data":"  \"p50_ms\": 11.222,\n"}
+,{"stream_name":"stdout","time":2364.368568763,"data":"  \"p95_ms\": 12.944,\n"}
+,{"stream_name":"stdout","time":2364.368572199,"data":"  \"AP50_Drone\": 0.0,\n"}
+,{"stream_name":"stdout","time":2364.36857719,"data":"  \"Drone_R_at_0.25\": 0.0,\n"}
+,{"stream_name":"stdout","time":2364.368583788,"data":"  \"any_class_R_at_0.25\": 0.0,\n"}
+,{"stream_name":"stdout","time":2364.368586205,"data":"  \"exist0_frames\": 0,\n"}
+,{"stream_name":"stdout","time":2364.368588521,"data":"  \"exist0_frames_with_drone_ge_0.25\": 0,\n"}
+,{"stream_name":"stdout","time":2364.368590911,"data":"  \"exist0_frac_with_drone\": null\n"}
+,{"stream_name":"stdout","time":2364.368593216,"data":" },\n"}
+,{"stream_name":"stdout","time":2364.368595435,"data":" \"U1\": {\n"}
+,{"stream_name":"stdout","time":2364.368597637,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":2364.368599924,"data":"  \"seconds\": 0.8,\n"}
+,{"stream_name":"stdout","time":2364.368602151,"data":"  \"images\": 20,\n"}
+,{"stream_name":"stdout","time":2364.368604368,"data":"  \"throughput_img_s\": 44.057,\n"}
+,{"stream_name":"stdout","time":2364.368606625,"data":"  \"p50_ms\": 22.212,\n"}
+,{"stream_name":"stdout","time":2364.368608833,"data":"  \"p95_ms\": 27.896,\n"}
+,{"stream_name":"stdout","time":2364.368611016,"data":"  \"AP50_Drone\": 0.0275,\n"}
+,{"stream_name":"stdout","time":2364.368613698,"data":"  \"Drone_R_at_0.25\": 0.05,\n"}
+,{"stream_name":"stdout","time":2364.368628683,"data":"  \"any_class_R_at_0.25\": 0.2,\n"}
+,{"stream_name":"stdout","time":2364.368632513,"data":"  \"exist0_frames\": 0,\n"}
+,{"stream_name":"stdout","time":2364.368636314,"data":"  \"exist0_frames_with_drone_ge_0.25\": 0,\n"}
+,{"stream_name":"stdout","time":2364.368640088,"data":"  \"exist0_frac_with_drone\": null\n"}
+,{"stream_name":"stdout","time":2364.368644037,"data":" },\n"}
+,{"stream_name":"stdout","time":2364.368647631,"data":" \"U2\": {\n"}
+,{"stream_name":"stdout","time":2364.368654046,"data":"  \"status\": \"OK\",\n"}
+,{"stream_name":"stdout","time":2364.36865735,"data":"  \"seconds\": 1.9,\n"}
+,{"stream_name":"stdout","time":2364.368660573,"data":"  \"images\": 20,\n"}
+,{"stream_name":"stdout","time":2364.368663875,"data":"  \"throughput_img_s\": 13.525,\n"}
+,{"stream_name":"stdout","time":2364.368667129,"data":"  \"p50_ms\": 72.994,\n"}
+,{"stream_name":"stdout","time":2364.368670468,"data":"  \"p95_ms\": 79.216,\n"}
+,{"stream_name":"stdout","time":2364.368673641,"data":"  \"AP50_Drone\": 0.296993,\n"}
+,{"stream_name":"stdout","time":2364.36867767,"data":"  \"Drone_R_at_0.25\": 0.05,\n"}
+,{"stream_name":"stdout","time":2364.368680932,"data":"  \"any_class_R_at_0.25\": 0.5,\n"}
+,{"stream_name":"stdout","time":2364.368684143,"data":"  \"exist0_frames\": 0,\n"}
+,{"stream_name":"stdout","time":2364.368687405,"data":"  \"exist0_frames_with_drone_ge_0.25\": 0,\n"}
+,{"stream_name":"stdout","time":2364.36869088,"data":"  \"exist0_frac_with_drone\": null\n"}
+,{"stream_name":"stdout","time":2364.368699612,"data":" }\n"}
+,{"stream_name":"stdout","time":2364.368702171,"data":"}\n"}
+,{"stream_name":"stderr","time":2380.407218224,"data":"INFO [U0] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2380.610004283,"data":"INFO [U0] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2380.610053437,"data":"\n"}
+,{"stream_name":"stderr","time":2380.610059455,"data":"INFO [U0] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2391.929940927,"data":"INFO [U0] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2392.134168551,"data":"INFO [U0] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2392.134219154,"data":"\n"}
+,{"stream_name":"stderr","time":2392.134226914,"data":"INFO [U0] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2408.797758367,"data":"INFO [U0] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2409.000746049,"data":"INFO [U0] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2409.000778978,"data":"\n"}
+,{"stream_name":"stderr","time":2409.000818181,"data":"INFO [U0] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2430.202779346,"data":"INFO [U0] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2430.409155906,"data":"INFO [U0] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2430.409208531,"data":"\n"}
+,{"stream_name":"stderr","time":2430.40921448,"data":"INFO [U0] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2447.139594766,"data":"INFO [U0] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2447.342123198,"data":"INFO [U0] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2447.342189618,"data":"\n"}
+,{"stream_name":"stderr","time":2447.342197046,"data":"INFO [U0] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2457.011739386,"data":"INFO [U0] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2457.214316139,"data":"INFO [U0] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2457.214391997,"data":"\n"}
+,{"stream_name":"stderr","time":2457.214398912,"data":"INFO [U0] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2461.558484865,"data":"INFO U0: {\"status\": \"OK\", \"seconds\": 83.2, \"images\": 2720, \"throughput_img_s\": 92.068, \"p50_ms\": 10.893, \"p95_ms\": 11.694, \"AP50_Drone\": 9.6e-05, \"Drone_R_at_0.25\": 0.000735, \"any_class_R_at_0.25\": 0.002941, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2461.646530124,"data":"INFO [U1] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2461.762668829,"data":"INFO U0: {\"status\": \"OK\", \"seconds\": 83.2, \"images\": 2720, \"throughput_img_s\": 92.068, \"p50_ms\": 10.893, \"p95_ms\": 11.694, \"AP50_Drone\": 9.6e-05, \"Drone_R_at_0.25\": 0.000735, \"any_class_R_at_0.25\": 0.002941, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2461.762699372,"data":"INFO [U1] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2461.762740194,"data":"\n"}
+,{"stream_name":"stderr","time":2461.762745922,"data":"INFO U0: {\"status\": \"OK\", \"seconds\": 83.2, \"images\": 2720, \"throughput_img_s\": 92.068, \"p50_ms\": 10.893, \"p95_ms\": 11.694, \"AP50_Drone\": 9.6e-05, \"Drone_R_at_0.25\": 0.000735, \"any_class_R_at_0.25\": 0.002941, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2461.762752907,"data":"INFO [U1] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2474.389482461,"data":"INFO [U1] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2474.591789942,"data":"INFO [U1] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2474.591827861,"data":"\n"}
+,{"stream_name":"stderr","time":2474.591834216,"data":"INFO [U1] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2495.443896776,"data":"INFO [U1] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2495.648465031,"data":"INFO [U1] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2495.648493534,"data":"\n"}
+,{"stream_name":"stderr","time":2495.648498982,"data":"INFO [U1] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2524.851533929,"data":"INFO [U1] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2525.054191965,"data":"INFO [U1] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2525.05422613,"data":"\n"}
+,{"stream_name":"stderr","time":2525.05423143,"data":"INFO [U1] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2547.48899273,"data":"INFO [U1] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2547.693499094,"data":"INFO [U1] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2547.693533875,"data":"\n"}
+,{"stream_name":"stderr","time":2547.693539117,"data":"INFO [U1] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2560.203835355,"data":"INFO [U1] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2560.406270084,"data":"INFO [U1] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2560.406320871,"data":"\n"}
+,{"stream_name":"stderr","time":2560.40632884,"data":"INFO [U1] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2566.145466388,"data":"INFO U1: {\"status\": \"OK\", \"seconds\": 104.6, \"images\": 2720, \"throughput_img_s\": 49.421, \"p50_ms\": 16.333, \"p95_ms\": 28.113, \"AP50_Drone\": 0.00878, \"Drone_R_at_0.25\": 0.031618, \"any_class_R_at_0.25\": 0.150735, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2566.336833175,"data":"INFO [U2] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2566.347728703,"data":"INFO U1: {\"status\": \"OK\", \"seconds\": 104.6, \"images\": 2720, \"throughput_img_s\": 49.421, \"p50_ms\": 16.333, \"p95_ms\": 28.113, \"AP50_Drone\": 0.00878, \"Drone_R_at_0.25\": 0.031618, \"any_class_R_at_0.25\": 0.150735, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2566.347764633,"data":"INFO [U2] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2566.347770167,"data":"\n"}
+,{"stream_name":"stderr","time":2566.347774258,"data":"INFO U1: {\"status\": \"OK\", \"seconds\": 104.6, \"images\": 2720, \"throughput_img_s\": 49.421, \"p50_ms\": 16.333, \"p95_ms\": 28.113, \"AP50_Drone\": 0.00878, \"Drone_R_at_0.25\": 0.031618, \"any_class_R_at_0.25\": 0.150735, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":2566.347780214,"data":"INFO [U2] 0/2720 anh\n"}
+,{"stream_name":"stderr","time":2607.456249428,"data":"INFO [U2] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2607.660934954,"data":"INFO [U2] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2607.660971903,"data":"\n"}
+,{"stream_name":"stderr","time":2607.66097751,"data":"INFO [U2] 500/2720 anh\n"}
+,{"stream_name":"stderr","time":2702.317753584,"data":"INFO [U2] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2702.522271905,"data":"INFO [U2] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2702.522297614,"data":"\n"}
+,{"stream_name":"stderr","time":2702.522302759,"data":"INFO [U2] 1000/2720 anh\n"}
+,{"stream_name":"stderr","time":2843.536196413,"data":"INFO [U2] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2843.740716721,"data":"INFO [U2] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2843.740758339,"data":"\n"}
+,{"stream_name":"stderr","time":2843.740764925,"data":"INFO [U2] 1500/2720 anh\n"}
+,{"stream_name":"stderr","time":2944.474100344,"data":"INFO [U2] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2944.679309243,"data":"INFO [U2] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2944.679350026,"data":"\n"}
+,{"stream_name":"stderr","time":2944.679357298,"data":"INFO [U2] 2000/2720 anh\n"}
+,{"stream_name":"stderr","time":2987.265546073,"data":"INFO [U2] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2987.470179282,"data":"INFO [U2] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":2987.470209004,"data":"\n"}
+,{"stream_name":"stderr","time":2987.470214573,"data":"INFO [U2] 2500/2720 anh\n"}
+,{"stream_name":"stderr","time":3008.816078746,"data":"INFO U2: {\"status\": \"OK\", \"seconds\": 442.7, \"images\": 2720, \"throughput_img_s\": 7.07, \"p50_ms\": 75.079, \"p95_ms\": 252.924, \"AP50_Drone\": 0.032521, \"Drone_R_at_0.25\": 0.117279, \"any_class_R_at_0.25\": 0.566176, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":3009.018681336,"data":"INFO U2: {\"status\": \"OK\", \"seconds\": 442.7, \"images\": 2720, \"throughput_img_s\": 7.07, \"p50_ms\": 75.079, \"p95_ms\": 252.924, \"AP50_Drone\": 0.032521, \"Drone_R_at_0.25\": 0.117279, \"any_class_R_at_0.25\": 0.566176, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stderr","time":3009.018713367,"data":"\n"}
+,{"stream_name":"stderr","time":3009.018719616,"data":"INFO U2: {\"status\": \"OK\", \"seconds\": 442.7, \"images\": 2720, \"throughput_img_s\": 7.07, \"p50_ms\": 75.079, \"p95_ms\": 252.924, \"AP50_Drone\": 0.032521, \"Drone_R_at_0.25\": 0.117279, \"any_class_R_at_0.25\": 0.566176, \"exist0_frames\": 0, \"exist0_frames_with_drone_ge_0.25\": 0, \"exist0_frac_with_drone\": null}\n"}
+,{"stream_name":"stdout","time":3010.051253649,"data":"freeze  OK  {}\n"}
+,{"stream_name":"stdout","time":3010.051316583,"data":"inputs  OK  {\"images\": 2720, \"groups\": 4}\n"}
+,{"stream_name":"stdout","time":3010.051323717,"data":"U0      OK  {\"images\": 2720, \"AP50_Drone\": 9.6e-05, \"Drone_R_at_0.25\": 0.000735, \"any_class_R_at_0.25\": 0.002941, \"throughput_img_s\": 92.068, \"p95_ms\": 11.694}\n"}
+,{"stream_name":"stdout","time":3010.051328988,"data":"U1      OK  {\"images\": 2720, \"AP50_Drone\": 0.00878, \"Drone_R_at_0.25\": 0.031618, \"any_class_R_at_0.25\": 0.150735, \"throughput_img_s\": 49.421, \"p95_ms\": 28.113}\n"}
+,{"stream_name":"stdout","time":3010.051334215,"data":"U2      OK  {\"images\": 2720, \"AP50_Drone\": 0.032521, \"Drone_R_at_0.25\": 0.117279, \"any_class_R_at_0.25\": 0.566176, \"throughput_img_s\": 7.07, \"p95_ms\": 252.924}\n"}
+,{"stream_name":"stdout","time":3010.051338631,"data":"PASS w12 uavdb val: U0 U1 U2, commit 4504acefe8f2\n"}
+,{"stream_name":"stdout","time":3010.086206367,"data":"     7.7 MB  sha256=0c3d694bafe1f230  /kaggle/working/w12_uavdb_val_evidence.zip\n"}
+,{"stream_name":"stdout","time":3010.08624624,"data":"     0.0 MB  sha256=ec1d3686df280de0  /kaggle/working/w12_uavdb_val_smoke_evidence.zip\n"}
+,{"stream_name":"stderr","time":3013.485431016,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3013.485477428,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3013.679006773,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3013.67904283,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3014.562574873,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3014.642265655,"data":"[NbConvertApp] Writing 18137 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3017.338547009,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3017.907887203,"data":"[NbConvertApp] Writing 310311 bytes to __results__.html\n"}
+]
