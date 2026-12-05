@@ -10,7 +10,7 @@ Repo này chỉ chứa mã, cấu hình, quyết định (ADR), kết quả nh�
 
 > README này cập nhật khi chốt tuần, hoặc khi thay đổi cách chạy, cấu trúc thư mục hay kết quả chính. Số liệu chi tiết và nguồn của chúng nằm trong `docs/status/` và `Evidence/WNN/`.
 
-## Trạng thái (cập nhật 04/12/2026, chốt đợt W11, bắt đầu W12; lịch rút gọn ADR-0017)
+## Trạng thái (cập nhật 05/12/2026, chốt đợt W12, bắt đầu W13; lịch rút gọn ADR-0017)
 
 | Tuần | Mốc (thang chấm GVHD) | Kết quả chính | Tag / commit cuối tuần |
 |---|---|---|---|
@@ -23,7 +23,8 @@ Repo này chỉ chứa mã, cấu hình, quyết định (ADR), kết quả nh�
 | W9 | Tối ưu suy luận, FPS/độ trễ | `e1pipe` chạy từng frame qua cổng tái tạo so với run 17. Luật C chọn **C0** (PyTorch fp32): 89,3 FPS, p95 12,1 ms trên T4; C2 TensorRT nhanh hơn nhưng không đạt giới hạn độ chính xác. Chạy 60 phút đạt. FBD-SV-2024: R1 138 cảnh báo sai/giờ → hard negative ở W10 (ADR-0011) | commit cuối tuần ở issue #134 |
 | W10 | Đánh giá detection + tracking trên test | Hard negative `-hn` 3 seed: recall Drone −0,031 > 0,02 → **giữ v1** (ADR-0011 mục 4). Test (32 video, mở một lần): mAP@0,5 0,843, AP@0,5 Drone 0,867, P/R Drone 0,832/0,923 (P không đạt 0,85). Tập âm tính 5 nguồn 137,2 phút: R1 giảm 78% so với R0 nhưng còn 56 cảnh báo sai/giờ | commit cuối đợt ở issue #162 |
 | W11 | Độ bền, feature freeze, benchmark cố định | Feature freeze (`data/manifests/freeze_w11.json`, `w11_freeze.py --check`). Benchmark C0 trên test: 90,76 FPS, p95 12,02 ms; chạy 60 phút, RSS phút 60 / phút 10 = 1,0027. Độ bền: cả 10 biến đổi tổng hợp làm AP@0,5 Drone giảm có ý nghĩa (nặng nhất làm tối ×0,25: recall Drone 0,027). OOD: AP@0,5 Drone 0,0003 (UAVDB), 0,0052 (Anti-UAV300 RGB). Chỉ báo cáo, không chọn lại | `w11` |
-| W12 | Ablation, thống kê | Đang làm; luật viết trước, chỉ chọn trên val | — |
+| W12 | Ablation, thống kê | Luật `docs/w12/W12_PLAN.md` (An duyệt). Ablation một yếu tố trên val (run 28): NMS 0,7 kém hơn có ý nghĩa (ID switch +16,03, Drone P −0,115, AP Drone −0,011); NMS không xét lớp, BoT-SORT-e1 không khác có ý nghĩa; R0 thêm 114,6 cảnh báo sai/giờ so với R1. UAVDB val (run 29a): chia ô bị loại vì không đạt NFR1 (7,07 ảnh/s), imgsz 1280 hòa với 640 → giữ U0, không chạy test UAVDB. Hệ thống không đổi | commit cuối tuần ghi trong báo cáo W12 |
+| W13 | Demo, quyển | Đang làm | — |
 
 Chi tiết từng tuần: `docs/status/WNN_planned_done_evidence.md`. Kế hoạch tuần: `docs/wN/WN_PLAN.md`. Số W1–W9 đo trên **val**. Test chỉ mở một lần ở W10 (run 24) theo giao thức viết trước `docs/w10/test_eval_protocol.md`; W11 dùng lại test chỉ để đo tốc độ và độ bền (báo cáo, không chọn). Các thí nghiệm sau chỉ chọn trên val.
 
@@ -51,7 +52,7 @@ Toàn bộ trong `docs/decisions/`. Những ADR ảnh hưởng trực tiếp t�
 | `scripts/kaggle/` | Job chạy trên Kaggle (xuất dữ liệu, huấn luyện, tracking, benchmark, tập âm tính) và `notebooks/` |
 | `scripts/pipeline/` | `e1pipe` (pipeline từng frame), kho sự kiện `e1store`, `build_bundle`, API `api.py`, dashboard `static/` |
 | `scripts/alert/`, `scripts/tracking/` | Luật cảnh báo R0/R1, đánh giá sự kiện; tracker chạy offline |
-| `scripts/experiments/` | Áp luật đặt trước lên kết quả Kaggle (W7–W11), đánh giá test và bootstrap (`w10_test_metrics.py`), freeze (`w11_freeze.py`), độ bền ghép cặp và OOD (`w11_robust_metrics.py`, `w11_ood_metrics.py`) |
+| `scripts/experiments/` | Áp luật đặt trước lên kết quả Kaggle (W7–W12), đánh giá test và bootstrap (`w10_test_metrics.py`), freeze (`w11_freeze.py`), độ bền ghép cặp và OOD (`w11_robust_metrics.py`, `w11_ood_metrics.py`), ablation (`w12_ablation_metrics.py`, `w12_uavdb_select.py`) |
 | `scripts/reporting/` | Dựng hình, báo cáo Word/PDF, `Evidence/WNN` |
 | `scripts/dataset/`, `scripts/github/` | Manifest dữ liệu; kiểm cấu trúc GitHub theo mẫu GVHD |
 | `configs/` | Cấu hình detector/tracker/ROI/cảnh báo (có SHA-256 trong bằng chứng) |
@@ -68,14 +69,15 @@ Toàn bộ trong `docs/decisions/`. Những ADR ảnh hưởng trực tiếp t�
 python -m pip install -r requirements-dev.txt
 python -m pytest -q                                   # khoảng 1 phút; test dashboard cần Playwright + Chromium
 python scripts/experiments/w11_freeze.py --check
-python scripts/reporting/build_evidence.py --weeks W11
-python scripts/github/check_structure.py --weeks 11
+python scripts/reporting/build_evidence.py --weeks W12
+python scripts/github/check_structure.py --weeks 12
 ```
 
 - **Dữ liệu thật** (giải mã video, huấn luyện, benchmark) chỉ chạy trên Kaggle, theo notebook trong `scripts/kaggle/notebooks/`. Dataset tools dựng bằng `python scripts/kaggle/make_tools_bundle.py --out <thư mục> --zip`; notebook kiểm commit và SHA-256 của tools trước khi chạy.
 - **Áp luật lên kết quả**, ví dụ W9: `python scripts/experiments/w9_bench_select.py --runs results/W09/kaggle_run_18 results/W09/kaggle_run_18b --stability results/W09/kaggle_run_20/w9_C0_rep1_stab --out results/W09/benchmark`.
 - **Tính lại test ngoài Kaggle** (W10): `python scripts/experiments/w10_test_metrics.py --evidence results/W10/kaggle_run_24/w10_test --out <thư mục> --check results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json`.
 - **Tính lại W11 ngoài Kaggle**: benchmark `python scripts/experiments/w11_bench_select.py --run results/W11/kaggle_run_26 --out <thư mục>`; độ bền `python scripts/experiments/w11_robust_metrics.py --run results/W11/kaggle_run_25/w11_robust --out <thư mục>` (khoảng 9 phút CPU); OOD `python scripts/experiments/w11_ood_metrics.py --dir results/W11/kaggle_run_27c/w11_ood/antiuav300 --out <thư mục>` (tương tự `kaggle_run_27d/w11_ood/uavdb`).
+- **Tính lại W12 ngoài Kaggle**: ablation `python scripts/experiments/w12_ablation_metrics.py --run results/W12/kaggle_run_28/w12_ablation --out <thư mục>` (khoảng 2 phút CPU); luật chọn UAVDB `python scripts/experiments/w12_uavdb_select.py select --val results/W12/kaggle_run_29a/w12_uavdb_val --test-images results/W11/kaggle_run_27d/w11_ood/uavdb/images.csv --out <thư mục>`.
 - **Dashboard phát lại** (cần bundle, video không có trong repo): xem `scripts/pipeline/README.md`.
 
 ## Dữ liệu và giấy phép

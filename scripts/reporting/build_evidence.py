@@ -925,6 +925,77 @@ def w11(w: Week):
         w.fig(f, cap)
 
 
+ALLOWED_MISSING_W12 = frozenset({"w12_ablation_evidence.zip", "w12_ablation_smoke_evidence.zip", "w12_uavdb_val_evidence.zip", "w12_uavdb_val_smoke_evidence.zip"})
+
+
+def w12(w: Week):
+    """W12 (dot 06-07/12, ADR-0017): ablation mot yeu to tren val Svanstrom (run 28) va ablation suy luan UAVDB val (run 29a,
+    luat B.4 chon U0 -> khong chay test). Chi bao cao, he thong khong doi (docs/w12/W12_PLAN.md)."""
+    import sys
+    for sub in ("scripts/experiments", "scripts/alert", "scripts/pipeline", "scripts/tracking", "scripts/kaggle"):
+        sys.path.insert(0, str(ROOT / sub))
+    import w11_freeze as fz  # noqa: E402
+    import w12_ablation_metrics as am  # noqa: E402
+    import w12_uavdb_select as us  # noqa: E402
+    diff = fz.check(ROOT)
+    w.check("freeze_w11_check", not diff, f"{len(diff)} tep lech (W12 khong doi he thong)", "data/manifests/freeze_w11.json")
+    frz = rjson("data/manifests/freeze_w11.json")
+    # ---- A: run 28
+    R28 = "results/W12/kaggle_run_28"
+    st = rjson(f"{R28}/w12_ablation/stage_status.json")
+    w.check("run28_all_stages_ok", all(v.get("status") == "OK" for v in st.values()) and {"B0", "P0", "P1", "T1"} <= set(st),
+            f"{len(st)} buoc", f"{R28}/w12_ablation/stage_status.json")
+    ok_am, det = actions_manifest_match(ROOT / R28, ALLOWED_MISSING_W12)
+    w.check("run28_files_match_actions_manifest", ok_am, det, f"{R28}/ACTIONS_OUTPUT_MANIFEST.json")
+    inp = rjson(f"{R28}/w12_ablation/inputs.json")
+    test_ids = {r["video_id"] for r in rcsv("data/manifests/test_manifest_v1.csv")}
+    vids = {r["video_id"] for r in rcsv(f"{R28}/w12_ablation/B0/meta.csv")}
+    w.check("run28_val_only_no_test_video", inp["split"] == "val" and not (vids & test_ids) and len(vids) == 38,
+            f"{len(vids)} video val, giao test {len(vids & test_ids)}", f"{R28}/w12_ablation/B0/meta.csv")
+    w.check("run28_weights_frozen", inp["weights_sha256"] == frz["model"]["weights_sha256"], inp["commit"][:7], f"{R28}/w12_ablation/inputs.json")
+    AS = "results/W12/ablation/ablation_summary.json"
+    a_ = rjson(AS)
+    w.check("ablation_summary_recomputed_now", am.summarize(ROOT / R28 / "w12_ablation") == a_, "w12_ablation_metrics.summarize == ablation_summary.json (bootstrap 10 000, seed 20261206)", AS)
+    g = a_["gate_B0_vs_run17"]
+    w.check("ablation_gate_B0_vs_run17", g["pass"], f"{g['matched']}/{g['track_rows_run17']} dong track; su kien {g['events_e1pipe']}/{g['events_run17']}", AS)
+    for k, v in a_["B0"]["point"].items():
+        if v is not None:
+            w.m(f"ablation_B0_{k}", round(v, 5), "", "val 38 video", "B0 (he thong cuoi)", AS, "scripts/experiments/w12_ablation_metrics.py", inp["commit"][:7])
+    for c, e in a_["variants"].items():
+        for k, x in e["delta"].items():
+            if x["delta"] is None or (c != "A0" and abs(x["delta"]) < 1e-12):
+                continue
+            w.m(f"ablation_{c}_delta_{k}", round(x["delta"], 5), "", f"val 38 video; CI95 [{x['ci95'][0]:.4f}, {x['ci95'][1]:.4f}]; "
+                f"{'co y nghia, ' + x['direction'] if x['significant'] else 'khong co y nghia'}" + ("; hoa (<0,01)" if x["tie"] else ""),
+                c, AS, "scripts/experiments/w12_ablation_metrics.py", inp["commit"][:7])
+    # ---- B: run 29a
+    R29 = "results/W12/kaggle_run_29a"
+    st = rjson(f"{R29}/w12_uavdb_val/stage_status.json")
+    w.check("run29a_all_stages_ok", all(v.get("status") == "OK" for v in st.values()) and {"U0", "U1", "U2"} <= set(st), f"{len(st)} buoc", f"{R29}/w12_uavdb_val/stage_status.json")
+    ok_am, det = actions_manifest_match(ROOT / R29, ALLOWED_MISSING_W12)
+    w.check("run29a_files_match_actions_manifest", ok_am, det, f"{R29}/ACTIONS_OUTPUT_MANIFEST.json")
+    inp = rjson(f"{R29}/w12_uavdb_val/inputs.json")
+    w.check("run29a_weights_frozen_split_val", inp["weights_sha256"] == frz["model"]["weights_sha256"] and inp["split"] == "val",
+            f"{inp['images']} anh, {len(inp['groups'])} nhom", f"{R29}/w12_uavdb_val/inputs.json")
+    SS = "results/W12/uavdb/uavdb_selection.json"
+    sel = rjson(SS)
+    new = us.select(ROOT / R29 / "w12_uavdb_val", ROOT / "results/W11/kaggle_run_27d/w11_ood/uavdb/images.csv")
+    w.check("uavdb_selection_recomputed_now", new == sel, f"chon {sel['choice']}: {sel['reason']}", SS)
+    w.check("uavdb_val_test_groups_disjoint", not sel["shared_groups_val_test"], f"val {sel['val_groups']} / test {sel['test_groups']}", SS)
+    w.check("run29b_absent_when_U0", (sel["choice"] == "U0") == (not (ROOT / "results/W12/kaggle_run_29b").exists()),
+            "luat B.4 chon U0 -> khong chay test UAVDB", SS)
+    for u, c in sel["candidates"].items():
+        for k in ("AP50_Drone", "Drone_R_at_0.25", "any_class_R_at_0.25_diagnostic", "throughput_img_s", "p95_ms"):
+            w.m(f"uavdb_val_{u}_{k}", c[k], "anh/s" if k.startswith("through") else "ms" if k.startswith("p95") else "",
+                f"UAVDB val {c['images']} anh; NFR1 {'dat' if c['nfr1_pass'] else 'khong dat'}", u, SS, "scripts/experiments/w12_uavdb_select.py", inp["commit"][:7])
+    for d_ in ("results/W12/kaggle_run_28", "results/W12/kaggle_run_29a"):
+        media = [p for p in (ROOT / d_).rglob("*") if p.suffix.lower() in (".mp4", ".jpg", ".jpeg", ".png", ".avi", ".webm")]
+        w.check(f"{Path(d_).name}_no_images_or_video", not media, f"{len(media)} anh/video", d_)
+    for f, cap in (("results/W12/fig_w12_ablation.png", "Δ so với B0 kèm CI 95% ghép cặp theo video trên val (run 28)"),
+                   ("results/W12/fig_w12_uavdb.png", "UAVDB val theo cấu hình U0/U1/U2 và thông lượng so với NFR1 (run 29a)")):
+        w.fig(f, cap)
+
+
 def _find_count(obj, key):
     if isinstance(obj, dict):
         if key in obj and isinstance(obj[key], int):
@@ -979,6 +1050,8 @@ INFO = {
             "Pipeline e1pipe chạy từng frame có độ trễ từng bước, qua cổng tái tạo so với run 17 (luật B). Benchmark C0/C1/C2/CPU trên 38 video val, chọn cấu hình vận hành theo luật C viết trước; chạy ổn định 60 phút (run 20). Tập âm tính: FBD-SV-2024 chuẩn hóa và đo cảnh báo sai/giờ (run 19b3), kích hoạt ADR-0011; danh sách ứng viên Wikimedia Commons lập từ API gốc, sàng lọc hai người chuyển W10."),
     "W10": ("Tuan10", "Đánh giá detection + tracking trên test",
             "Đợt rút gọn 30/11–02/12 (ADR-0017). Tập âm tính v2: sàng lọc hai người Commons v1/v2 và AirBirds, đo cảnh báo sai theo nguồn (run 21, 23, 23c), tổng neg_eval 137,2 phút. Thí nghiệm hard negative e1-yolo-v1-hn 3 seed (run 22), áp luật ADR-0011 mục 4: giữ v1. Mở test một lần (run 24) với mô hình chọn trên val, giao thức viết trước (An), tái lập ngoài Kaggle; phân tích lỗi hậu nghiệm (An)."),
+    "W12": ("Tuan12", "Hoàn thiện thực nghiệm/ablation",
+            "Đợt 06–07/12 (ADR-0017), luật docs/w12/W12_PLAN.md (An approve PR #210). Ablation một yếu tố so với hệ thống cuối B0 trên 38 video val (run 28): NMS cùng lớp 0,7, NMS không xét lớp, BoT-SORT-e1, luật R0; bootstrap ghép cặp theo video. Ablation suy luận trên UAVDB val (run 29a): imgsz 640/1280, chia ô 640; luật B.4 chọn U0 nên không chạy test UAVDB. Hệ thống đã khóa không đổi; không dùng test Svanström."),
     "W11": ("Tuan11", "Robustness + feature freeze + benchmark cố định",
             "Đợt 03–05/12 (ADR-0017). Feature freeze bằng tệp khóa SHA-256 và bộ kiểm (mục A). Benchmark cố định C0 trên 32 video test ×3 lần và chạy ổn định 60 phút ghi độ trễ xuống đĩa (run 26, mục B). Độ bền dưới 10 biến đổi tổng hợp của test, so sánh ghép cặp bootstrap theo video (run 25, mục C). Đánh giá ngoài phân phối trên UAVDB (run 27d) và Anti-UAV300 RGB (run 27c) với sai lệch G1–G6 ghi trước khi có số (mục D). Chỉ báo cáo, không chọn lại mô hình hay ngưỡng."),
     "W04": ("Tuan4", "Tuning + augmentation, so sánh baseline",
@@ -993,6 +1066,7 @@ LINKS = {
     "W08": "Issue #113, #115–#119; PR #114, #120–#127 và PR chốt tuần. Báo cáo: reports/w8/ (báo cáo công việc, v0.8). Trạng thái: docs/status/W08_planned_done_evidence.md. Kế hoạch: docs/w8/W8_PLAN.md. ADR-0014, ADR-0015. Kết quả: docs/w8/v2_verify_results.md, results/W08/e2e/README.md.",
     "W09": "Issue #129–#134; PR #135–#155 và PR chốt tuần. Báo cáo: reports/w9/ (báo cáo công việc, v0.9). Trạng thái: docs/status/W09_planned_done_evidence.md. Kế hoạch: docs/w9/W9_PLAN.md. ADR-0016. Kết quả: results/W09/benchmark/, results/W09/kaggle_run_18/README.md, results/W09/kaggle_run_19/README.md, results/W09/kaggle_run_20/README.md. Giao thức sàng lọc: docs/w9/neg_screening_protocol.md.",
     "W10": "Issue #157–#162; PR #163–#183 và PR chốt đợt. Báo cáo: reports/w10/ (báo cáo công việc, v0.10). Trạng thái: docs/status/W10_planned_done_evidence.md. Kế hoạch: docs/w10/W10_W14_PLAN.md. ADR-0017, ADR-0018. Giao thức: docs/w10/test_eval_protocol.md, docs/w10/hn_experiment.md, docs/w10/neg_sources_v2_protocol.md. Kết quả: results/W10/ (kaggle_run_21–24, hn/, neg_eval/). Phân tích: docs/w10/test_error_analysis.md.",
+    "W12": "Issue #205–#209; PR #210–#214, PR nháp 5.4.12 của An và PR chốt tuần. Báo cáo: reports/w12/. Trạng thái: docs/status/W12_planned_done_evidence.md. Luật: docs/w12/W12_PLAN.md. Kết quả: results/W12/ (ablation/, uavdb/, kaggle_run_28, kaggle_run_29a).",
     "W11": "Issue #185–#190; PR #191–#203 và PR chốt tuần. Báo cáo: reports/w11/ (báo cáo công việc, v0.11). Trạng thái: docs/status/W11_planned_done_evidence.md. Kế hoạch và luật: docs/w11/W11_PLAN.md (mục A–D, sai lệch G1–G6). Phân tích: docs/w11/analysis_5.4.11_draft.md (Lê Ngọc An). Kết quả: results/W11/ (benchmark/, robustness/, ood/, kaggle_run_25–27d). Tag: w11.",
     "W07": "Issue #97–#101; PR #102–#109 và PR chốt tuần. Báo cáo: reports/w7/ (báo cáo công việc, v0.7). Trạng thái: docs/status/W07_planned_done_evidence.md. Kế hoạch: docs/w7/W7_PLAN.md. ADR-0012, ADR-0013. Phân tích: docs/w7/postproc_results.md, docs/w7/confusion_analysis.md.",
     "W04": "Issue #24, #36–#42, #48, #49; PR #43–#47, #50–#55. Báo cáo: reports/w4/ (báo cáo công việc, v0.4). Trạng thái: docs/status/W04_planned_done_evidence.md. Kế hoạch: docs/w4/W4_PLAN.md. ADR-0006, ADR-0007. Giao thức: docs/w4/training_protocol_w4.md.",
@@ -1070,7 +1144,7 @@ def main() -> int:
         if w.dir.exists():
             shutil.rmtree(w.dir)
         w.dir.mkdir(parents=True)
-        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09, "W10": w10, "W11": w11}[wk](w)
+        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09, "W10": w10, "W11": w11, "W12": w12}[wk](w)
         if a.pytest_xml and wk == a.weeks[-1]:
             shutil.copy2(a.pytest_xml, w.dir / "test-results.xml")
             junit_to_checks(w, a.pytest_xml)
