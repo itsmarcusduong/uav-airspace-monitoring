@@ -1,0 +1,108 @@
+{
+  "week": "W14",
+  "milestone": "Tuan14",
+  "repo_commit": "393c0aaf69298618e3d907b650d8c778455a5b67",
+  "generated_at": "2026-12-05T15:29:15+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "e14f6e31192af334c9ec7e04fd94da9163627d9a9fcca5ef4d14bf6f8b7fdb09",
+      "bytes": 1568
+    },
+    {
+      "path": "figures/fig_w14_evidence_by_week.png",
+      "sha256": "af7e8c8dc42c3cc8f26205a705c5f49e9917ce994ac589f15fe7ff911bd226c2",
+      "bytes": 54946
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "95f5f203505fc0a81aa32d83f45accace61c9fe5db713602976502d073e0ace1",
+      "bytes": 179
+    },
+    {
+      "path": "test-results.json",
+      "sha256": "911848280d91f27d424f83b7b87db796b8b899ba550d9eadbdeeb9570ec059b0",
+      "bytes": 49863
+    },
+    {
+      "path": "test-results.xml",
+      "sha256": "a053bd4a4f0de8096a29f768823186dc815099ed6059a5de81df7f43b4a20dab",
+      "bytes": 28291
+    }
+  ],
+  "sources": [
+    {
+      "path": "Evidence/W01/manifest.json",
+      "sha256": "3c7311344869b3bb6dbac836c3c0869782de4fd24fa23c1751a311c257565ca4"
+    },
+    {
+      "path": "Evidence/W02/manifest.json",
+      "sha256": "cfe5b4616dbe52bcb2be55fae2192c864bb3b80477ed7f8277fc94bbf5e5e8a1"
+    },
+    {
+      "path": "Evidence/W03/manifest.json",
+      "sha256": "a52646491ccafb07f2ecfae9951377745a3494b4b546721fbe52a9984211313d"
+    },
+    {
+      "path": "Evidence/W04/manifest.json",
+      "sha256": "e96ce34032487465e8a8b4fe49b6cfad81e775e79346d0fa316bd9cdc38744b3"
+    },
+    {
+      "path": "Evidence/W05/manifest.json",
+      "sha256": "00e52c3ffd3592aa59ebc2b999fa08f071bcd7afb9ef9613ae32c3333b5dba53"
+    },
+    {
+      "path": "Evidence/W06/manifest.json",
+      "sha256": "9553c3b679eb54f3c2d9c4fd1f314b663e1615708ed78bc85ee1716c5a36c6ac"
+    },
+    {
+      "path": "Evidence/W07/manifest.json",
+      "sha256": "60a415e6ad75cbc186ddda2191d8b9b3001ca2fdc1d5c7220400b51da69fbc45"
+    },
+    {
+      "path": "Evidence/W08/manifest.json",
+      "sha256": "5cfd4ed1094044fdba9b49f16280c5805659d10048946f74863bfd14e64884ab"
+    },
+    {
+      "path": "Evidence/W09/manifest.json",
+      "sha256": "96fb4fcc5175f69c6192cdc77ffe6f035dea916cb39d33415a41b3b0a104a283"
+    },
+    {
+      "path": "Evidence/W10/manifest.json",
+      "sha256": "1d957b369db2ec13a1cae92d74d9e990f2b68f9fb31f759f55eb568f3e8aef45"
+    },
+    {
+      "path": "Evidence/W11/manifest.json",
+      "sha256": "4971835c607fbfb5ef9954c9f2fac650a7435a5658c883d54b9020163949552b"
+    },
+    {
+      "path": "Evidence/W12/manifest.json",
+      "sha256": "bfada828510a2e41b5f27f002fbda9460e64af2f3bc8f94cc3eb283d2a20c25b"
+    },
+    {
+      "path": "Evidence/W13/manifest.json",
+      "sha256": "f4228a436252c54301c4a02ae4bb6b2f2b6161a48c480e008c7ba048dbeeb487"
+    },
+    {
+      "path": "README.md",
+      "sha256": "661e09e463753900f21933cf5fac0743383bea52082c1c67cc17e781063cd5d6"
+    },
+    {
+      "path": "data/manifests/freeze_w11.json",
+      "sha256": "b77f8857b16c7c62791d1d87988e2166eb875de57140cdfc91cb4e44f3c3791c"
+    },
+    {
+      "path": "reports/w14/E1_DoAn_v1.0_W14.docx",
+      "sha256": "a264a813c9badd55d6848cca71ca3eceeda53272909386c7eb43c2b9d182bccc"
+    },
+    {
+      "path": "reports/w14/E1_DoAn_v1.0_W14.pdf",
+      "sha256": "83b04cd3d9ff7e06a62ce20952a2f7427e1b57600baf76ea2edb970bbd271749"
+    },
+    {
+      "path": "results/W14/fig_w14_evidence_by_week.png",
+      "sha256": "af7e8c8dc42c3cc8f26205a705c5f49e9917ce994ac589f15fe7ff911bd226c2"
+    }
+  ],
+  "external_artifacts": []
+}
