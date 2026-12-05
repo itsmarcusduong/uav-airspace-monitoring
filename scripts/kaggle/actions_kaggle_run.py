@@ -45,6 +45,7 @@ JOBS = {
     "run27_ood_local": {"notebook": "w11_run27_ood.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-antiuav300-test"], "gpu": True},  # G4
     "run28_ablation": {"notebook": "w12_run28_ablation.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": True},
     "run29_uavdb": {"notebook": "w12_run29_uavdb.ipynb", "datasets": [TOOLS_DATASET], "gpu": True},   # UAVDB tai tu Zenodo trong notebook (#188)
+    "run30_demo": {"notebook": "w13_run30_demo.ipynb", "datasets": [TOOLS_DATASET, f"{USER}/e1-svanstrom-raw"], "gpu": False, "kernels": []},
 }
 KERNEL_SOURCES = [f"{USER}/e1-w5-run13"]                 # best.pt yolo11n_640_s20261030
 
