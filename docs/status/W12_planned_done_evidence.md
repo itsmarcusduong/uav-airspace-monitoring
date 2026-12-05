@@ -9,7 +9,7 @@ W12 không thay đổi hệ thống đã khóa ở W11 và không dùng test Sva
 | #205 W12-01 (Quang) | Luật W12; ablation một yếu tố trên val (run 28) | Luật được An approve (#210). Job và script tính ngoài Kaggle (#212). Run 28 PASS: B0 qua cổng tái tạo so với run 17 (11.474/11.474 dòng track, 25/25 sự kiện R1); bootstrap ghép cặp 10.000 lần, seed 20261206 (#213) | `docs/w12/W12_PLAN.md`, `results/W12/kaggle_run_28/`, `results/W12/ablation/` | DONE |
 | #206 W12-02 (Quang) | Ablation suy luận UAVDB (U0/U1/U2): chọn trên val, báo test một lần; sửa kiểm tra tệp vắng mặt trong `build_evidence` | Kiểm tra tệp vắng mặt (#211). Run 29a PASS; luật B.4 chọn **U0**, nên **không chạy test UAVDB** (#214) | `results/W12/kaggle_run_29a/`, `results/W12/uavdb/uavdb_selection.json` | DONE |
 | #207 W12-03 (An) | Duyệt luật W12 trước khi chạy; kiểm chồng lấn nhóm camera val/test UAVDB | An approve #210 trên commit `0d3d383`. Val và test **không chung nhóm camera** (kiểm ở B.5) | PR #210; `uavdb_selection.json` | DONE |
-| #208 W12-04 (An) | Phân tích ablation, nháp mục 5.4.12 | An báo đã cập nhật nháp gồm run 29a; chờ PR lên repo | `docs/w12/analysis_5.4.12_draft.md` | Chờ PR |
+| #208 W12-04 (An) | Phân tích ablation, nháp mục 5.4.12 | Bản nháp gồm run 28 và 29a (PR #215). Quang đối chiếu từng số, approve và ghép vào v0.12 mục 5.4.12 | `docs/w12/analysis_5.4.12_draft.md` | DONE |
 | #209 W12-05 (Quang) | Báo cáo W12, v0.12, Evidence/W12, README | Báo cáo công việc, v0.12 (thêm 5.3.13), Evidence/W12, README | `reports/w12/`, `Evidence/W12/` | Bản nộp |
 
 ## Kết quả chính
@@ -51,7 +51,6 @@ Luật B.4:
 3. **U2 chạy từng ô một** (8 ô, batch 1) nên không đạt NFR1. Gộp ô thành một batch có thể đạt; đây là hướng phát triển, chưa thử.
 4. **Cảnh báo sai mỗi giờ trên val có CI rộng**, vì tổng thời lượng video không Drone trên val ngắn.
 5. **Run 29a phải chạy lại tay.** Bản do Actions đẩy bị QUEUED khoảng 48 phút (GPU đang chạy run 28) rồi bị huỷ. Lần chạy tay đầu không lưu Output; lần sau (Save & Run All) lấy được bằng job `fetch`.
-6. **Nháp 5.4.12 của An chưa lên repo** lúc dựng bản này. v0.12 dùng bản tạm của Quang cho 5.4.12 và ghi rõ điều đó.
 
 ## Next (W13, 08/12: demo, quyển)
 - Video demo với hệ thống cuối (B0: dashboard và cảnh báo R1), tập dượt.

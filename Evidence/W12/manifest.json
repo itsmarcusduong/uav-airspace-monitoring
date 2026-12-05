@@ -1,0 +1,89 @@
+{
+  "week": "W12",
+  "milestone": "Tuan12",
+  "repo_commit": "df0fddb2d8643dd7a92b735878946c42d0b5f662",
+  "generated_at": "2026-12-05T09:48:19+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c8cfc99a3343ffabf12525dc81f777d0e0a6a108fc9bbedf79c43a7459ebe2c9",
+      "bytes": 2047
+    },
+    {
+      "path": "figures/fig_w12_ablation.png",
+      "sha256": "a24cc190455c2ee606326aca9d5898db008353c889e23001bc07382c8813bd3d",
+      "bytes": 99646
+    },
+    {
+      "path": "figures/fig_w12_uavdb.png",
+      "sha256": "05f092ffe6ce7d16e51344cd53a1135f771fde4251b91537b31b8c422f72c4fa",
+      "bytes": 74365
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "6ab2c5b451c99411b980ec853a234e8a5fac083ee66d0428784f1f57add45d9d",
+      "bytes": 10504
+    },
+    {
+      "path": "test-results.json",
+      "sha256": "1c2bef7e6c068c2209aed4553c2d945066cdcbcb8a8168cc765a57144f6d5519",
+      "bytes": 48483
+    },
+    {
+      "path": "test-results.xml",
+      "sha256": "08d8c742a5dc3b7e5e30d2da76a63aadfa668e5a8df94231840c08ea0d74918b",
+      "bytes": 27662
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/manifests/freeze_w11.json",
+      "sha256": "b77f8857b16c7c62791d1d87988e2166eb875de57140cdfc91cb4e44f3c3791c"
+    },
+    {
+      "path": "results/W12/ablation/ablation_summary.json",
+      "sha256": "bf109f9b4a2229f0c8c18ae2e173f3a987cd23422f1d927611944110062d56e9"
+    },
+    {
+      "path": "results/W12/fig_w12_ablation.png",
+      "sha256": "a24cc190455c2ee606326aca9d5898db008353c889e23001bc07382c8813bd3d"
+    },
+    {
+      "path": "results/W12/fig_w12_uavdb.png",
+      "sha256": "05f092ffe6ce7d16e51344cd53a1135f771fde4251b91537b31b8c422f72c4fa"
+    },
+    {
+      "path": "results/W12/kaggle_run_28/ACTIONS_OUTPUT_MANIFEST.json",
+      "sha256": "07c336d89c5b3c6fc6e847eeed7453bdcc2a17a249740492e44f22894e88face"
+    },
+    {
+      "path": "results/W12/kaggle_run_28/w12_ablation/B0/meta.csv",
+      "sha256": "36100de48b7d7a70c31361dad6fa41e2457947e6f4e821ef28d661e8e9aee870"
+    },
+    {
+      "path": "results/W12/kaggle_run_28/w12_ablation/inputs.json",
+      "sha256": "ce10710caf69e06abcd72d5784b9dccccc606ade83ae26d568246d51232c40be"
+    },
+    {
+      "path": "results/W12/kaggle_run_28/w12_ablation/stage_status.json",
+      "sha256": "a88baa588610b161e2ce3a35e8bec2c8e3f056704ee991df77cfffb954b1bf05"
+    },
+    {
+      "path": "results/W12/kaggle_run_29a/ACTIONS_OUTPUT_MANIFEST.json",
+      "sha256": "54aacbc441d07f08c77bec6a80e729ddcdec511d08f5b447029b457571effb8e"
+    },
+    {
+      "path": "results/W12/kaggle_run_29a/w12_uavdb_val/inputs.json",
+      "sha256": "22a9d51f71dc1004525c55395af07eef4d167ec7f7989e0a4af2a6d8b5071b44"
+    },
+    {
+      "path": "results/W12/kaggle_run_29a/w12_uavdb_val/stage_status.json",
+      "sha256": "da3a2b35aff4a7caac9e90c92ded4118c33c7e594f51fbf440d0d4ba01db9337"
+    },
+    {
+      "path": "results/W12/uavdb/uavdb_selection.json",
+      "sha256": "84f41f7435c8bab343cf7d9314cae07c59dd09d752516a6c26cd80d219c09646"
+    }
+  ],
+  "external_artifacts": []
+}

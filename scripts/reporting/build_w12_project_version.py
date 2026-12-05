@@ -476,7 +476,7 @@ def build(refs: dict):
 
     # ======================================================================== MỞ ĐẦU
     def mo_dau(c):
-        c.para("Phiên bản v0.12 (đợt tuần 12, 06–07/12/2026, lịch rút gọn ADR-0017). Số liệu dẫn từ các tệp kết quả trong kho mã nguồn (đường dẫn ghi kèm); các ngưỡng định lượng là đề xuất, chờ giảng viên hướng dẫn xác nhận. So với v0.11: thêm 5.3.13 (ablation một yếu tố trên tập kiểm định và ablation suy luận trên UAVDB) và 5.4.12 (thảo luận ablation" + (", theo bản nháp của Lê Ngọc An" if S5412 else ", bản tạm của Dương Minh Quang chờ bản nháp của Lê Ngọc An") + "); cập nhật Mở đầu, mục 1.4, 3.1 và 5.1.", italic=True)
+        c.para("Phiên bản v0.12 (đợt tuần 12, 06–07/12/2026, lịch rút gọn ADR-0017). Số liệu dẫn từ các tệp kết quả trong kho mã nguồn (đường dẫn ghi kèm); các ngưỡng định lượng là đề xuất, chờ giảng viên hướng dẫn xác nhận. So với v0.11: thêm 5.3.13 (ablation một yếu tố trên tập kiểm định và ablation suy luận trên UAVDB) và 5.4.12 (phân tích ablation" + (", theo bản nháp của Lê Ngọc An" if S5412 else ", bản tạm của Dương Minh Quang chờ bản nháp của Lê Ngọc An") + "); cập nhật Mở đầu, mục 1.4, 3.1 và 5.1.", italic=True)
         c.para("Bài toán. Camera đặt trên mặt đất quan sát vùng trời quanh sân bay cần phát hiện UAV chỉ chiếm vài chục đến vài trăm điểm ảnh, phân biệt chúng với chim, máy bay và trực thăng, theo dõi qua nhiều khung hình và báo cho người vận hành khi UAV đi vào vùng giám sát. Khó khăn chính là vật thể nhỏ (trung vị diện tích hộp bao ở ảnh hồng ngoại khoảng 180–380 px², ở ảnh khả kiến khoảng 700–4.800 px², theo class_stats.csv) và các lớp có hình dạng dễ nhầm.")
         c.para("Điểm khác với một bài tập lớn thông thường là đề tài phải có quy trình dữ liệu tái lập được (manifest, checksum, chia dữ liệu theo video), so sánh mô hình trong cùng điều kiện, đánh giá phát hiện – theo dõi – cảnh báo bằng số liệu và lưu minh chứng theo từng tuần trên GitHub.")
         c.image(a.fig_w2 / "fig_overview.png", 15.5, "Sơ đồ tổng quan bài toán và chu trình xử lý đề xuất.", "f_overview")
@@ -989,9 +989,9 @@ def build(refs: dict):
         c.para(f"Áp luật: U2 bị loại vì chỉ đạt {vn(cd['U2']['throughput_img_s'], 2)} ảnh/s; U1 đạt NFR1 nhưng chỉ hơn U0 {vn(cd['U1']['AP50_Drone'] - cd['U0']['AP50_Drone'], 4)} AP@0.5 Drone, dưới ngưỡng 0,01, nên là hòa và giữ U0. Vì vậy không chạy test UAVDB với cấu hình mới; số trên test UAVDB vẫn là số của tuần 11. Val ({', '.join(SEL12['val_groups'])}) và test ({', '.join(SEL12['test_groups'])}) không chung nhóm camera.")
 
     def s5412(c):
-        c.heading3("5.4.12 Thảo luận kết quả ablation (tuần 12)")
+        c.heading3("5.4.12 Phân tích ablation các thành phần của hệ thống (tuần 12)")
         if S5412:
-            c.para("Mục này dùng bản nháp của Lê Ngọc An (Issue #208, docs/w12/analysis_5.4.12_draft.md); số liệu trong bảng và hình ở mục 5.3.13 sinh từ tệp kết quả.", italic=True)
+            c.para("Mục này dùng bản nháp của Lê Ngọc An (Issue #208, PR #215, docs/w12/analysis_5.4.12_draft.md); Quang đối chiếu từng số với tệp kết quả. Bảng và hình ở mục 5.3.13 sinh từ tệp kết quả.", italic=True)
             for x in S5412:
                 c.md(x)
             return
