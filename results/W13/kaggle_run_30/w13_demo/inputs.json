@@ -1,0 +1,16 @@
+{
+  "plan": "docs/w13/W13_W14_PLAN.md muc A",
+  "evidence": "results/W10/kaggle_run_24/w10_test",
+  "videos": 32,
+  "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+  "roi": "center_hex",
+  "roi_sha256": "b8babbbcd19cb702190d970d16e6073bfc7bc020a0fde4270983db84ca2c6337",
+  "alert_sha256": "2d4cee9f0cc7e3bd63eb616dc426f2a149aedf3e49d8504df9c32f4eeff8d2c9",
+  "commit": "8fe7a311e24d7c61394641e8f93d950d3ce1b3e5",
+  "runner": "github-actions",
+  "actions_run_id": "",
+  "env": {
+    "python": "3.13.18",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+  }
+}
