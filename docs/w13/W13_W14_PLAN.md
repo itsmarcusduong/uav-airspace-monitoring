@@ -34,7 +34,9 @@ Quy tắc chung:
 *Sai khác với luật W6, ghi trước khi chạy job:* lúc viết mã ngày 05/12, mình kiểm loại cảnh báo R1 trên bằng chứng run 24 và thấy không có cảnh báo loại `vao_vung`. Mọi cảnh báo đều là `xuat_hien_trong_vung`, vì UAV có mặt trong ROI ngay từ đầu video. Vì vậy luật 1 bỏ điều kiện về loại. Luật 3 của W6 (nhiều ID switch nhất) đổi sang track recall thấp nhất, vì tiêu chí cũ không phân biệt được video nào. Phạm vi cụ thể:
   - Test có 17 video Drone, nhưng 6 video bị loại khỏi `data/manifests/test_manifest_v1.csv` (`include=False`, nhãn sai: V_DRONE_021, 056, 098, 099, 102, 108).
   - Run 24 chỉ chấm 32 video, trong đó 11 video Drone. Cả 11 video này có 0 ID switch (`metrics/test_per_video.csv`).
-  - (Sửa theo review của An ở PR #223; bản trước viết nhầm là "17 video Drone".) Luật 4 được thêm để demo có cả ca cảnh báo sai của R1.
+  - (Sửa theo review của An ở PR #223; bản trước viết nhầm là "17 video Drone".)
+
+Luật 4 được thêm để demo có cả ca cảnh báo sai của R1.
 
 **Đầu ra.** Không có mp4 nào vào Git.
 - `w13_demo/overlay/<video>_alert.mp4`: H.264, có vẽ ROI, hộp nhãn gốc, hộp track kèm ID, dải cảnh báo R1/R0. Đưa lên Drive.
