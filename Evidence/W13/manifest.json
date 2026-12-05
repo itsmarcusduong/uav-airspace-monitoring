@@ -1,0 +1,68 @@
+{
+  "week": "W13",
+  "milestone": "Tuan13",
+  "repo_commit": "2534a72f6ba42d777df7e60d25000967adae50f7",
+  "generated_at": "2026-12-05T15:17:30+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "302b3533d6cb59e619cd34e850493c7782e53b904377703641860249d44596e7",
+      "bytes": 1964
+    },
+    {
+      "path": "figures/fig_w13_demo_frames.jpg",
+      "sha256": "2ef28decd4a7b37efbd6a65c98ddd80d2d2cc3d5fa0efc9adcf3cfd52c523b1e",
+      "bytes": 92963
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "9a7ded41749f1930683b92d4c9531c4f4a4f675fbd42e453266100a97e67b14b",
+      "bytes": 1063
+    },
+    {
+      "path": "test-results.json",
+      "sha256": "925bac6565240422eb36d18d0ad61b4cd11dc38b3042208ab78a44e3d8d320c0",
+      "bytes": 48901
+    },
+    {
+      "path": "test-results.xml",
+      "sha256": "158821b8cfbfb1f247e683dd7c2789d721ebd30124a90e5e776944c1cf674088",
+      "bytes": 28290
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/manifests/freeze_w11.json",
+      "sha256": "b77f8857b16c7c62791d1d87988e2166eb875de57140cdfc91cb4e44f3c3791c"
+    },
+    {
+      "path": "results/W10/kaggle_run_24/w10_test/events.sqlite",
+      "sha256": "778857a3164dd7244b78f9da468ed774e591e93d8ca232b9b115971586101c18"
+    },
+    {
+      "path": "results/W13/e2e/e2e_fixture_results.json",
+      "sha256": "070390f7b36a5f4bbdf72199b188720eeaef678d66bfae265a91e04d58d61d8e"
+    },
+    {
+      "path": "results/W13/e2e/e2e_w13_manual.json",
+      "sha256": "1b1eddb49e9048530636da882c296ea7168209cbb735f600827be501a88a8798"
+    },
+    {
+      "path": "results/W13/fig_w13_demo_frames.jpg",
+      "sha256": "2ef28decd4a7b37efbd6a65c98ddd80d2d2cc3d5fa0efc9adcf3cfd52c523b1e"
+    },
+    {
+      "path": "results/W13/kaggle_run_30/ACTIONS_OUTPUT_MANIFEST.json",
+      "sha256": "b6d89a130551df9631881e01b4e451e839b6d0ad6fcbf43ad89b3c63a092a831"
+    },
+    {
+      "path": "results/W13/kaggle_run_30/w13_demo/demo_index.json",
+      "sha256": "ab3595c144d58cdb5f08c9f529db895fba121e7d3e2d2a738c7c9214a0396742"
+    },
+    {
+      "path": "results/W13/kaggle_run_30/w13_demo/stage_status.json",
+      "sha256": "d3c2d4781689d10aabc039c8a1ad7f216e9db4f72600bd01997103a99cb26b2b"
+    }
+  ],
+  "external_artifacts": []
+}
