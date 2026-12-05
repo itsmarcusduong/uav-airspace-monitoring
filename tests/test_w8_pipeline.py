@@ -354,3 +354,55 @@ def test_e2e_fixture_cases_pass(tmp_path, monkeypatch):
     assert res["summary"]["pass"] == ["E2E-01", "E2E-02", "E2E-03", "E2E-04", "E2E-05", "E2E-06", "E2E-07", "E2E-09"]
     saved = json.loads((ROOT / "results/W08/e2e/e2e_fixture_results.json").read_text(encoding="utf-8"))
     assert res["fixture_bundle_sha256"]["files"].keys() == saved["fixture_bundle_sha256"]["files"].keys()
+
+
+
+
+def _demo_run30(tmp_path, rules=(1, 2, 3, 4)):
+    import hashlib
+    vids = ["V_DRONE_093", "V_AIRPLANE_020", "V_DRONE_054", "V_AIRPLANE_035"][:len(rules)]
+    media = tmp_path / "media"; media.mkdir()
+    idx = []
+    for k, v in zip(rules, vids):
+        (media / f"{v}.mp4").write_bytes(v.encode())
+        idx.append({"rule_no": k, "video_id": v, "media": {"sha256": hashlib.sha256(v.encode()).hexdigest()}})
+    (tmp_path / "demo_index.json").write_text(json.dumps(idx), encoding="utf-8")
+    return tmp_path / "demo_index.json", media
+
+
+def test_w13_replay_bundle_test_evidence_matches_run24(tmp_path):
+    """W13 muc B: build_bundle (da khoa) van tu choi test; w13_replay_bundle nhan test da cham, du 4 video + media,
+    su kien = events.sqlite run 24 (V_DRONE_093 1, V_AIRPLANE_020 0, V_DRONE_054 1, V_AIRPLANE_035 2)."""
+    sys.path.insert(0, str(ROOT / "scripts" / "demo"))
+    import w13_replay_bundle as rb
+    ev = ROOT / "results/W10/kaggle_run_24/w10_test"
+    if not (ev / "events.sqlite").is_file():
+        pytest.skip("thieu bang chung run 24")
+    idx, media = _demo_run30(tmp_path)
+    with pytest.raises(ValueError, match="split=val"):
+        bb.build(ev, tmp_path / "a", "run24", "x", ROOT / "configs/roi_w6.yaml", ROOT / "configs/alert_e1.yaml", videos=["V_DRONE_093"])
+    man = rb.build(ev, tmp_path / "b", "x", idx, media)
+    assert bb.load_evidence is not rb.load_test_evidence
+    src = man["runs"]["run24"]["sources"]
+    assert {k: v["events"] for k, v in src.items()} == {"V_DRONE_093": 1, "V_AIRPLANE_020": 0, "V_DRONE_054": 1, "V_AIRPLANE_035": 2}
+    assert all(v["media"] for v in src.values()) and len(list((tmp_path / "b" / "media").glob("*.mp4"))) == 4
+    with pytest.raises(ValueError, match="split=test"):
+        rb.load_test_evidence(ROOT / "results/W06/kaggle_run_14/w6_run14", "tracker_bytetrack_e1")
+
+
+def test_w13_replay_bundle_refuses_incomplete_inputs(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts" / "demo"))
+    import w13_replay_bundle as rb
+    idx, media = _demo_run30(tmp_path)
+    (media / "V_DRONE_054.mp4").unlink()
+    with pytest.raises(ValueError, match="thieu media"):
+        rb.demo_videos(idx, media)
+    (media / "V_DRONE_054.mp4").write_bytes(b"khac")
+    with pytest.raises(ValueError, match="SHA-256"):
+        rb.demo_videos(idx, media)
+    (tmp_path / "r").mkdir()
+    idx2, media2 = _demo_run30(tmp_path / "r", rules=(1, 2))
+    with pytest.raises(ValueError, match="luat 1-3"):
+        rb.demo_videos(idx2, media2)
+    with pytest.raises(SystemExit):
+        rb.main(["--evidence", "x", "--commit", "x", "--out", str(tmp_path / "o")])   # thieu --demo-index/--media-dir
