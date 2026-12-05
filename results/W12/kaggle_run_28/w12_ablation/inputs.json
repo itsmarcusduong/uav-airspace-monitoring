@@ -1,0 +1,462 @@
+{
+  "split": "val",
+  "plan": "docs/w12/W12_PLAN.md muc A",
+  "codes": {
+    "B0": {
+      "detector": {
+        "conf": 0.1,
+        "nms_iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "batch": 1,
+        "device": "0",
+        "runtime": "pytorch"
+      },
+      "pass_b": {
+        "conf": 0.001,
+        "iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "max_det": 300,
+        "stride": 10
+      },
+      "tracker_cfg_path": "configs/tracker_bytetrack_e1.yaml",
+      "tracker_cfg_sha256": "380fb748c2e658b24b59cbd868f6fa20b80ea6b81c868ccf011578acaf7c9b7f",
+      "tracker": {
+        "tracker_type": "bytetrack",
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 45,
+        "match_thresh": 0.8,
+        "fuse_score": true
+      }
+    },
+    "P0": {
+      "detector": {
+        "conf": 0.1,
+        "nms_iou": 0.7,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "batch": 1,
+        "device": "0",
+        "runtime": "pytorch"
+      },
+      "pass_b": {
+        "conf": 0.001,
+        "iou": 0.7,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "max_det": 300,
+        "stride": 10
+      },
+      "tracker_cfg_path": "configs/tracker_bytetrack_e1.yaml",
+      "tracker_cfg_sha256": "380fb748c2e658b24b59cbd868f6fa20b80ea6b81c868ccf011578acaf7c9b7f",
+      "tracker": {
+        "tracker_type": "bytetrack",
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 45,
+        "match_thresh": 0.8,
+        "fuse_score": true
+      }
+    },
+    "P1": {
+      "detector": {
+        "conf": 0.1,
+        "nms_iou": 0.5,
+        "agnostic_nms": true,
+        "imgsz": 640,
+        "batch": 1,
+        "device": "0",
+        "runtime": "pytorch"
+      },
+      "pass_b": {
+        "conf": 0.001,
+        "iou": 0.5,
+        "agnostic_nms": true,
+        "imgsz": 640,
+        "max_det": 300,
+        "stride": 10
+      },
+      "tracker_cfg_path": "configs/tracker_bytetrack_e1.yaml",
+      "tracker_cfg_sha256": "380fb748c2e658b24b59cbd868f6fa20b80ea6b81c868ccf011578acaf7c9b7f",
+      "tracker": {
+        "tracker_type": "bytetrack",
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 45,
+        "match_thresh": 0.8,
+        "fuse_score": true
+      }
+    },
+    "T1": {
+      "detector": {
+        "conf": 0.1,
+        "nms_iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "batch": 1,
+        "device": "0",
+        "runtime": "pytorch"
+      },
+      "pass_b": {
+        "conf": 0.001,
+        "iou": 0.5,
+        "agnostic_nms": false,
+        "imgsz": 640,
+        "max_det": 300,
+        "stride": 10
+      },
+      "tracker_cfg_path": "configs/tracker_botsort_e1.yaml",
+      "tracker_cfg_sha256": "f8af615f695ea0b8bf47f6b62f90ba18bc4d44dd75072dd30f27ddd18dfb9b8e",
+      "tracker": {
+        "tracker_type": "botsort",
+        "track_high_thresh": 0.25,
+        "track_low_thresh": 0.1,
+        "new_track_thresh": 0.25,
+        "track_buffer": 45,
+        "match_thresh": 0.8,
+        "fuse_score": true,
+        "gmc_method": "sparseOptFlow",
+        "proximity_thresh": 0.5,
+        "appearance_thresh": 0.8,
+        "with_reid": false,
+        "model": "auto"
+      }
+    }
+  },
+  "videos": 38,
+  "frames_expected": 11821,
+  "model": {
+    "model": "e1-yolo-v1",
+    "experiment": "yolo11n_640_s20261030",
+    "seed": 20261030,
+    "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+    "kaggle_kernel": "minhquangdng/e1-w5-run13",
+    "rule": "ADR-0011 muc 4; docs/w10/hn_experiment.md muc 3",
+    "choose_hn": false,
+    "decision_file": "results/W10/hn/hn_decision.json",
+    "decision_sha256": "eb2b4489e75a69be2ef1433babb4a2653a0b9ffaffbad7e04b64c281c6e7022c",
+    "note": "chon chi dua tren val (ADR-0003, ADR-0011 muc 4); test chua mo khi ghi tep nay"
+  },
+  "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+  "data_sha256": [
+    {
+      "path": "Data/Video_V/V_AIRPLANE_005.mp4",
+      "sha256": "806fb14b22381f43a465a240770166ec4dab36d6acc865d8de64cd74c08581ac"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_005_LABELS.mat",
+      "sha256": "4441d81beafa814a897a1d8faa2bf9e3caee33f332dc502d09f445d5ff225825"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_007.mp4",
+      "sha256": "1eeb5cc4d5511e1e79ecfc8f2b582a69753f63654494cc79f1dec432232cee7a"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_007_LABELS.mat",
+      "sha256": "5cacd8162a7269683109be2058ecd67490957d2b430a1a4da24058ebb8ad879d"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_009.mp4",
+      "sha256": "f766df6522c1b3af93eda345bb68906e321dd526e491842f917155276613491b"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_009_LABELS.mat",
+      "sha256": "d14f7a3356c2f46bdf239d418fd50147ad4258dfa35ceb402bfc21b74d6a9c16"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_027.mp4",
+      "sha256": "c221ab67540d1e4d8695d412390e5786c30684eb47f6589855d85b0e8a3b7043"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_027_LABELS.mat",
+      "sha256": "31cc8af717392408c4837611a18e95b0ff04750cb7583fb4fcf4d7148947cea5"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_030.mp4",
+      "sha256": "72c968ed14bcb49208b28e0d423825dcfbfcf33a5ec31d80059839758ed81759"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_030_LABELS.mat",
+      "sha256": "5d548dcac5b6cdc2b886e78dcb38abc6d2c19373e945f036d5ae10643e9f51ca"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_037.mp4",
+      "sha256": "da17efed7153d388dc807274704b857838c6f10eff8941c6f9f0da27496f787b"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_037_LABELS.mat",
+      "sha256": "6c626175c97ed9f7a88b3895ee84b9ad62eaab52cd6eb1b14461d9f39ec57eee"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_047.mp4",
+      "sha256": "1f53634e0a46c647bd42f346015a657c4da774819cdf43cd84d3d928e3467435"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_047_LABELS.mat",
+      "sha256": "72da309205cf93dfd6a0c47aaab7688be10a2aacb60bda0211eae85a9989b5be"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_048.mp4",
+      "sha256": "c2f542ec9080401ec7b23d5631b4f8e8fa2f21bf8ab59ef5ebccf460745942ed"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_048_LABELS.mat",
+      "sha256": "40211578a9921291a6919d53435c254ba41bb7dc56de8600543c454f975d237c"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_052.mp4",
+      "sha256": "8ea36a9a854f136c5e9fe07e2d1c9e65490d5b039dd8fa66483444607d2f9b9c"
+    },
+    {
+      "path": "Data/Video_V/V_AIRPLANE_052_LABELS.mat",
+      "sha256": "ea8e07736f789bb8ab927fb929416bd94eae0bb212e3c380ff7782b323b94644"
+    },
+    {
+      "path": "Data/Video_V/V_BIRD_025.mp4",
+      "sha256": "a91ae13080298be51e76931d53d7d7dab723a08d9f13297f9cdd7b2141da7e98"
+    },
+    {
+      "path": "Data/Video_V/V_BIRD_025_LABELS.mat",
+      "sha256": "09faa1bbd17d87eb8e61b2220fce15f5be0d2ad4909f634c3ffbe91c8c847031"
+    },
+    {
+      "path": "Data/Video_V/V_BIRD_037.mp4",
+      "sha256": "8ac04b4e42bde4b2b8ac12fa8abd190e88720a02ac4738eee47a37a38605c483"
+    },
+    {
+      "path": "Data/Video_V/V_BIRD_037_LABELS.mat",
+      "sha256": "f53428314f4a0b10626dcb32e5655e55336671c6761019ef7f906a246f1aac47"
+    },
+    {
+      "path": "Data/Video_V/V_BIRD_041.mp4",
+      "sha256": "9331c32679a4c6e9c5dbbad0a44afbc88763ab3e58692a5a895f3058b569eda0"
+    },
+    {
+      "path": "Data/Video_V/V_BIRD_041_LABELS.mat",
+      "sha256": "76d6179e8129e8cdb59f036ac843a288085e0a36275a2eae4ebb468b8fe5f835"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_004.mp4",
+      "sha256": "30d5ffe6ff11621cc18f3d95aaf9464d12e6013cd6069054ec0f68c7f96880f3"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_004_LABELS.mat",
+      "sha256": "df0b3f967083651a6f7b240fb86179d11ac5b1887960f3ffa12498d8bae15600"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_010.mp4",
+      "sha256": "4a857dfe16e123fc8375b8e730ad0c7f398f5defc14d50e41ade819dde92355e"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_010_LABELS.mat",
+      "sha256": "bee1f39ad882470167288757359c1f43c7e48f9e43732f977cd5a46cfbb300e3"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_011.mp4",
+      "sha256": "5e558503f301acff7c557b84a86ca2591d0e5690cd312fa694d1304287f583ac"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_011_LABELS.mat",
+      "sha256": "ee3dfaeae9bdda0c5c6c1d00a8fdd93cea7463565f70aa6c24b45f9a58daca76"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_018.mp4",
+      "sha256": "4837846a2fcd2dee1d528749337bd94d804135964c6305a9fbbc2597f8792766"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_018_LABELS.mat",
+      "sha256": "ee8af4450b813d11bda7cb141621bf834962757bfa46ede119c514ffd5a479a4"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_023.mp4",
+      "sha256": "5750b18edd6c4ad622baf8ff4215cfd6fbf422d212ee688aa55c055ffada94ed"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_023_LABELS.mat",
+      "sha256": "652b08bf1bdcacb7925d6f1c8205184aa9678fe9a62734a0637171487245e6d0"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_025.mp4",
+      "sha256": "ca4b8485ece6cfe45e11242f0d72548747e23206edbc88949c02d1385ae9944d"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_025_LABELS.mat",
+      "sha256": "152be37634103c07bcde4d7d6eecbb8167391fc22255262f0817ac95240d00c0"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_029.mp4",
+      "sha256": "2b0d01cd88bce7be66014ce7bf7641ec63d20348e9ce5035c34f88a65cabe9a5"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_029_LABELS.mat",
+      "sha256": "f3cac4a1f5079f109d44babd66d745d8b0bd014562c4250c8a32a4e7c241ed81"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_032.mp4",
+      "sha256": "934a8723663b2d3ea5505f4ca6639dc3829a4f8554cb0b695f0491aa12e71834"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_032_LABELS.mat",
+      "sha256": "214522be5d3e293b1f2812d6b70288a9fc3a80141de01c539e908195bad6238c"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_044.mp4",
+      "sha256": "d4b54f9f0e48ec5b185ddc93454dcd5575035415010e6e6f1ada2c17feb0115d"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_044_LABELS.mat",
+      "sha256": "d37652f6bc57162ffd3db2cff495813975c5e9abf3b5685f247cb5177dad8030"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_049.mp4",
+      "sha256": "4fbae7bc202cdba7250fd19ee88384d807b8ab32a7070c794a7ee864023ac440"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_049_LABELS.mat",
+      "sha256": "c6beb67340bc459337379e7d1abc43fd3f7438c5f481a474c2febc7eafaa540e"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_060.mp4",
+      "sha256": "3c4a22a69c58e448ba8b85374ad62bc2acc6b7e7242c3527d26b8ee00c47fb7c"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_060_LABELS.mat",
+      "sha256": "4f9b46255ea45c5c1255dd2924a1772ddb41d41dc69ad66ce534338af5db03d0"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_077.mp4",
+      "sha256": "bf82aae04811454ac7419be14edc0ee28049a198e1e0cfe8ed712fff3c4f69b9"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_077_LABELS.mat",
+      "sha256": "600024b6bfa135b73386737e3cfeaea8ccdc527722026c1cb4451bf2ed9bb379"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_078.mp4",
+      "sha256": "91caf84e62e5729b1a03e3dcbd3121b38d712735ecbe3fce9735391854ee2598"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_078_LABELS.mat",
+      "sha256": "9b193318cd5f0aea8a20cb9a2057c8d5201675f2c932b2e41435cc992c14c9ec"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_080.mp4",
+      "sha256": "13b81b3a6debe057d084b1f859e5f2fc59705c4efdaab1a543cf955df0ce5af8"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_080_LABELS.mat",
+      "sha256": "a20735924e3a4ea8523121170b33352b396b65f2283e66d3d8ed30d506b29ae5"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_088.mp4",
+      "sha256": "0470e31db0a06788f5c1f5992435adac66d890193766668865094095963791ac"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_088_LABELS.mat",
+      "sha256": "26c197b452bba2ee8200ebcacb4e10412c84f463fff7ce4ac4016aa984d10df9"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_095.mp4",
+      "sha256": "6685a4a73d5dd71088aa6aa68b480a864d66c2d9e1a504925c7d7346e45da741"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_095_LABELS.mat",
+      "sha256": "41de672cd15758582aefce82e76d12ea0eebfa46efc81839a85fbfc355840af3"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_096.mp4",
+      "sha256": "b1a750f0852f7c64f6a86adcd5eb4f7d6cf46a71ee88367e8cc195f75d1ce9b2"
+    },
+    {
+      "path": "Data/Video_V/V_DRONE_096_LABELS.mat",
+      "sha256": "5b99b0ad903caf00a49f6222f7a5059a746355457628efa2503c888190e84389"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_005.mp4",
+      "sha256": "c343272a479e48720ec41c795ee2103c389ac744713b81407a4c5e7175bda0d1"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_005_LABELS.mat",
+      "sha256": "8b7fa30fe806896555bef4760642d9cd2f1e00e7eafe62fc4ffa8c31016e25ed"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_010.mp4",
+      "sha256": "0cccf0670a67068de94689df46d2c865af67f65a4f508e8dd89852345bc2a6ec"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_010_LABELS.mat",
+      "sha256": "ec36767066c5636a141fad3fe9eb4539eaee7ae7ac2513a15a7788fd7895f03f"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_011.mp4",
+      "sha256": "3475e7cc97cd3c6ea45e8b637d922ef8a53a5ff3978c74ac9631f6bf3f3e307a"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_011_LABELS.mat",
+      "sha256": "4f9d8f07a8396a8df442262d84c02995c6f25c2b762974660c4852ec8da48f5a"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_012.mp4",
+      "sha256": "80dac9af571926d4a38b65049d1d24adf4fb621adb87c8f639b6993964a20181"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_012_LABELS.mat",
+      "sha256": "4b7e673c4e453c58541f406fdd9da7047b391f6f664b223d4c004befe8633b06"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_031.mp4",
+      "sha256": "865a51e6fb15d62b001e4eb1d698c8e1de6a0affe5b37eecb0506ac1dad32e3a"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_031_LABELS.mat",
+      "sha256": "40a20686738314cb56e03aebeabc3f99951916a9532137976aaf136b48c29072"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_039.mp4",
+      "sha256": "8802cad818a1d26ea979fdad4ae5f7379268e9ba2b67dec0746aca8a0080a298"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_039_LABELS.mat",
+      "sha256": "e38f3785a5b1fc7589f39802619025bfa416cd14b5f6db681b918589b0e5f5cc"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_041.mp4",
+      "sha256": "cd844d76c3eb0be7562b894544a62a6ddb2d3c2d5565f492e05a3988c170837b"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_041_LABELS.mat",
+      "sha256": "d04dd38c1c26acdd0348fc16254f1b91e5a0804ba05cf5250efe112f0c67804d"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_053.mp4",
+      "sha256": "cf8994d18bdab68c7a7f486b672cd56b5472b16b16376da8f8735b666a90726b"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_053_LABELS.mat",
+      "sha256": "98fb2e163bf95a78c8b9747335e71869b98ed2b9fb1b5d1c477cdc295400d114"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_056.mp4",
+      "sha256": "d1b601261caf7586b83a211d71e076b285d0f1727455d0ba62ec2910d2502dbd"
+    },
+    {
+      "path": "Data/Video_V/V_HELICOPTER_056_LABELS.mat",
+      "sha256": "9752543a5d99a71498f2b154aa048729eebbe66a1ea6694e5fc4008e329352cd"
+    }
+  ],
+  "freeze_sha256": "b77f8857b16c7c62791d1d87988e2166eb875de57140cdfc91cb4e44f3c3791c",
+  "commit": "4504acefe8f2d815288401c29e747242ae6cfe19",
+  "runner": "github-actions",
+  "actions_run_id": "",
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "ultralytics": "8.4.183",
+    "gpu": "Tesla T4"
+  }
+}
