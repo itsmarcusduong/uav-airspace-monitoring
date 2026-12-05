@@ -2,7 +2,10 @@
 """W13 muc B (#217): dung bundle dashboard phat lai tu bang chung test DA MO va DA CHAM (Kaggle run 24), khong suy luan lai.
 
     python scripts/demo/w13_replay_bundle.py --evidence results/W10/kaggle_run_24/w10_test --commit <sha> --out bundles/w13 \
-        --media-dir <thu muc media H.264 cua run 30> --videos V_DRONE_093 V_AIRPLANE_020 V_DRONE_054 V_AIRPLANE_035
+        --demo-index <run 30>/w13_demo/demo_index.json --media-dir <run 30>/w13_demo/media
+
+Danh sach video lay tu demo_index.json cua run 30 (khong nhap tay). Moi video phai co media/<video>.mp4 voi SHA-256 trung
+demo_index; thieu hay lech -> dung, khong dung bundle thieu du lieu (review cua An o PR #223).
 
 build_bundle.py va evaluate_alerts.py da khoa (freeze_w11) va chi nhan bang chung val. Script nay KHONG sua hai tep do: no thay ham
 nap bang chung bang ban chi nhan test da cham (split=test, test_used=True, co stage metrics) roi goi build_bundle.build nguyen ven.
@@ -11,6 +14,7 @@ Khong chon hay chinh gi tren test; sau khi dung, kiem so su kien R1 tung video b
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import sqlite3
@@ -48,6 +52,28 @@ def load_test_evidence(ev: Path, tracker: str, expect_sha: str = "") -> tuple[li
     return vids, inp
 
 
+def demo_videos(index: Path, media_dir: Path) -> list[str]:
+    """Video cua run 30 theo luat W13_W14_PLAN muc A (luat 1-3 bat buoc, luat 4 neu co); kiem media day du, dung SHA-256."""
+    idx = json.loads(index.read_text(encoding="utf-8"))
+    rules = [d["rule_no"] for d in idx]
+    if rules not in ([1, 2, 3], [1, 2, 3, 4]):
+        raise ValueError(f"demo_index phai co luat 1-3 (va 4 neu co), nhan {rules}")
+    vids = [d["video_id"] for d in idx]
+    if len(set(vids)) != len(vids):
+        raise ValueError(f"video trung trong demo_index: {vids}")
+    for d in idx:
+        f = media_dir / f"{d['video_id']}.mp4"
+        if not f.is_file():
+            raise ValueError(f"thieu media {f}")
+        h = hashlib.sha256()
+        with f.open("rb") as fh:
+            for c in iter(lambda: fh.read(1 << 20), b""):
+                h.update(c)
+        if h.hexdigest() != d["media"]["sha256"]:
+            raise ValueError(f"{f.name}: SHA-256 khac demo_index run 30")
+    return vids
+
+
 def events_per_video(db: Path) -> dict:
     c = sqlite3.connect(str(db))
     try:
@@ -56,7 +82,8 @@ def events_per_video(db: Path) -> dict:
         c.close()
 
 
-def build(evidence: Path, out: Path, commit: str, media_dir: Path | None = None, videos: list[str] | None = None) -> dict:
+def build(evidence: Path, out: Path, commit: str, demo_index: Path, media_dir: Path) -> dict:
+    videos = demo_videos(demo_index, media_dir)
     orig = bb.load_evidence
     bb.load_evidence = load_test_evidence
     try:
@@ -64,7 +91,11 @@ def build(evidence: Path, out: Path, commit: str, media_dir: Path | None = None,
                        actor="w13_replay_bundle")
     finally:
         bb.load_evidence = orig
-    got = {k: v["events"] for k, v in man["runs"][RUN_ID]["sources"].items()}
+    src = man["runs"][RUN_ID]["sources"]
+    if sorted(src) != sorted(videos) or not all(v["media"] for v in src.values()):
+        bad = {k: v["media"] for k, v in src.items()}
+        raise ValueError(f"bundle thieu nguon hoac media (can {videos}): {bad}")
+    got = {k: v["events"] for k, v in src.items()}
     want = events_per_video(evidence / "events.sqlite")
     diff = {k: (n, want.get(k, 0)) for k, n in got.items() if n != want.get(k, 0)}
     if diff:
@@ -77,12 +108,12 @@ def main(argv=None) -> int:
     ap.add_argument("--evidence", type=Path, required=True)
     ap.add_argument("--commit", required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--media-dir", type=Path)
-    ap.add_argument("--videos", nargs="*")
+    ap.add_argument("--demo-index", type=Path, required=True, help="w13_demo/demo_index.json cua run 30")
+    ap.add_argument("--media-dir", type=Path, required=True, help="w13_demo/media cua run 30 (H.264)")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
-        man = build(a.evidence, a.out, a.commit, a.media_dir, a.videos)
+        man = build(a.evidence, a.out, a.commit, a.demo_index, a.media_dir)
     except ValueError as e:
         LOG.error("%s", e)
         return 1

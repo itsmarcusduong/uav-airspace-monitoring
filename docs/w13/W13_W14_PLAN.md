@@ -31,7 +31,10 @@ Quy tắc chung:
 - Nếu một luật chọn trúng video đã chọn thì lấy video kế tiếp theo cùng tiêu chí.
 - Không chọn tay thêm.
 
-*Sai khác với luật W6, ghi trước khi chạy job:* lúc viết mã ngày 05/12, mình kiểm loại cảnh báo R1 trên bằng chứng run 24 và thấy không có cảnh báo loại `vao_vung`. Mọi cảnh báo đều là `xuat_hien_trong_vung`, vì UAV có mặt trong ROI ngay từ đầu video. Vì vậy luật 1 bỏ điều kiện về loại. Luật 3 của W6 (nhiều ID switch nhất) đổi sang track recall thấp nhất, vì cả 17 video Drone của test đều có 0 ID switch nên tiêu chí cũ không phân biệt được. Luật 4 được thêm để demo có cả ca cảnh báo sai của R1.
+*Sai khác với luật W6, ghi trước khi chạy job:* lúc viết mã ngày 05/12, mình kiểm loại cảnh báo R1 trên bằng chứng run 24 và thấy không có cảnh báo loại `vao_vung`. Mọi cảnh báo đều là `xuat_hien_trong_vung`, vì UAV có mặt trong ROI ngay từ đầu video. Vì vậy luật 1 bỏ điều kiện về loại. Luật 3 của W6 (nhiều ID switch nhất) đổi sang track recall thấp nhất, vì tiêu chí cũ không phân biệt được video nào. Phạm vi cụ thể:
+  - Test có 17 video Drone, nhưng 6 video bị loại khỏi `data/manifests/test_manifest_v1.csv` (`include=False`, nhãn sai: V_DRONE_021, 056, 098, 099, 102, 108).
+  - Run 24 chỉ chấm 32 video, trong đó 11 video Drone. Cả 11 video này có 0 ID switch (`metrics/test_per_video.csv`).
+  - (Sửa theo review của An ở PR #223; bản trước viết nhầm là "17 video Drone".) Luật 4 được thêm để demo có cả ca cảnh báo sai của R1.
 
 **Đầu ra.** Không có mp4 nào vào Git.
 - `w13_demo/overlay/<video>_alert.mp4`: H.264, có vẽ ROI, hộp nhãn gốc, hộp track kèm ID, dải cảnh báo R1/R0. Đưa lên Drive.
@@ -45,9 +48,12 @@ Quy tắc chung:
 - cảnh báo R1 tính lại khớp `events.sqlite` của run 24.
 
 ## B. Dashboard demo và tập dượt (An)
-- Quang dựng bundle phát lại từ run 24 cùng media H.264 của run 30, bằng `scripts/demo/w13_replay_bundle.py --evidence results/W10/kaggle_run_24/w10_test --commit <sha> --out bundles/w13 --media-dir <media> --videos <4 video run 30>` (chạy ở máy Quang), rồi gửi An bản sao.
+- Quang dựng bundle phát lại từ run 24 cùng media H.264 của run 30, bằng `scripts/demo/w13_replay_bundle.py --evidence results/W10/kaggle_run_24/w10_test --commit <sha> --out bundles/w13 --demo-index <run 30>/w13_demo/demo_index.json --media-dir <run 30>/w13_demo/media` (chạy ở máy Quang), rồi gửi An bản sao.
   - `build_bundle.py` và `evaluate_alerts.py` đã khóa (freeze_w11) và chỉ nhận bằng chứng val, nên **không sửa**. Script mới thay hàm nạp bằng chứng bằng bản chỉ nhận test **đã mở và đã chấm** (`split=test`, `test_used=True`, có stage `metrics`), rồi gọi `build_bundle.build` nguyên vẹn. Không chọn hay chỉnh gì trên test.
-  - Kiểm: số sự kiện R1 trong bundle bằng `events.sqlite` của run 24 cho từng video; lệch thì dừng (mã thoát 1). Test `test_w13_replay_bundle_test_evidence_matches_run24`.
+  - Danh sách video lấy từ `demo_index.json` của run 30, không nhập tay. Bắt buộc có luật 1–3 (và luật 4 nếu có).
+  - Mỗi video phải có `media/<video>.mp4` với SHA-256 trùng `demo_index`. Thiếu hoặc lệch thì dừng **trước khi** dựng bundle (sửa theo review của An ở PR #223).
+  - Sau khi dựng, kiểm ba điều: đủ nguồn, mỗi nguồn có media, và số sự kiện R1 từng video bằng `events.sqlite` của run 24 (V_DRONE_093: 1, V_AIRPLANE_020: 0, V_DRONE_054: 1, V_AIRPLANE_035: 2). Lệch thì mã thoát 1.
+  - Test `test_w13_replay_bundle_test_evidence_matches_run24` và `test_w13_replay_bundle_refuses_incomplete_inputs`.
 - An chạy lại các ca E2E của W8 (`docs/w8/e2e_test_cases.md`) trên bundle này và ghi kết quả từng ca (PASS/FAIL, ghi chú) vào issue. Ảnh chụp màn hình không phải minh chứng.
 - Quang quay màn hình dashboard phát lại 2–3 phút, gồm một cảnh báo R1, thao tác xác nhận và bỏ qua cảnh báo, và lọc theo nguồn. Video quay đưa lên Drive; link ghi trong báo cáo W13.
 
