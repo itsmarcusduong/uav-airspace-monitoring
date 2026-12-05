@@ -1,0 +1,57 @@
+{
+  "plan": "docs/w12/W12_PLAN.md muc B",
+  "license": "#188",
+  "split": "val",
+  "configs": {
+    "U0": {
+      "mode": "full",
+      "imgsz": 640
+    },
+    "U1": {
+      "mode": "full",
+      "imgsz": 1280
+    },
+    "U2": {
+      "mode": "tiles",
+      "imgsz": 640,
+      "tile": 640,
+      "overlap": 64
+    }
+  },
+  "predict": {
+    "conf": 0.001,
+    "iou": 0.5,
+    "max_det": 300
+  },
+  "groups": [
+    "d1c1"
+  ],
+  "images": 20,
+  "source": {
+    "zip": "uavdb_datasets.zip",
+    "bytes": 6475234561,
+    "md5": "bfffc3a80cc43ff0d88c7cb28c75e978"
+  },
+  "model": {
+    "model": "e1-yolo-v1",
+    "experiment": "yolo11n_640_s20261030",
+    "seed": 20261030,
+    "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+    "kaggle_kernel": "minhquangdng/e1-w5-run13",
+    "rule": "ADR-0011 muc 4; docs/w10/hn_experiment.md muc 3",
+    "choose_hn": false,
+    "decision_file": "results/W10/hn/hn_decision.json",
+    "decision_sha256": "eb2b4489e75a69be2ef1433babb4a2653a0b9ffaffbad7e04b64c281c6e7022c",
+    "note": "chon chi dua tren val (ADR-0003, ADR-0011 muc 4); test chua mo khi ghi tep nay"
+  },
+  "weights_sha256": "a3de1e0195e4380aac497612296ed57f67e41ceb5ae3314e82a5ad66b125ef8a",
+  "commit": "4504acefe8f2d815288401c29e747242ae6cfe19",
+  "runner": "github-actions",
+  "actions_run_id": "",
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "ultralytics": "8.4.183",
+    "gpu": "Tesla T4"
+  }
+}
