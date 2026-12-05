@@ -996,6 +996,64 @@ def w12(w: Week):
         w.fig(f, cap)
 
 
+ALLOWED_MISSING_W13 = frozenset({"w13_demo_evidence.zip", "w13_demo_videos.zip"}
+                               | {f"{v}.mp4" for v in ("V_DRONE_093", "V_AIRPLANE_020", "V_DRONE_054", "V_AIRPLANE_035")}
+                               | {f"{v}_alert.mp4" for v in ("V_DRONE_093", "V_AIRPLANE_020", "V_DRONE_054", "V_AIRPLANE_035")})
+
+
+def w13(w: Week):
+    """W13 (05-06/12, ADR-0019): video demo he thong cuoi tu bang chung test run 24 (run 30, khong suy luan lai), bundle
+    dashboard phat lai, tap duot E2E (fixture tu dong + An chay tay #218). He thong khong doi (docs/w13/W13_W14_PLAN.md)."""
+    import sys
+    for sub in ("scripts/experiments", "scripts/alert", "scripts/pipeline", "scripts/kaggle", "scripts/demo"):
+        sys.path.insert(0, str(ROOT / sub))
+    import w11_freeze as fz  # noqa: E402
+    import w13_demo as wd  # noqa: E402
+    import w6_alert_demo as w6  # noqa: E402
+    import yaml  # noqa: E402
+    diff = fz.check(ROOT)
+    w.check("freeze_w11_check", not diff, f"{len(diff)} tep lech (W13 khong doi he thong)", "data/manifests/freeze_w11.json")
+    R30 = "results/W13/kaggle_run_30"
+    st = rjson(f"{R30}/w13_demo/stage_status.json")
+    w.check("run30_all_stages_ok", all(v.get("status") == "OK" for v in st.values()) and {"freeze", "inputs", "alerts", "select", "render"} <= set(st),
+            f"{len(st)} buoc", f"{R30}/w13_demo/stage_status.json")
+    ok_am, det = actions_manifest_match(ROOT / R30, ALLOWED_MISSING_W13)
+    w.check("run30_files_match_actions_manifest", ok_am, det, f"{R30}/ACTIONS_OUTPUT_MANIFEST.json")
+    w.check("run30_r1_identical_run24", st["alerts"]["r1_identical_run24"] is True, f"{st['alerts']['r1_events']} su kien R1", f"{R30}/w13_demo/stage_status.json")
+    # tinh lai ngoai Kaggle: canh bao tu track run 24 va luat chon video (W13_W14_PLAN muc A)
+    EV = ROOT / wd.RUN24
+    rc = yaml.safe_load((ROOT / "configs/roi_w6.yaml").read_text(encoding="utf-8"))
+    poly = next(r["polygon"] for r in rc["rois"] if r["name"] == rc["primary"])
+    cfg = {**yaml.safe_load((ROOT / "configs/alert_e1.yaml").read_text(encoding="utf-8")), "point": "center"}
+    vids = [{"video_id": m["video_id"], "class_name": m["class_name"], "frames": int(m["frames"]), "width": int(m["width"]), "height": int(m["height"]),
+             "fps": float(m["fps"]), "gt": w6.rcsv(EV / "gt" / f"{m['video_id']}.csv"), "dets": w6.rcsv(EV / "dets" / f"{m['video_id']}.csv"),
+             "tracks": w6.rcsv(EV / "tracks" / "tracker_bytetrack_e1" / f"{m['video_id']}.csv")} for m in w6.rcsv(EV / "meta.csv")]
+    per = {r["video_id"]: r for r in w6.rcsv(EV / "metrics" / "test_per_video.csv")}
+    al = {v["video_id"]: w6.compute(v, poly, cfg) for v in vids}
+    got = {(vid, x["start"], x["end"]) for vid, a_ in al.items() for x in a_["R1"]}
+    w.check("r1_recomputed_equals_run24_events", got == wd.events_run24(EV / "events.sqlite"), f"{len(got)} su kien", f"{wd.RUN24}/events.sqlite")
+    idx = rjson(f"{R30}/w13_demo/demo_index.json")
+    pick = [(p["rule_no"], p["video_id"]) for p in wd.select(vids, al, per)]
+    w.check("demo_selection_recomputed_now", pick == [(d_["rule_no"], d_["video_id"]) for d_ in idx], str(pick), f"{R30}/w13_demo/demo_index.json")
+    w.check("demo_videos_h264_frames_match", all(d_[k]["codec"] == "h264" and d_[k]["frames"] == d_["frames"] for d_ in idx for k in ("overlay", "media")),
+            f"{len(idx)} video x (overlay, media)", f"{R30}/w13_demo/demo_index.json")
+    media = [p for p in (ROOT / "results/W13").rglob("*") if p.suffix.lower() in (".mp4", ".avi", ".webm")]
+    w.check("w13_no_video_in_repo", not media, f"{len(media)} video", "results/W13")
+    for d_ in idx:
+        w.m(f"demo_rule{d_['rule_no']}_frames", d_["frames"], "frame", d_["rule"], d_["video_id"], f"{R30}/w13_demo/demo_index.json", "scripts/kaggle/w13_demo.py", rjson(f"{R30}/w13_demo/inputs.json")["commit"][:7])
+    # ---- E2E
+    F = "results/W13/e2e/e2e_fixture_results.json"; M = "results/W13/e2e/e2e_w13_manual.json"
+    fx = rjson(F); mn = rjson(M)
+    w.check("e2e_fixture_auto_all_pass", fx["summary"]["fail"] == [] and len(fx["summary"]["pass"]) == 8, f"PASS {len(fx['summary']['pass'])}, commit {fx['commit']}", F)
+    agree = all(mn["cases"][k]["result"] == "PASS" for k in fx["summary"]["pass"])
+    w.check("e2e_manual_agrees_with_auto", agree, f"An chay tay: {mn['summary']}", M)
+    w.check("e2e_manual_no_fail_and_sourced", "FAIL" not in mn["summary"] and all(c["source"].startswith("https://github.com/") for c in mn["cases"].values()),
+            "moi ca dan link comment #218", M)
+    w.m("e2e_manual_pass", mn["summary"].get("PASS", 0), "ca", "An chay tay (#218)", "13 ca W8 + E2E-13b", M, "docs/w8/e2e_test_cases.md", mn["source_commit"][:7])
+    w.m("e2e_manual_not_checkable", mn["summary"].get("CHUA_KIEM_DUOC_W8", 0), "ca", "chua kiem duoc o che do phat lai", "", M, "docs/w8/e2e_test_cases.md", mn["source_commit"][:7])
+    w.fig("results/W13/fig_w13_demo_frames.jpg", "Khung hình video demo: cảnh báo R1 đúng (V_DRONE_093) và ca lỗi nhầm lớp (V_AIRPLANE_035)")
+
+
 def _find_count(obj, key):
     if isinstance(obj, dict):
         if key in obj and isinstance(obj[key], int):
@@ -1050,6 +1108,8 @@ INFO = {
             "Pipeline e1pipe chạy từng frame có độ trễ từng bước, qua cổng tái tạo so với run 17 (luật B). Benchmark C0/C1/C2/CPU trên 38 video val, chọn cấu hình vận hành theo luật C viết trước; chạy ổn định 60 phút (run 20). Tập âm tính: FBD-SV-2024 chuẩn hóa và đo cảnh báo sai/giờ (run 19b3), kích hoạt ADR-0011; danh sách ứng viên Wikimedia Commons lập từ API gốc, sàng lọc hai người chuyển W10."),
     "W10": ("Tuan10", "Đánh giá detection + tracking trên test",
             "Đợt rút gọn 30/11–02/12 (ADR-0017). Tập âm tính v2: sàng lọc hai người Commons v1/v2 và AirBirds, đo cảnh báo sai theo nguồn (run 21, 23, 23c), tổng neg_eval 137,2 phút. Thí nghiệm hard negative e1-yolo-v1-hn 3 seed (run 22), áp luật ADR-0011 mục 4: giữ v1. Mở test một lần (run 24) với mô hình chọn trên val, giao thức viết trước (An), tái lập ngoài Kaggle; phân tích lỗi hậu nghiệm (An)."),
+    "W13": ("Tuan13", "Demo rehearsal + báo cáo",
+            "Đợt 05–06/12 (ADR-0019), luật docs/w13/W13_W14_PLAN.md (An approve PR #223). Video demo hệ thống cuối dựng từ bằng chứng test run 24 (run 30): không suy luận lại, R1 tính lại trùng run 24, 4 video chọn theo luật đặt trước, H.264, video ở Drive demo/W13. Bundle dashboard phát lại; tập dượt E2E: fixture tự động và An chạy tay (#218). Chương VI (An, #219). Hệ thống đã khóa không đổi."),
     "W12": ("Tuan12", "Hoàn thiện thực nghiệm/ablation",
             "Đợt 06–07/12 (ADR-0017), luật docs/w12/W12_PLAN.md (An approve PR #210). Ablation một yếu tố so với hệ thống cuối B0 trên 38 video val (run 28): NMS cùng lớp 0,7, NMS không xét lớp, BoT-SORT-e1, luật R0; bootstrap ghép cặp theo video. Ablation suy luận trên UAVDB val (run 29a): imgsz 640/1280, chia ô 640; luật B.4 chọn U0 nên không chạy test UAVDB. Hệ thống đã khóa không đổi; không dùng test Svanström."),
     "W11": ("Tuan11", "Robustness + feature freeze + benchmark cố định",
@@ -1066,6 +1126,7 @@ LINKS = {
     "W08": "Issue #113, #115–#119; PR #114, #120–#127 và PR chốt tuần. Báo cáo: reports/w8/ (báo cáo công việc, v0.8). Trạng thái: docs/status/W08_planned_done_evidence.md. Kế hoạch: docs/w8/W8_PLAN.md. ADR-0014, ADR-0015. Kết quả: docs/w8/v2_verify_results.md, results/W08/e2e/README.md.",
     "W09": "Issue #129–#134; PR #135–#155 và PR chốt tuần. Báo cáo: reports/w9/ (báo cáo công việc, v0.9). Trạng thái: docs/status/W09_planned_done_evidence.md. Kế hoạch: docs/w9/W9_PLAN.md. ADR-0016. Kết quả: results/W09/benchmark/, results/W09/kaggle_run_18/README.md, results/W09/kaggle_run_19/README.md, results/W09/kaggle_run_20/README.md. Giao thức sàng lọc: docs/w9/neg_screening_protocol.md.",
     "W10": "Issue #157–#162; PR #163–#183 và PR chốt đợt. Báo cáo: reports/w10/ (báo cáo công việc, v0.10). Trạng thái: docs/status/W10_planned_done_evidence.md. Kế hoạch: docs/w10/W10_W14_PLAN.md. ADR-0017, ADR-0018. Giao thức: docs/w10/test_eval_protocol.md, docs/w10/hn_experiment.md, docs/w10/neg_sources_v2_protocol.md. Kết quả: results/W10/ (kaggle_run_21–24, hn/, neg_eval/). Phân tích: docs/w10/test_error_analysis.md.",
+    "W13": "Issue #217–#220; PR #223, #224, #226, PR Chương VI của An và PR chốt tuần. Báo cáo: reports/w13/. Trạng thái: docs/status/W13_planned_done_evidence.md. Luật: docs/w13/W13_W14_PLAN.md, ADR-0019. Kết quả: results/W13/ (kaggle_run_30, e2e). Video: Google Drive demo/W13.",
     "W12": "Issue #205–#209; PR #210–#214, PR nháp 5.4.12 của An và PR chốt tuần. Báo cáo: reports/w12/. Trạng thái: docs/status/W12_planned_done_evidence.md. Luật: docs/w12/W12_PLAN.md. Kết quả: results/W12/ (ablation/, uavdb/, kaggle_run_28, kaggle_run_29a).",
     "W11": "Issue #185–#190; PR #191–#203 và PR chốt tuần. Báo cáo: reports/w11/ (báo cáo công việc, v0.11). Trạng thái: docs/status/W11_planned_done_evidence.md. Kế hoạch và luật: docs/w11/W11_PLAN.md (mục A–D, sai lệch G1–G6). Phân tích: docs/w11/analysis_5.4.11_draft.md (Lê Ngọc An). Kết quả: results/W11/ (benchmark/, robustness/, ood/, kaggle_run_25–27d). Tag: w11.",
     "W07": "Issue #97–#101; PR #102–#109 và PR chốt tuần. Báo cáo: reports/w7/ (báo cáo công việc, v0.7). Trạng thái: docs/status/W07_planned_done_evidence.md. Kế hoạch: docs/w7/W7_PLAN.md. ADR-0012, ADR-0013. Phân tích: docs/w7/postproc_results.md, docs/w7/confusion_analysis.md.",
@@ -1144,7 +1205,7 @@ def main() -> int:
         if w.dir.exists():
             shutil.rmtree(w.dir)
         w.dir.mkdir(parents=True)
-        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09, "W10": w10, "W11": w11, "W12": w12}[wk](w)
+        {"W01": w01, "W02": w02, "W03": w03, "W04": w04, "W05": w05, "W06": w06, "W07": w07, "W08": w08, "W09": w09, "W10": w10, "W11": w11, "W12": w12, "W13": w13}[wk](w)
         if a.pytest_xml and wk == a.weeks[-1]:
             shutil.copy2(a.pytest_xml, w.dir / "test-results.xml")
             junit_to_checks(w, a.pytest_xml)
