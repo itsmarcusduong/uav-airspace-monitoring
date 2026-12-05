@@ -23,7 +23,7 @@ Viết 05/12/2026, sau khi chốt W12 (PR #216). **Luật chọn video demo (m�
 **Luật chọn video.** Luật dựa trên luật W6 (ADR-0009, run 15), áp lên run 24, mỗi luật chọn một video:
 1. video Drone có cảnh báo R1 dài nhất, không phân biệt loại `vao_vung` hay `xuat_hien_trong_vung`;
 2. video không phải Drone có tổng thời gian cảnh báo sai R0 dài nhất mà R1 không cảnh báo;
-3. video Drone có nhiều ID switch nhất trong run 24 (`metrics/test_per_video.csv`). Đây là ca khó, đưa vào để demo trung thực;
+3. video Drone có track recall thấp nhất trong run 24 (`metrics/test_per_video.csv`). Đây là ca khó, đưa vào để demo trung thực;
 4. video không phải Drone có cảnh báo sai R1 dài nhất (ca lỗi, để demo trung thực). Nếu không có video nào như vậy thì bỏ luật này.
 
 Quy tắc chung:
@@ -31,7 +31,7 @@ Quy tắc chung:
 - Nếu một luật chọn trúng video đã chọn thì lấy video kế tiếp theo cùng tiêu chí.
 - Không chọn tay thêm.
 
-*Sai khác với luật W6, ghi trước khi chạy job:* lúc viết mã ngày 05/12, mình kiểm loại cảnh báo R1 trên bằng chứng run 24 và thấy không có cảnh báo loại `vao_vung`. Mọi cảnh báo đều là `xuat_hien_trong_vung`, vì UAV có mặt trong ROI ngay từ đầu video. Vì vậy luật 1 bỏ điều kiện về loại. Luật 4 được thêm để demo có cả ca cảnh báo sai của R1.
+*Sai khác với luật W6, ghi trước khi chạy job:* lúc viết mã ngày 05/12, mình kiểm loại cảnh báo R1 trên bằng chứng run 24 và thấy không có cảnh báo loại `vao_vung`. Mọi cảnh báo đều là `xuat_hien_trong_vung`, vì UAV có mặt trong ROI ngay từ đầu video. Vì vậy luật 1 bỏ điều kiện về loại. Luật 3 của W6 (nhiều ID switch nhất) đổi sang track recall thấp nhất, vì cả 17 video Drone của test đều có 0 ID switch nên tiêu chí cũ không phân biệt được. Luật 4 được thêm để demo có cả ca cảnh báo sai của R1.
 
 **Đầu ra.** Không có mp4 nào vào Git.
 - `w13_demo/overlay/<video>_alert.mp4`: H.264, có vẽ ROI, hộp nhãn gốc, hộp track kèm ID, dải cảnh báo R1/R0. Đưa lên Drive.
