@@ -1,18 +1,18 @@
 {
   "week": "W14",
   "milestone": "Tuan14",
-  "repo_commit": "46d293a9d8decfb036fbcf3821442b498e7e25cf",
-  "generated_at": "2026-12-05T15:28:40+00:00",
+  "repo_commit": "393c0aaf69298618e3d907b650d8c778455a5b67",
+  "generated_at": "2026-12-05T15:29:15+00:00",
   "files": [
     {
       "path": "README.md",
-      "sha256": "daaabfa919f5318adfc6ab73cbed1084bb40f255649db392da56ff480d4ea5b3",
-      "bytes": 1487
+      "sha256": "e14f6e31192af334c9ec7e04fd94da9163627d9a9fcca5ef4d14bf6f8b7fdb09",
+      "bytes": 1568
     },
     {
-      "path": "figures/.gitkeep",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0
+      "path": "figures/fig_w14_evidence_by_week.png",
+      "sha256": "af7e8c8dc42c3cc8f26205a705c5f49e9917ce994ac589f15fe7ff911bd226c2",
+      "bytes": 54946
     },
     {
       "path": "metrics.csv",
@@ -21,7 +21,7 @@
     },
     {
       "path": "test-results.json",
-      "sha256": "3aff3b6997218f1314efcdf06921e2be68a16524b69e1e3730005dfdacc39fbf",
+      "sha256": "911848280d91f27d424f83b7b87db796b8b899ba550d9eadbdeeb9570ec059b0",
       "bytes": 49863
     },
     {
@@ -98,6 +98,10 @@
     {
       "path": "reports/w14/E1_DoAn_v1.0_W14.pdf",
       "sha256": "83b04cd3d9ff7e06a62ce20952a2f7427e1b57600baf76ea2edb970bbd271749"
+    },
+    {
+      "path": "results/W14/fig_w14_evidence_by_week.png",
+      "sha256": "af7e8c8dc42c3cc8f26205a705c5f49e9917ce994ac589f15fe7ff911bd226c2"
     }
   ],
   "external_artifacts": []

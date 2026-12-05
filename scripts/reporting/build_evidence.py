@@ -1095,6 +1095,7 @@ def w14(w: Week):
     big = [str(p_.relative_to(ROOT)) for p_ in ROOT.rglob("*") if ".git" not in p_.parts and p_.is_file()
            and (p_.suffix.lower() in (".mp4", ".avi", ".webm", ".pt", ".engine", ".onnx") or p_.stat().st_size > 20_000_000)]
     w.check("no_video_or_weights_in_repo", not big, f"{len(big)} tep" + (f": {big[:5]}" if big else ""), ".")
+    w.fig("results/W14/fig_w14_evidence_by_week.png", "Số kiểm tra PASS trong Evidence W01–W13 theo tuần")
     w.m("evidence_weeks_intact", 13, "tuan", "W01-W13 khop SHA-256 va PASS het", "", "Evidence/", "scripts/reporting/build_evidence.py", "")
 
 

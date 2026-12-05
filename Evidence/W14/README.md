@@ -1,6 +1,6 @@
 # Evidence W14 — Release cuối
 
-Milestone **Tuan14** · Tạo bởi `scripts/reporting/build_evidence.py` tại commit `46d293a` · 2026-12-05
+Milestone **Tuan14** · Tạo bởi `scripts/reporting/build_evidence.py` tại commit `393c0aa` · 2026-12-05
 
 **Phạm vi:** 06/12 (ADR-0019). Release v1.0, tag w14; quyển v1.0 thêm Phụ lục A–E; README cuối. Không chạy Kaggle, hệ thống đã khóa không đổi. Evidence/W14 kiểm Evidence W01–W13 còn nguyên, đủ báo cáo các tuần, quyển v1.0 và README.
 
@@ -17,7 +17,7 @@ Milestone **Tuan14** · Tạo bởi `scripts/reporting/build_evidence.py` tại 
 ## Hình
 | File | Nội dung |
 |---|---|
-| — | (chưa có) |
+| `figures/fig_w14_evidence_by_week.png` | Số kiểm tra PASS trong Evidence W01–W13 theo tuần |
 
 ## Artefact lớn (ngoài Git)
 | Tên | Link | SHA-256 |
