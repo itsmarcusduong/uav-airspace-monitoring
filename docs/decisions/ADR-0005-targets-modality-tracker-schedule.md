@@ -1,6 +1,6 @@
 # ADR-0005: Chỉ tiêu, modality, tracker và thứ tự tuần W4–W6
 
-- Trạng thái: **Proposed – áp dụng tạm** (Quang soạn 21/10/2026 theo lựa chọn của An trên #7). Chuyển **Accepted** khi GVHD xác nhận; nếu GVHD sửa thì ghi bản mới của ADR này.
+- Trạng thái: **Accepted** (06/12/2026). Quang soạn 21/10/2026 theo lựa chọn của An trên #7, áp dụng tạm từ đó. GVHD TS. Nguyễn Tất Thắng xác nhận nhóm làm theo đề xuất; Quang ghi nhận ở #7 ngày 06/12/2026.
 - Liên quan: #7 (W2-06), ADR-0002 (modality), ADR-0004 (baseline A).
 
 ## Bối cảnh
@@ -29,6 +29,6 @@
 - Chênh lệch giữa chữ "DeepSORT" trong thang chấm và 3A cần GVHD đồng ý; nếu GVHD yêu cầu DeepSORT thì thêm như phương án đối chiếu thứ ba (3C).
 - Khi GVHD sửa ngưỡng, sửa thứ tự tuần hoặc sửa tracker → ghi bản mới của ADR này, cập nhật v0.x của báo cáo (Bảng 1, Bảng 4) và W_PLAN của tuần liên quan.
 
-## Còn mở (đóng #7 khi có)
-- [ ] GVHD xác nhận ngưỡng 1A, GPU tham chiếu và thứ tự tuần 4A (ghi ngày, hình thức, kết luận vào #7).
-- [ ] GVHD đồng ý ByteTrack + BoT-SORT thay cho "ByteTrack/DeepSORT".
+## Đã đóng (#7, 06/12/2026)
+- [x] GVHD xác nhận ngưỡng 1A, GPU tham chiếu và thứ tự tuần 4A: làm theo đề xuất của nhóm.
+- [x] GVHD đồng ý phương án tracker 3A (ByteTrack chính, BoT-SORT đối chứng), nằm trong đề xuất được xác nhận.
