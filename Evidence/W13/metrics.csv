@@ -1,0 +1,7 @@
+week,metric,value,unit,split,model,source,producer,run_commit
+W13,demo_rule1_frames,329,frame,"Drone, canh bao R1 dai nhat",V_DRONE_093,results/W13/kaggle_run_30/w13_demo/demo_index.json,scripts/kaggle/w13_demo.py,8fe7a31
+W13,demo_rule2_frames,309,frame,"khong phai Drone, canh bao sai R0 dai nhat, R1 khong canh bao",V_AIRPLANE_020,results/W13/kaggle_run_30/w13_demo/demo_index.json,scripts/kaggle/w13_demo.py,8fe7a31
+W13,demo_rule3_frames,301,frame,"Drone, track recall thap nhat (run 24, ca kho)",V_DRONE_054,results/W13/kaggle_run_30/w13_demo/demo_index.json,scripts/kaggle/w13_demo.py,8fe7a31
+W13,demo_rule4_frames,306,frame,"khong phai Drone, canh bao sai R1 dai nhat (ca loi)",V_AIRPLANE_035,results/W13/kaggle_run_30/w13_demo/demo_index.json,scripts/kaggle/w13_demo.py,8fe7a31
+W13,e2e_manual_pass,9,ca,An chay tay (#218),13 ca W8 + E2E-13b,results/W13/e2e/e2e_w13_manual.json,docs/w8/e2e_test_cases.md,d2ecbf5
+W13,e2e_manual_not_checkable,5,ca,chua kiem duoc o che do phat lai,,results/W13/e2e/e2e_w13_manual.json,docs/w8/e2e_test_cases.md,d2ecbf5

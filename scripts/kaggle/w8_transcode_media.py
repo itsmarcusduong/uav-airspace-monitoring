@@ -65,6 +65,7 @@ def main() -> int:
     ap.add_argument("--split", default="val")
     ap.add_argument("--crf", type=int, default=23)
     ap.add_argument("--out", type=Path, default=Path("/kaggle/working/w8_media"))
+    ap.add_argument("--overwrite", action="store_true", help="cho phep xoa thu muc --out da co du lieu (mac dinh tu choi)")
     ap.add_argument("--max-videos", type=int, default=0, help="chi de kiem thu")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -80,6 +81,8 @@ def main() -> int:
     if a.max_videos:
         vids = vids[: a.max_videos]
     if a.out.exists():
+        if any(a.out.iterdir()) and not a.overwrite:
+            raise SystemExit(f"{a.out} da co du lieu; dung --overwrite neu muon xoa va tao lai")
         shutil.rmtree(a.out)
     a.out.mkdir(parents=True)
     rows, bad, major = [], [], ffmpeg_major()
