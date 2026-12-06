@@ -32,19 +32,20 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "reports/w14/E1_DoAn_v1.0_W14.docx"
 
 ACK = [
-    "Trước hết, chúng em xin gửi lời cảm ơn chân thành tới TS. Nguyễn Tất Thắng, người đã trực tiếp hướng dẫn đồ án. "
-    "Thầy đã giúp chúng em xác định bài toán, góp ý cho kế hoạch và kết quả của từng tuần, và yêu cầu mọi kết quả phải có "
-    "minh chứng kiểm chứng được. Nhờ cách làm việc đó, chúng em học được tính cẩn thận và trung thực với số liệu.",
-    "Chúng em xin cảm ơn các thầy cô Khoa Trí tuệ Nhân tạo, Học viện Công nghệ Bưu chính Viễn thông đã truyền đạt kiến thức "
-    "nền tảng trong những năm học và tạo điều kiện để chúng em thực hiện đồ án.",
-    "Đồ án được xây dựng trên dữ liệu và phần mềm mở của nhiều tác giả. Chúng em cảm ơn Fredrik Svanström và các cộng sự đã "
-    "công bố bộ Drone-detection-dataset theo giấy phép CC0, là nguồn dữ liệu chính của đồ án; các tác giả của FBD-SV-2024, "
-    "AirBirds, UAVDB, Anti-UAV và những người đóng góp video trên Wikimedia Commons đã cho phép dùng dữ liệu cho đánh giá "
-    "học thuật. Chúng em cũng cảm ơn các nhóm phát triển Ultralytics YOLO, PyTorch, OpenCV, ByteTrack và BoT-SORT, nền tảng "
-    "Kaggle đã cung cấp GPU cho huấn luyện và đánh giá, và GitHub cho việc quản lý mã nguồn và minh chứng.",
-    "Cuối cùng, chúng em cảm ơn gia đình và bạn bè đã luôn động viên chúng em trong thời gian thực hiện đồ án.",
-    "Do thời gian và kinh nghiệm còn hạn chế, đồ án khó tránh khỏi thiếu sót. Chúng em mong nhận được góp ý của thầy cô "
-    "để hoàn thiện thêm.",
+    "Nhóm xin bày tỏ lòng biết ơn chân thành tới TS. Nguyễn Tất Thắng, người đã trực tiếp hướng dẫn đồ án. "
+    "Thầy đã giúp nhóm xác định phạm vi bài toán, góp ý kế hoạch, định hướng phân tích và yêu cầu mọi kết quả đều có "
+    "bằng chứng kiểm chứng được.",
+    "Nhóm xin trân trọng cảm ơn các thầy cô Khoa Trí tuệ Nhân tạo, Học viện Công nghệ Bưu chính Viễn thông đã truyền đạt "
+    "kiến thức nền tảng và tạo điều kiện thuận lợi để nhóm hoàn thành đồ án.",
+    "Đồ án sử dụng dữ liệu và phần mềm mở của nhiều tác giả. Nhóm xin ghi nhận Fredrik Svanström và các cộng sự đã công bố "
+    "Drone-detection-dataset theo giấy phép CC0 làm nguồn dữ liệu chính; đồng thời xin cảm ơn các tác giả FBD-SV-2024, "
+    "AirBirds, UAVDB, Anti-UAV và những người đóng góp video trên Wikimedia Commons. Việc sử dụng các nguồn này được thực "
+    "hiện đúng phạm vi đánh giá đã ghi trong license matrix. Nhóm cũng cảm ơn các nhóm phát triển Ultralytics YOLO, "
+    "PyTorch, OpenCV, ByteTrack và BoT-SORT; nền tảng Kaggle đã hỗ trợ GPU cho huấn luyện và đánh giá, còn GitHub hỗ trợ "
+    "quản lý mã nguồn và minh chứng.",
+    "Cuối cùng, nhóm xin cảm ơn gia đình, bạn bè và những người thân đã luôn động viên trong suốt thời gian thực hiện đồ án.",
+    "Do thời gian và kinh nghiệm còn hạn chế, đồ án khó tránh khỏi thiếu sót. Nhóm kính mong nhận được ý kiến góp ý của "
+    "thầy cô để tiếp tục hoàn thiện.",
 ]
 ACK_SIGN = ["Hà Nội, tháng 12 năm 2026", "Sinh viên thực hiện", "Lê Ngọc An        Dương Minh Quang"]
 
@@ -113,11 +114,12 @@ HEADING_EDITS = {"1.4 Kết quả dự kiến và đóng góp": "1.4 Kết quả
 REMOVE_STARTS = ("Nội dung nhóm viết ở dưới đây:", "Phiên bản v1.0 (đợt tuần 14", "Bản nháp của Lê Ngọc An",
                  "Mục này dùng bản nháp của Lê Ngọc An", "Chương VI dùng bản nháp của Lê Ngọc An")
 LIMIT_62 = ("Về độ chính xác và dữ liệu huấn luyện: precision lớp Drone trên test là 0,832, thấp hơn ngưỡng 0,85 (khoảng tin cậy "
-            "95% [0,752; 0,912]); trên 137 phút video âm tính, luật R1 còn 55,97 cảnh báo sai mỗi giờ, giảm khoảng 78% so với "
+            "95% [0,752; 0,912]); trên 137,21 phút video âm tính, luật R1 còn 55,97 cảnh báo sai mỗi giờ, giảm 78,3% so với "
             "258,44 của R0 nhưng vẫn cao cho vận hành thực tế. Tập huấn luyện e1-yolo-v1 giữ nguyên trong toàn bộ đồ án: 5 video "
-            "train đã chốt nhãn sai, 123 ảnh train không nhãn có thể chứa vật thể thật và chiều lệch nhãn một frame ở các video "
-            "Drone dư một mục chưa được xử lý (mục 3.2.3, 5.4.5). Thí nghiệm thêm hard negative giảm 98,7% số frame Drone sai trên "
-            "neg_eval nhưng làm recall Drone giảm 0,031, vượt giới hạn 0,02, nên không được dùng (mục 5.3.10). (Nguồn: "
+            "train đã chốt nhãn sai, 123 ảnh train không nhãn có thể chứa vật thể thật và hiện tượng lệch nhãn một frame ở các "
+            "video Drone với dư một mục nhãn chưa được xử lý (mục 3.2.3, 5.4.5). Thí nghiệm hard negative giảm 98,7% số frame Drone sai trên "
+            "neg_eval, từ 12.001 xuống 152, nhưng làm recall Drone trên val giảm 0,031, vượt giới hạn 0,02; vì vậy biến thể hard "
+            "negative không được chọn (mục 5.3.10). (Nguồn: "
             "results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json; results/W10/neg_eval/neg_eval_summary.json; "
             "results/W10/hn/hn_decision.json.)")
 GLOSSARY_ADD = {
