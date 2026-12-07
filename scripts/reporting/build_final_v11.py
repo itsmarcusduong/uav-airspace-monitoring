@@ -51,6 +51,7 @@ ACK_SIGN = ["Hà Nội, tháng 12 năm 2026", "Sinh viên thực hiện", "Lê N
 
 # (doan van bat dau bang | chuoi cu | chuoi moi | so lan ky vong trong toan bo than bai)
 EDITS = [
+    ("Mục tiêu tổng quát: xây dựng nguyên mẫu", " Bản v0.6 diễn đạt Q1 và Q3 khác Thuyết minh; từ v0.7 dùng đúng nguyên văn trên.", "", 1),
     ("Chương I trình bày", "sản phẩm dự kiến và đóng góp", "sản phẩm và đóng góp", 1),
     ("Kết quả dự kiến của đồ án", "Kết quả dự kiến của đồ án gồm", "Kết quả của đồ án gồm", 1),
     ("Kết quả của đồ án gồm", "trạng thái tại ngày 05/12/2026", "trạng thái ở bản nộp cuối", 1),
@@ -100,8 +101,10 @@ EDITS = [
      "tag w14 (release v1.0).", "tag v1.1 (bản nộp cuối; tag w14 là release v1.0 của tuần 14).", 1),
 ]
 CAPTION_EDITS = [
-    ("Bảng 1. Mục tiêu định lượng đề xuất (chưa được giảng viên hướng dẫn xác nhận).",
-     "Bảng 1. Mục tiêu định lượng do nhóm đề xuất, đã được giảng viên hướng dẫn xác nhận (ADR-0005)."),
+    # chi sua phan chu sau truong SEQ, de khong lam phang chu thich (tung de lai so "1" thua o cuoi Bang 1)
+    (". Mục tiêu định lượng đề xuất (chưa được giảng viên hướng dẫn xác nhận).",
+     ". Mục tiêu định lượng do nhóm đề xuất, đã được giảng viên hướng dẫn xác nhận (ADR-0005)."),
+    (" (cập nhật tới đợt tuần 11)", ""),
     ("tới đợt tuần 14", "tới bản nộp cuối"), ("tại đợt tuần 14", "ở bản nộp cuối"),
     ("; giữ nguyên bảng của v0.8)", ")"),
     (" (Lê Ngọc An tổng hợp)", ""), (" (Lê Ngọc An; vẽ lại từ sơ đồ Mermaid của bản nháp).", ""),
@@ -117,7 +120,7 @@ LIMIT_62 = ("Về độ chính xác và dữ liệu huấn luyện: precision l�
             "95% [0,752; 0,912]); trên 137,21 phút video âm tính, luật R1 còn 55,97 cảnh báo sai mỗi giờ, giảm 78,3% so với "
             "258,44 của R0 nhưng vẫn cao cho vận hành thực tế. Tập huấn luyện e1-yolo-v1 giữ nguyên trong toàn bộ đồ án: 5 video "
             "train đã chốt nhãn sai, 123 ảnh train không nhãn có thể chứa vật thể thật và hiện tượng lệch nhãn một frame ở các "
-            "video Drone với dư một mục nhãn chưa được xử lý (mục 3.2.3, 5.4.5). Thí nghiệm hard negative giảm 98,7% số frame Drone sai trên "
+            "video Drone dư một mục nhãn chưa được xử lý (mục 3.2.3, 5.4.5). Thí nghiệm hard negative giảm 98,7% số frame Drone sai trên "
             "neg_eval, từ 12.001 xuống 152, nhưng làm recall Drone trên val giảm 0,031, vượt giới hạn 0,02; vì vậy biến thể hard "
             "negative không được chọn (mục 5.3.10). (Nguồn: "
             "results/W10/kaggle_run_24/w10_test/metrics/test_metrics.json; results/W10/neg_eval/neg_eval_summary.json; "
