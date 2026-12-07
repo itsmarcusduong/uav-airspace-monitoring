@@ -28,6 +28,10 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor, Cm
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ptit_template  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "reports/w14/E1_DoAn_v1.0_W14.docx"
 
@@ -375,6 +379,9 @@ def main() -> int:
         tr = first.makeelement(qn("w:r"), {}); tr.append(tr.makeelement(qn("w:tab"), {})); first.addprevious(tr)
         p.add_run("\t" + f"(2.{k})")
     log["edits"]["equations_numbered"] = len(eq)
+
+    # ---- 6b. mau quyen cua Khoa (GVHD gui 08/12/2026): bia, gay, trang lot, de cuong, phan cong, section, kieu chu
+    ptit_template.apply(d, log)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     d.save(str(a.out))

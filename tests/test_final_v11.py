@@ -24,5 +24,19 @@ def test_build_final_v11(tmp_path):
     import docx
     d = docx.Document(str(out))
     txt = [p.text for p in d.paragraphs]
-    assert "KHOA TRÍ TUỆ NHÂN TẠO" in txt[0] and not any(t.startswith("[Khoảng 1 trang") for t in txt)
-    assert any("TS. Nguyễn Tất Thắng" in t for t in txt[:40])
+    cover = d.tables[0].rows[0].cells[1].text
+    assert "KHOA TRÍ TUỆ NHÂN TẠO" in cover and "TS. Nguyễn Tất Thắng" in cover
+    assert d.tables[0].rows[0].cells[0].text.startswith("NHÓM E1")   # gay
+    assert not any(t.startswith("[Khoảng 1 trang") for t in txt)
+    # thu tu theo mau quyen cua Khoa: de cuong, phan cong, loi cam on, muc luc, thuat ngu, ..., mo dau
+    order = ["ĐỀ CƯƠNG ĐỒ ÁN TỐT NGHIỆP THEO NHÓM", "BẢNG PHÂN CÔNG CÔNG VIỆC", "LỜI CẢM ƠN", "MỤC LỤC",
+             "THUẬT NGỮ VIẾT TẮT", "DANH SÁCH HÌNH VẼ", "DANH SÁCH BẢNG", "MỞ ĐẦU", "TÀI LIỆU THAM KHẢO"]
+    pos = [txt.index(h) for h in order]
+    assert pos == sorted(pos)
+    assert len(d.sections) == 3 and [round(x.mm) for x in (d.sections[2].left_margin, d.sections[2].right_margin,
+                                                           d.sections[2].top_margin, d.sections[2].bottom_margin)] == [30, 20, 25, 25]
+    assert d.styles["Normal"].font.size.pt == 13
+    gl = next(t for t in d.tables if t.rows[0].cells[0].text == "Viết tắt")
+    assert [c.text for c in gl.rows[0].cells] == ["Viết tắt", "Viết đầy đủ", "Ý nghĩa"]
+    ab = [r.cells[0].text.lower() for r in gl.rows[1:]]
+    assert ab == sorted(ab)

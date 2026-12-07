@@ -41,8 +41,25 @@
     },
     "paragraphs_justified": 298,
     "tables_font_9pt": 65,
-    "equations_numbered": 2
+    "equations_numbered": 2,
+    "old_cover_elements_removed": 19,
+    "front_elements_added": 45,
+    "sections": [
+      "bia..phu luc 1: khong so",
+      "loi cam on..danh sach bang: i, ii",
+      "mo dau..: 1, 2"
+    ],
+    "glossary_3_columns": 49,
+    "headings_renamed_template": 2
   },
+  "template_placeholders": [
+    "bo_mon",
+    "khoa_hoc",
+    "nganh",
+    "ngay_nop",
+    "lop Lê Ngọc An",
+    "lop Dương Minh Quang"
+  ],
   "check": {
     "template_residue": [],
     "content_tables": [
