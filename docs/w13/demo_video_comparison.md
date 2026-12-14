@@ -13,7 +13,7 @@ Tiêu chí (a) và (e) là bắt buộc: bản nào Không đạt ở một tron
 |  | Bản tự động (Quang, Playwright) | Bản thao tác tay (An) |
 | --- | --- | --- |
 | Link Drive | https://drive.google.com/file/d/1tHTCfA6-PRcaI_RfSSgD3Fj3srCj_oAS/view | Bản thao tác tay đã được An tải lên thư mục [demo/W13](https://drive.google.com/drive/folders/171NhYkf0eJPcKczEuq2iaEfFq8Bi04z6?usp=sharing); đây là link thư mục, không phải link trực tiếp tới tệp |
-| SHA-256 | `bea8595681aa1899afdefe517e2b99937ea84c50fa0dbf8d32c6482eedffa7b2` | `b64ed506cc4dc572f62eb9aa625a893276d674deb5c700b0dcc555f471bf3e31` |
+| SHA-256 | `bea8595681aa1899afdefe517e2b99937ea84c50fa0dbf8d32c6482eedffa7b2` | `376126c1bf644aaac7bbb129ad0b2e58babe08a0742e0c32983ab20a1a899bf9` |
 | Thời lượng, độ phân giải, codec | 110,8 giây; 1280×900; H.264 (`avc1`), 25 fps | 154,5 giây; 1280×720; H.264 (`avc1`), 30 fps |
 
 Thông tin thời lượng, độ phân giải, codec và tốc độ khung hình lấy từ `ffprobe`; SHA-256 lấy từ tệp video. Video không đưa vào Git. Âm thanh không thuộc phạm vi đối chiếu.
